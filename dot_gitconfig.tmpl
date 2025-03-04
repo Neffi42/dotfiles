@@ -1,0 +1,22 @@
+[user]
+    name = Neffi42
+    email = {{ .email | quote }}
+    signingkey = ~/.ssh/id_sign.pub
+[init]
+    defaultBranch = main
+[tag]
+	gpgsign = true
+[gpg]
+    format = ssh
+[commit]
+    gpgsign = true
+[gpg "ssh"]
+    allowedSignersFile = ~/.config/git/allowed_signers
+[core]
+	excludesfile = ~/.gitignore
+[push]
+	autosetupremote = true
+[pull]
+	ff = only
+[fetch]
+	prune = true
