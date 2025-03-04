@@ -1,0 +1,6 @@
+README.md
+
+{{- if ne .chezmoi.os "darwin" }}
+.config/fish/conf.d/brew.fish
+.config/fish/completions/orb.fish
+{{- end }}
