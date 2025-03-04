@@ -1,0 +1,11 @@
+syntax on
+set autoindent
+set number
+set mouse=a
+set pastetoggle=<F2>
+set tabstop=4
+set shiftwidth=4
+set incsearch
+set hlsearch
+set termwinsize=12x0
+set splitbelow
