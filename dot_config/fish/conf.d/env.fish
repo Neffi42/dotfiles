@@ -23,7 +23,7 @@ case Darwin
     set -q CFLAGS; or set -Ux CFLAGS "-I/opt/homebrew/opt/llvm/include -I/opt/homebrew/opt/readline/include"
 end
 
-set -q LS_COLORS; or set -Ux LS_COLORS $(vivid generate catppuccin-mocha)
+# set -q LS_COLORS; or set -Ux LS_COLORS $(vivid generate catppuccin-mocha)
 
 # XDG apps
 set -q LESSHISTFILE; or set -Ux LESSHISTFILE $XDG_DATA_HOME/lesshst
