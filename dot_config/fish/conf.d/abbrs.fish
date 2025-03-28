@@ -5,6 +5,7 @@
 set -q MY_ABBRS_INITIALIZED; and return
 
 abbr -a -- - 'cd -'
+abbr -a -- vim nvim
 
 # single key
 abbr -a -- c clear
@@ -32,7 +33,7 @@ abbr -a -- gpsh 'git push'
 abbr -a -- gsh 'git stash'
 abbr -a -- gst 'git status -sb'
 abbr -a -- gwhoami 'echo "user.name:" (git config user.name) && echo "user.email:" (git config user.email)'
-abbr -a -- lg 'lazygit'
+abbr -a -- lg lazygit
 
 # no need to run over-and-over
 set -g MY_ABBRS_INITIALIZED true
