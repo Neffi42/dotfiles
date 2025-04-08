@@ -6,6 +6,7 @@ set -q MY_ABBRS_INITIALIZED; and return
 
 abbr -a -- - 'cd -'
 abbr -a -- vim nvim
+abbr -a -- py python3
 
 # single key
 abbr -a -- c clear
