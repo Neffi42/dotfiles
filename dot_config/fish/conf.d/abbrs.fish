@@ -28,7 +28,7 @@ abbr -a -- gcm 'git commit -m'
 abbr -a -- gco 'git checkout'
 abbr -a -- gcb 'git checkout -b '
 abbr -a -- glg 'git log'
-abbr -a -- glog git\ log\ --Uraph\ --pretty=\'\%Cred\%h\%Creset\ -\%C\(auto\)\%d\%Creset\ \%s\ \%Cgreen\(\%ad\)\ \%C\(bold\ blue\)\<\%an\>\%Creset\'\ --date=short
+abbr -a -- glog git\ log\ --graph\ --pretty=\'\%Cred\%h\%Creset\ -\%C\(auto\)\%d\%Creset\ \%s\ \%Cgreen\(\%ad\)\ \%C\(bold\ blue\)\<\%an\>\%Creset\'\ --date=short
 abbr -a -- gpll 'git pull'
 abbr -a -- gpsh 'git push'
 abbr -a -- gsh 'git stash'
