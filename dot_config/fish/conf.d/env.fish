@@ -21,6 +21,10 @@ case Darwin
     set -q LDFLAGS; or set -Ux LD_FLAGS "-L/opt/homebrew/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind -L/opt/homebrew/opt/llvm/lib -L/opt/homebrew/opt/readline/lib"
     set -q CPPFLAGS; or set -Ux CPPFLAGS "-I/opt/homebrew/opt/llvm/include -I/opt/homebrew/opt/readline/include"
     set -q CFLAGS; or set -Ux CFLAGS "-I/opt/homebrew/opt/llvm/include -I/opt/homebrew/opt/readline/include"
+case Linux
+    if string match -q '*-orbstack*' (uname -r)
+        set -gx DISPLAY host.docker.internal:0
+    end
 end
 
 # XDG apps
