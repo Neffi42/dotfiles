@@ -5,6 +5,10 @@ README.md
 .config/fish/completions/orb.fish
 {{- end }}
 
+{{- if ne .chezmoi.os "windows" }}
+Documents/WindowsPowerShell/**
+{{- end }}
+
 {{ if eq .chezmoi.os "windows" }}
 .config/fish/**
 .config/zed/**
