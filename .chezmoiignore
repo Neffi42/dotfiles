@@ -4,3 +4,8 @@ README.md
 .config/fish/conf.d/brew.fish
 .config/fish/completions/orb.fish
 {{- end }}
+
+{{ if eq .chezmoi.os "windows" }}
+dot_config/fish/**
+dot_config/zed/**
+{{ end }}
