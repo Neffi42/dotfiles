@@ -6,6 +6,6 @@ README.md
 {{- end }}
 
 {{ if eq .chezmoi.os "windows" }}
-dot_config/fish/**
-dot_config/zed/**
+.config/fish/**
+.config/zed/**
 {{ end }}
