@@ -29,7 +29,6 @@ switch (uname -s)
             set -gx DISPLAY host.docker.internal:0
         end
 end
-z
 
 # XDG apps
 set -q LESSHISTFILE; or set -Ux LESSHISTFILE $XDG_DATA_HOME/lesshst
