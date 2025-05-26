@@ -29,11 +29,7 @@ switch (uname -s)
             set -gx DISPLAY host.docker.internal:0
         end
 end
-
-set -q LS_COLORS; or set -Ux LS_COLORS $(vivid generate catppuccin-mocha)
+z
 
 # XDG apps
 set -q LESSHISTFILE; or set -Ux LESSHISTFILE $XDG_DATA_HOME/lesshst
-
-# Other vars
-set -q FISH_THEME; or set -Ux FISH_THEME "Catppuccin Mocha"
