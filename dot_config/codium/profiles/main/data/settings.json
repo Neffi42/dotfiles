@@ -1,0 +1,52 @@
+{
+    "explorer.confirmDragAndDrop": false,
+    "explorer.confirmDelete": false,
+    "editor.detectIndentation": true,
+    "files.trimTrailingWhitespace": true,
+    "extensions.ignoreRecommendations": true,
+    "workbench.iconTheme": "material-icon-theme",
+    "files.trimFinalNewlines": true,
+    "files.insertFinalNewline": true,
+    "remote.autoForwardPortsSource": "hybrid",
+    "git.openRepositoryInParentFolders": "always",
+    "workbench.startupEditor": "none",
+    "black-formatter.args": [
+        "--line-length=79"
+    ],
+    "[cpp]": {
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+    },
+    "editor.minimap.enabled": false,
+    "files.autoSave": "onWindowChange",
+    "workbench.settings.applyToAllProfiles": [
+        "files.autoSave",
+        "clangd.fallbackFlags",
+        "github.copilot.editor.enableAutoCompletions",
+        "editor.fontFamily"
+    ],
+    "python.analysis.autoImportCompletions": true,
+    "[python]": {
+        "editor.defaultFormatter": "charliermarsh.ruff"
+    },
+    "remote.SSH.remotePlatform": {
+        "oliver": "linux"
+    },
+    "redhat.telemetry.enabled": false,
+    "github.copilot.editor.enableAutoCompletions": false,
+    "42header.username": "abasdere",
+    "42header.email": "abasdere@student.42.fr",
+    "clangd.arguments": [
+        "--header-insertion=never"
+    ],
+    "clangd.checkUpdates": true,
+    "git.confirmSync": false,
+    "editor.dropIntoEditor.preferences": [
+
+    ],
+    "cSpell.userWords": [
+        "Neffi"
+    ],
+    "workbench.colorTheme": "One Dark Pro",
+    "editor.fontFamily": "'JetBrainsMonoNL Nerd Font', 'Droid Sans Mono', 'monospace', monospace",
+    "editor.fontLigatures": true,
+}
