@@ -1,6 +1,6 @@
 [user]
     name = Neffi42
-    email = {{ .email | quote }}
+    email = 114996380+Neffi42@users.noreply.github.com
     signingkey = ~/.ssh/id_sign.pub
 [init]
     defaultBranch = main
