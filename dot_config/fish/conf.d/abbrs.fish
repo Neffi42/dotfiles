@@ -36,5 +36,8 @@ abbr -a -- gst 'git status -sb'
 abbr -a -- gwhoami 'echo "user.name:" (git config user.name) && echo "user.email:" (git config user.email)'
 abbr -a -- lg lazygit
 
+# kubernetes
+abbr -a -- k kubectl
+
 # no need to run over-and-over
 set -g MY_ABBRS_INITIALIZED true
