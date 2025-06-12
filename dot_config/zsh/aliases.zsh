@@ -1,0 +1,32 @@
+# Gotta go fast
+alias c='clear'
+alias h='history'
+alias v='nvim'
+alias k='kubectl'
+alias py='python3'
+alias ..='cd ..'
+
+# Better ls
+alias ls='ls --color=auto'
+alias ll='ls -lh'
+alias la='ls -lah'
+alias ldot='ls -ld .*'
+alias lsa='ls -aGF'
+
+# Zsh
+alias zconf="cd $ZDOTDIR"
+
+# Git
+alias gs='git status -sb'
+alias ga='git add'
+alias gcl='git clone'
+alias gcm='git commit -m'
+alias gsw='git switch'
+alias gswc='git switch -c'
+alias glg='git log'
+alias glog="git\ log\ --graph\ --pretty=\'\%Cred\%h\%Creset\ -\%C\(auto\)\%d\%Creset\ \%s\ \%Cgreen\(\%ad\)\ \%C\(bold\ blue\)\<\%an\>\%Creset\'\ --date=short"
+alias gpll='git pull'
+alias gpsh='git push'
+alias gsh='git stash'
+alias gwhoami='echo "user.name:" (git config user.name) && echo "user.email:" (git config user.email)'
+alias lg='lazygit'

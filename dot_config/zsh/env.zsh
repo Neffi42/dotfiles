@@ -1,0 +1,54 @@
+# Homebrew
+if [[ -z "$HOMEBREW_PREFIX" ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+export_if_unset HOMEBREW_NO_ANALYTICS 1
+
+# Antidote
+antidote_dir="$ZDOTDIR"/.antidote
+[[ -d ${antidote_dir} ]] || git clone --depth=1 https://github.com/mattmc3/antidote.git ${antidote_dir}
+source ${antidote_dir}/antidote.zsh
+antidote load
+
+# Orbstack
+if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
+  . ~/.orbstack/shell/init.zsh 2>/dev/null || :
+fi
+
+# Fnm
+if which fnm >/dev/null 2>&1; then
+  eval "$(fnm env --use-on-cd --shell zsh)"
+fi
+
+# Editors
+export_if_unset PAGER 'less -FRX'
+export_if_unset VISUAL codium
+export_if_unset EDITOR nvim
+
+# OS related env
+case "$(uname -s)" in
+Darwin)
+  bindkey '\e[H' beginning-of-line # fn + Left
+  bindkey '\e[F' end-of-line       # fn + Right
+
+  export_if_unset BROWSER open
+  export_if_unset LDFLAGS "-L$HOMEBREW_PREFIX/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind -L/opt/homebrew/opt/llvm/lib -L/opt/homebrew/opt/readline/lib"
+  export_if_unset CPPFLAGS "-I$HOMEBREW_PREFIX/opt/llvm/include -I/opt/homebrew/opt/readline/include"
+  export_if_unset CFLAGS "-I$HOMEBREW_PREFIX/opt/llvm/include -I/opt/homebrew/opt/readline/include"
+  export_if_unset JAVA_HOME "/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+  export_if_unset ANDROID_HOME "$HOME/Library/Android/sdk"
+
+  if [[ -d "$ANDROID_HOME/ndk" ]]; then
+    latest_ndk=$(ls -1 "$ANDROID_HOME/ndk" | sort -V | tail -n1)
+    : ${NDK_HOME:="$ANDROID_HOME/ndk/$latest_ndk"}
+    export NDK_HOME
+  fi
+  ;;
+
+Linux)
+  if [[ "$(uname -r)" == *-orbstack* ]]; then
+    export DISPLAY="host.docker.internal:0"
+  fi
+  ;;
+esac
