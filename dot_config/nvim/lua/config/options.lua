@@ -6,4 +6,4 @@
 vim.g.autoformat = false
 
 -- Python
-vim.g.lazyvim_python_lsp = "ruff"
+-- vim.g.lazyvim_python_lsp = "ruff"
