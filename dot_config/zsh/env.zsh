@@ -1,9 +1,10 @@
 # Homebrew
-if [[ -z "$HOMEBREW_PREFIX" ]]; then
-  eval "$(/opt/homebrew/bin/brew shellenv)"
+if [[ -d "/opt/homebrew" ]]; then
+  if [[ -z "$HOMEBREW_PREFIX" ]]; then
+    eval "$(/opt/homebrew/bin/brew shellenv)"
+  fi
+  export_if_unset HOMEBREW_NO_ANALYTICS 1
 fi
-
-export_if_unset HOMEBREW_NO_ANALYTICS 1
 
 # Antidote
 antidote_dir="$ZDOTDIR"/.antidote
