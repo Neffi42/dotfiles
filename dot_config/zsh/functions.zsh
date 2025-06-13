@@ -7,7 +7,7 @@ export_if_unset() {
   fi
 }
 
-man() {
+man_colored () {
   LESS_TERMCAP_md=$'\e[01;31m' \
   LESS_TERMCAP_me=$'\e[0m' \
   LESS_TERMCAP_us=$'\e[01;32m' \
