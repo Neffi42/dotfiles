@@ -17,9 +17,11 @@ if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
   . ~/.orbstack/shell/init.zsh 2>/dev/null || :
 fi
 
-# Fnm
-if which fnm >/dev/null 2>&1; then
-  eval "$(fnm env --use-on-cd --shell zsh)"
+# fnm
+FNM_PATH="/home/neffi/.local/share/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="/home/neffi/.local/share/fnm:$PATH"
+  eval "`fnm env`"
 fi
 
 # Editors
