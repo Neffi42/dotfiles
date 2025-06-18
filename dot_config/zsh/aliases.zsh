@@ -2,6 +2,7 @@
 alias c='clear'
 alias h='history'
 alias v='nvim'
+alias sv='sudo -sE nvim'
 alias k='kubectl'
 alias py='python3'
 alias ..='cd ..'
