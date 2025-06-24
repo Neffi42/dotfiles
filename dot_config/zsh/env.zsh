@@ -18,9 +18,9 @@ if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
 fi
 
 # fnm
-FNM_PATH="/home/neffi/.local/share/fnm"
+FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
-  export PATH="/home/neffi/.local/share/fnm:$PATH"
+  export PATH="$HOME/.local/share/fnm:$PATH"
   eval "`fnm env`"
 fi
 
