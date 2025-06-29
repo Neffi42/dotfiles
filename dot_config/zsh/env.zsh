@@ -1,3 +1,13 @@
+# XDG
+export_if_unset XDG_CONFIG_HOME "$HOME/.config/"
+export_if_unset XDG_DATA_HOME "$HOME/.local/share"
+export_if_unset XDG_STATE_HOME "$HOME/.local/state"
+export_if_unset XDG_CACHE_HOME "$HOME/.cache"
+
+for dir in "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"; do
+  [[ -d "$dir" ]] || mkdir -p "$dir"
+done
+
 # Homebrew
 if [[ -d "/opt/homebrew" ]]; then
   if [[ -z "$HOMEBREW_PREFIX" ]]; then

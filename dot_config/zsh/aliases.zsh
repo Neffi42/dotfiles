@@ -1,8 +1,6 @@
 # Gotta go fast
 alias c='clear'
 alias h='history'
-alias v='nvim'
-alias sv='sudo -sE nvim'
 alias k='kubectl'
 alias py='python3'
 alias ..='cd ..'
@@ -16,6 +14,11 @@ alias lsa='ls -aGF'
 
 # Zsh
 alias zconf="cd $ZDOTDIR"
+
+# NeoVim
+alias v='nvim'
+alias sv='sudo -sE nvim'
+alias vconf="cd $XDG_CONFIG_HOME/nvim"
 
 # Git
 alias gs='git status -sb'
