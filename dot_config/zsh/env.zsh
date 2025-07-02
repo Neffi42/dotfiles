@@ -43,6 +43,7 @@ export_if_unset EDITOR nvim
 case "$(uname -s)" in
 Darwin)
   export_if_unset BROWSER open
+  export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
   export_if_unset LDFLAGS "-L$HOMEBREW_PREFIX/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind -L/opt/homebrew/opt/llvm/lib -L/opt/homebrew/opt/readline/lib"
   export_if_unset CPPFLAGS "-I$HOMEBREW_PREFIX/opt/llvm/include -I/opt/homebrew/opt/readline/include"
   export_if_unset CFLAGS "-I$HOMEBREW_PREFIX/opt/llvm/include -I/opt/homebrew/opt/readline/include"
