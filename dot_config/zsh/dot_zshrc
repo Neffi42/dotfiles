@@ -2,19 +2,18 @@
 [[ $- != *i* ]] && return
 
 source_zsh_files() {
-  local -a prio_files=("functions.zsh")
+  prio_files=("functions.zsh" "env.zsh")
 
   # Source priority files first
-  for file in "$ZDOTDIR"/"${prio_files[@]}"; do
-    # shellcheck source=/dev/null
-    [[ -f "$file" ]] && . "$file"
+  for file in "${prio_files[@]}"; do
+    fullpath="$ZDOTDIR/$file"
+    [[ -f $fullpath ]] && . "$fullpath"
   done
 
   # Source other .zsh files not already in prio_files
   for file in "$ZDOTDIR"/*.zsh; do
-    local filename="${file##*/}"  # Strip path to get just the filename
+    filename="${file##*/}"
     if (( ! ${prio_files[(Ie)$filename]} )); then
-      # shellcheck source=/dev/null
       [[ -f $file ]] && . "$file"
     fi
   done

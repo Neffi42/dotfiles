@@ -1,5 +1,5 @@
 # XDG
-export_if_unset XDG_CONFIG_HOME "$HOME/.config/"
+export_if_unset XDG_CONFIG_HOME "$HOME/.config"
 export_if_unset XDG_DATA_HOME "$HOME/.local/share"
 export_if_unset XDG_STATE_HOME "$HOME/.local/state"
 export_if_unset XDG_CACHE_HOME "$HOME/.cache"

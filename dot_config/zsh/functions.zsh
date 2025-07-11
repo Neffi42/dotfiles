@@ -1,6 +1,6 @@
 export_if_unset() {
-  local key="$1"
-  local value="$2"
+  key="$1"
+  value="$2"
 
   if [[ -z "${(P)key}" ]]; then
     export $key="$value"
