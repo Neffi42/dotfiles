@@ -34,3 +34,12 @@ alias gpsh='git push'
 alias gsh='git stash'
 alias gwhoami='echo "user.name:" (git config user.name) && echo "user.email:" (git config user.email)'
 alias lg='lazygit'
+
+# C/C++
+if [[ ! -z $CC ]]; then
+  alias cc="$CC"
+fi
+
+if [[ ! -z $CXX ]]; then
+  alias c++="$CXX"
+fi

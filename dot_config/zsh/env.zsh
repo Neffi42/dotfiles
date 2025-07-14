@@ -48,10 +48,14 @@ export_if_unset EDITOR nvim
 case "$(uname -s)" in
 Darwin)
   export_if_unset BROWSER open
-  export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
-  export_if_unset LDFLAGS "-L$HOMEBREW_PREFIX/opt/llvm/lib/c++ -L/opt/homebrew/opt/llvm/lib/unwind -lunwind -L/opt/homebrew/opt/llvm/lib -L/opt/homebrew/opt/readline/lib"
-  export_if_unset CPPFLAGS "-I$HOMEBREW_PREFIX/opt/llvm/include -I/opt/homebrew/opt/readline/include"
-  export_if_unset CFLAGS "-I$HOMEBREW_PREFIX/opt/llvm/include -I/opt/homebrew/opt/readline/include"
+
+  export PATH="$(brew --prefix llvm)/bin:$PATH"
+  export CC="$(brew --prefix llvm)/bin/clang"
+  export CXX="$(brew --prefix llvm)/bin/clang++"
+  export_if_unset LDFLAGS "-L$(brew --prefix llvm)/lib/c++ -L$(brew --prefix llvm)/lib/unwind -lunwind -L$(brew --prefix llvm)/lib -L$(brew --prefix readline)/lib"
+  export_if_unset CPPFLAGS "-I$(brew --prefix llvm)/include -I$(brew --prefix readline)/include"
+  export_if_unset CFLAGS "-I$(brew --prefix llvm)/include -I$(brew --prefix readline)/include"
+
   export_if_unset JAVA_HOME "/Applications/Android Studio.app/Contents/jbr/Contents/Home"
   export_if_unset ANDROID_HOME "$HOME/Library/Android/sdk"
 
