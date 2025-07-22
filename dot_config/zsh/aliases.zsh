@@ -4,6 +4,7 @@ alias h='history'
 alias k='kubectl'
 alias py='python3'
 alias ..='cd ..'
+alias dbg='pwndbg'
 
 # Better ls
 alias ls='ls --color=auto'
