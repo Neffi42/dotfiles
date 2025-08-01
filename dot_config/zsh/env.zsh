@@ -39,6 +39,11 @@ if which mangohud >/dev/null 2>&1; then
   export_if_unset MANGOHUD 1
 fi
 
+# Mise
+if [[ -f $HOME/.local/bin/mise ]]; then
+    eval "$($HOME/.local/bin/mise activate zsh)"
+fi
+
 # Editors
 export_if_unset PAGER 'less -FRX'
 export_if_unset VISUAL codium
