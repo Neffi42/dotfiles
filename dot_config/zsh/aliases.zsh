@@ -44,3 +44,8 @@ fi
 if [[ ! -z $CXX ]]; then
   alias c++="$CXX"
 fi
+
+# Ssh
+if [[ $TERM == xterm-ghostty ]]; then
+    alias ssh=ghostty_ssh
+fi

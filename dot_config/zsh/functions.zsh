@@ -16,3 +16,7 @@ man_colored () {
   LESS_TERMCAP_se=$'\e[0m' \
   command man "$@"
 }
+
+ghostty_ssh() {
+    TERM=xterm-256color command ssh "$@"
+}
