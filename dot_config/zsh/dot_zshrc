@@ -2,21 +2,25 @@
 [[ $- != *i* ]] && return
 
 source_zsh_files() {
-  prio_files=("functions.zsh" "env.zsh")
+    prio_files=("functions.zsh" "env.zsh")
+    last_file="$ZDOTDIR/last.zsh"
 
-  # Source priority files first
-  for file in "${prio_files[@]}"; do
-    fullpath="$ZDOTDIR/$file"
-    [[ -f $fullpath ]] && . "$fullpath"
-  done
+    # Source priority files first
+    for file in "${prio_files[@]}"; do
+        fullpath="$ZDOTDIR/$file"
+        [[ -f $fullpath ]] && . "$fullpath"
+    done
 
-  # Source other .zsh files not already in prio_files
-  for file in "$ZDOTDIR"/*.zsh; do
-    filename="${file##*/}"
-    if (( ! ${prio_files[(Ie)$filename]} )); then
-      [[ -f $file ]] && . "$file"
-    fi
-  done
+    # Source other .zsh files not already in prio_files
+    for file in "$ZDOTDIR"/*.zsh; do
+        filename="${file##*/}"
+        if [[ $file != "$last_file" ]] && (( ! ${prio_files[(Ie)$filename]} )); then
+            [[ -f $file ]] && . "$file"
+        fi
+    done
+
+    # Source last.zsh at the very end if it exists
+    [[ -f $last_file ]] && . "$last_file"
 }
 
 source_zsh_files
