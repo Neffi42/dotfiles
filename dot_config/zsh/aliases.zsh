@@ -38,11 +38,11 @@ alias lg='lazygit'
 
 # C/C++
 if [[ ! -z $CC ]]; then
-  alias cc="$CC"
+    alias cc="$CC"
 fi
 
 if [[ ! -z $CXX ]]; then
-  alias c++="$CXX"
+    alias c++="$CXX"
 fi
 
 # Ssh
