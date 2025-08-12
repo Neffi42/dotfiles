@@ -33,6 +33,7 @@ alias glog="git\ log\ --graph\ --pretty=\'\%Cred\%h\%Creset\ -\%C\(auto\)\%d\%Cr
 alias gpll='git pull'
 alias gpsh='git push'
 alias gsh='git stash'
+alias gf='git fetch'
 alias gwhoami='echo "user.name:" (git config user.name) && echo "user.email:" (git config user.email)'
 alias lg='lazygit'
 
