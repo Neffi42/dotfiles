@@ -44,6 +44,11 @@ if [[ -f $HOME/.local/bin/mise ]]; then
     eval "$($HOME/.local/bin/mise activate zsh)"
 fi
 
+# Opam
+if command -v opam >/dev/null 2>&1; then
+    . "$HOME/.opam/opam-init/init.zsh"
+fi
+
 # Editors
 export_if_unset PAGER 'less -FRX'
 export_if_unset VISUAL codium
