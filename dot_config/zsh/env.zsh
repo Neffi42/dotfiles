@@ -51,7 +51,7 @@ fi
 
 # Editors
 export_if_unset PAGER 'less -FRX'
-export_if_unset VISUAL codium
+export_if_unset VISUAL nvim
 export_if_unset EDITOR nvim
 
 # OS related env
