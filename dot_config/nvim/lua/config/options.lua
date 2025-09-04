@@ -3,11 +3,11 @@
 -- Add any additional options here
 
 local opt = vim.opt
-
-vim.g.autoformat = false
-
 opt.clipboard = "unnamedplus"
 opt.expandtab = true
 opt.tabstop = 4
 opt.shiftwidth = 4
 opt.softtabstop = 4
+
+local g = vim.g
+g.autoformat = false
