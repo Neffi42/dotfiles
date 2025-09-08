@@ -1,13 +1,18 @@
-return {
-  {
-    "olimorris/onedarkpro.nvim",
-    priority = 1000, -- Ensure it loads first
-  },
+local dark_theme = "onedark"
+local light_theme = "onelight"
 
-  {
-    "LazyVim/LazyVim",
-    opts = {
-      colorscheme = "onedark",
+local function toggle_theme()
+    local new = (vim.g.colors_name == dark_theme) and light_theme or dark_theme
+    vim.cmd("colorscheme " .. new)
+end
+
+return {
+    {
+        "olimorris/onedarkpro.nvim",
+        priority = 1000, -- Ensure it loads first
+        config = function()
+            vim.cmd.colorscheme(dark_theme)
+            vim.keymap.set("n", "<leader>ut", toggle_theme, { desc = "Toggle light/dark theme" })
+        end,
     },
-  },
 }
