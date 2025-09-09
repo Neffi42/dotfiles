@@ -2,12 +2,14 @@
 -- Default options that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/options.lua
 -- Add any additional options here
 
-local opt = vim.opt
-opt.clipboard = "unnamedplus"
-opt.expandtab = true
-opt.tabstop = 4
-opt.shiftwidth = 4
-opt.softtabstop = 4
+-- Shared clipboard
+vim.opt.clipboard = "unnamedplus"
 
-local g = vim.g
-g.autoformat = false
+-- Tab settings
+vim.opt.expandtab = true
+vim.opt.tabstop = 4
+vim.opt.shiftwidth = 4
+vim.opt.softtabstop = 4
+
+-- Disabled auto formatting
+vim.g.autoformat = false
