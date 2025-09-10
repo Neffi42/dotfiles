@@ -55,12 +55,12 @@ export_if_unset VISUAL nvim
 export_if_unset EDITOR nvim
 
 # Set default color theme
-export_if_unset OS_THEME "Dark"
+[[ -z "${SSH_CONNECTION}" ]] && export_if_unset OS_THEME "Dark"
 
 # OS related env
 case "$(uname -s)" in
 Darwin)
-    check_macos_theme
+    [[ -z "${SSH_CONNECTION}" ]] && check_macos_theme
 
     export_if_unset BROWSER open
 
@@ -82,7 +82,7 @@ Darwin)
     ;;
 
 Linux)
-    check_linux_theme
+    [[ -z "${SSH_CONNECTION}" ]] && check_linux_theme
 
     if [[ "$(uname -r)" == *-orbstack* ]]; then
         export DISPLAY="host.docker.internal:0"
