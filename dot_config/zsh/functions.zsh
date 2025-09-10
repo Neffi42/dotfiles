@@ -41,3 +41,8 @@ check_macos_theme() {
         export_if_diff OS_THEME  "Light"
     fi
 }
+
+check_linux_theme() {
+    # TODO
+    return
+}

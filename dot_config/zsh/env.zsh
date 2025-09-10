@@ -82,6 +82,8 @@ Darwin)
     ;;
 
 Linux)
+    check_linux_theme
+
     if [[ "$(uname -r)" == *-orbstack* ]]; then
         export DISPLAY="host.docker.internal:0"
     fi
