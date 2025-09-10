@@ -21,6 +21,7 @@ Documents/**
 .config/zsh/.zcompdump
 .config/zsh/.zcompcache
 .config/zsh/local.zsh
+.config/zsh/.zsh_sessions
 
 **/.gdb_history
 **/.DS_Store
