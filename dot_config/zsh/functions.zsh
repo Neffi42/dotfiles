@@ -7,6 +7,18 @@ export_if_unset() {
     fi
 }
 
+export_if_diff() {
+    key="$1"
+    value="$2"
+
+    [[ -z "${key}" ]] && return 1
+    [[ -z "${value}" ]] && return 1
+
+    if [[ "$value" != "${key}" ]]; then
+        export $key="$value"
+    fi
+}
+
 man_colored () {
     LESS_TERMCAP_md=$'\e[01;31m' \
     LESS_TERMCAP_me=$'\e[0m' \
@@ -19,4 +31,13 @@ man_colored () {
 
 ghostty_ssh() {
     TERM=xterm-256color command ssh "$@"
+}
+
+check_macos_theme() {
+    if defaults read -g AppleInterfaceStyle 2>/dev/null | grep -q Dark; then
+        echo "Dark Mode"
+        export_if_diff OS_THEME "Dark"
+    else
+        export_if_diff OS_THEME  "Light"
+    fi
 }

@@ -54,9 +54,14 @@ export_if_unset PAGER 'less -FRX'
 export_if_unset VISUAL nvim
 export_if_unset EDITOR nvim
 
+# Set default color theme
+export_if_unset OS_THEME "Dark"
+
 # OS related env
 case "$(uname -s)" in
 Darwin)
+    check_macos_theme
+
     export_if_unset BROWSER open
 
     export PATH="$(brew --prefix llvm)/bin:$PATH"
