@@ -42,6 +42,13 @@ check_macos_theme() {
 }
 
 check_linux_theme() {
-    # TODO
-    return
+    if [[ -z "$XDG_CURRENT_DESKTOP" ]] || [[ "$XDG_CURRENT_DESKTOP" != "GNOME" ]]; then
+        return
+    fi
+
+    if [[ `gsettings get org.gnome.desktop.interface color-scheme` =~ 'dark' ]]; then
+        export_if_diff OS_THEME "Dark"
+    else
+        export_if_diff OS_THEME  "Light"
+    fi
 }
