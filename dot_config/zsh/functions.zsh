@@ -35,7 +35,6 @@ ghostty_ssh() {
 
 check_macos_theme() {
     if defaults read -g AppleInterfaceStyle 2>/dev/null | grep -q Dark; then
-        echo "Dark Mode"
         export_if_diff OS_THEME "Dark"
     else
         export_if_diff OS_THEME  "Light"
