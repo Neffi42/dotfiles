@@ -32,7 +32,7 @@ alias glg='git log'
 alias glog="git\ log\ --graph\ --pretty=\'\%Cred\%h\%Creset\ -\%C\(auto\)\%d\%Creset\ \%s\ \%Cgreen\(\%ad\)\ \%C\(bold\ blue\)\<\%an\>\%Creset\'\ --date=short"
 alias gpll='git pull'
 alias gpsh='git push'
-alias gpfl='git push --force-with-lease'
+alias gpf='git push --force-with-lease --force-if-includes'
 alias gsh='git stash'
 alias gf='git fetch'
 alias gwhoami='echo "user.name:" (git config user.name) && echo "user.email:" (git config user.email)'
