@@ -45,7 +45,7 @@ if [[ -f $HOME/.local/bin/mise ]]; then
 fi
 
 # Opam
-if command -v opam >/dev/null 2>&1; then
+if [[ -f "$HOME/.opam/opam-init/init.zsh" ]]; then
     . "$HOME/.opam/opam-init/init.zsh"
 fi
 
