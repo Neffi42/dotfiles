@@ -4,6 +4,9 @@ export_if_unset XDG_DATA_HOME "$HOME/.local/share"
 export_if_unset XDG_STATE_HOME "$HOME/.local/state"
 export_if_unset XDG_CACHE_HOME "$HOME/.cache"
 
+export_if_unset ZSH_HOME "$ZDOTDIR"
+export_if_unset NVIM_HOME "$XDG_CONFIG_HOME/nvim"
+
 for dir in "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"; do
     [[ -d "$dir" ]] || mkdir -p "$dir"
 done
