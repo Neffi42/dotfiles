@@ -51,3 +51,8 @@ fi
 if [[ $TERM == xterm-ghostty ]]; then
     alias ssh=ghostty_ssh
 fi
+
+# Podman
+if command -v podman >/dev/null 2>&1; then
+    alias docker="podman"
+fi
