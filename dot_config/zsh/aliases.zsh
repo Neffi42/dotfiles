@@ -17,9 +17,14 @@ alias lsa='ls -aGF'
 alias zconf="cd $ZDOTDIR"
 
 # NeoVim
-alias v='nvim'
-alias sv='sudo -sE nvim'
-alias vconf="cd $XDG_CONFIG_HOME/nvim"
+if command -v nvim >/dev/null 2>&1; then
+    alias v='nvim'
+    alias sv='sudo -sE nvim'
+    alias vconf="cd $XDG_CONFIG_HOME/nvim"
+else
+    alias v='vim'
+    alias sv='sudo -sE vim'
+fi
 
 # Git
 alias gs='git status -sb'
