@@ -9,7 +9,6 @@
     "files.insertFinalNewline": true,
     "remote.autoForwardPortsSource": "hybrid",
     "git.openRepositoryInParentFolders": "always",
-    "workbench.startupEditor": "none",
     "black-formatter.args": [
         "--line-length=79"
     ],
