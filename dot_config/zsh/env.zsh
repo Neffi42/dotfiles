@@ -57,6 +57,13 @@ if command -v podman >/dev/null 2>&1; then
     export_if_unset PODMAN_COMPOSE_WARNING_LOGS 0
 fi
 
+# Go
+if command -v go >/dev/null 2>&1; then
+    export_if_unset GOPATH "$HOME/.local/share/go"
+    export_if_unset GOBIN "$GOPATH/bin"
+    export PATH="$GOBIN:$PATH"
+fi
+
 # Editors
 export_if_unset PAGER 'less -FRX'
 export_if_unset VISUAL nvim
