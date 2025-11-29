@@ -33,7 +33,7 @@ fi
 # fnm
 FNM_PATH="$HOME/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
-    export PATH="$HOME/.local/share/fnm:$PATH"
+    export PATH="$PATH:$HOME/.local/share/fnm"
     eval "$(fnm env)"
 fi
 
@@ -61,7 +61,7 @@ fi
 if command -v go >/dev/null 2>&1; then
     export_if_unset GOPATH "$HOME/.local/share/go"
     export_if_unset GOBIN "$GOPATH/bin"
-    export PATH="$GOBIN:$PATH"
+    export PATH="$PATH:$GOBIN"
 fi
 
 # Editors
@@ -79,7 +79,7 @@ Darwin)
 
     export_if_unset BROWSER open
 
-    export PATH="$(brew --prefix llvm)/bin:$PATH"
+    export PATH="$PATH:$(brew --prefix llvm)/bin"
     export CC="$(brew --prefix llvm)/bin/clang"
     export CXX="$(brew --prefix llvm)/bin/clang++"
     export_if_unset LDFLAGS "-L$(brew --prefix llvm)/lib/c++ -L$(brew --prefix llvm)/lib/unwind -lunwind -L$(brew --prefix llvm)/lib -L$(brew --prefix readline)/lib"
