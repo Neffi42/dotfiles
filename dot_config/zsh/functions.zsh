@@ -29,8 +29,15 @@ man_colored () {
     command man "$@"
 }
 
+ghostty_cmd() {
+    local cmd="$1"
+    shift
+
+    TERM=xterm-256color command "$cmd" "$@"
+}
+
 ghostty_ssh() {
-    TERM=xterm-256color command ssh "$@"
+    ghostty_cmd ssh "$@"
 }
 
 check_macos_theme() {
