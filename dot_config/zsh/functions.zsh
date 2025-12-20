@@ -59,3 +59,11 @@ check_linux_theme() {
         export_if_diff OS_THEME  "Light"
     fi
 }
+
+set_theme() {
+    local theme="$1"
+
+    [[ -z "${theme}" ]] && theme="Dark"
+
+    export OS_THEME="$theme"
+}
