@@ -40,6 +40,10 @@ ghostty_ssh() {
     ghostty_cmd ssh "$@"
 }
 
+ssh-awake() {
+    ssh -t "$@" "systemd-inhibit --what=sleep --who='ssh-awake' --why='Remote session active' --mode=block zsh -l"
+}
+
 check_macos_theme() {
     if defaults read -g AppleInterfaceStyle 2>/dev/null | grep -q Dark; then
         export_if_diff OS_THEME "Dark"
