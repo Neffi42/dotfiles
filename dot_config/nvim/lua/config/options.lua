@@ -5,11 +5,5 @@
 -- Shared clipboard
 vim.opt.clipboard = "unnamedplus"
 
--- Tab settings
-vim.opt.expandtab = true
-vim.opt.tabstop = 4
-vim.opt.shiftwidth = 4
-vim.opt.softtabstop = 4
-
 -- Disabled auto formatting
 vim.g.autoformat = false
