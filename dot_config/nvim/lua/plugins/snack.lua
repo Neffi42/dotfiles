@@ -7,7 +7,7 @@ return {
             vim.g.snacks_copilot_enabled = true
             snacks
                 .toggle({
-                    name = "Toggle (Copilot Completion)",
+                    name = "Toggle (Copilot)",
                     color = {
                         enabled = "azure",
                         disabled = "orange",

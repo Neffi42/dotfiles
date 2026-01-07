@@ -47,11 +47,6 @@ if [[ -f $HOME/.local/bin/mise ]]; then
     eval "$($HOME/.local/bin/mise activate zsh)"
 fi
 
-# Opam
-if [[ -f "$HOME/.opam/opam-init/init.zsh" ]]; then
-    . "$HOME/.opam/opam-init/init.zsh"
-fi
-
 # Podman
 if command -v podman >/dev/null 2>&1; then
     export_if_unset PODMAN_COMPOSE_WARNING_LOGS 0
