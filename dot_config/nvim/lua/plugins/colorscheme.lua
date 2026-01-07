@@ -18,7 +18,10 @@ return {
         priority = 1000, -- Ensure it loads first
         config = function()
             set_default_theme()
-            vim.keymap.set("n", "<leader>ut", toggle_theme, { desc = "Toggle light/dark theme" })
+vim.keymap.set("n", "<leader>ut", function()
+    vim.notify("Triggered: Toggle light/dark theme")
+    toggle_theme()
+end, { desc = "Toggle light/dark theme" })
         end,
     },
 }

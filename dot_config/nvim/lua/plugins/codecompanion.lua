@@ -1,3 +1,14 @@
+local function ensure_copilot_and_run(cmd, notify_msg)
+    if not vim.g.snacks_copilot_enabled then
+        vim.g.snacks_copilot_enabled = true
+        require("copilot.command").enable()
+    end
+    if notify_msg then
+        vim.notify(notify_msg)
+    end
+    vim.cmd(cmd)
+end
+
 return {
     "olimorris/codecompanion.nvim",
     dependencies = {
@@ -9,15 +20,31 @@ return {
             log_level = "TRACE",
         },
     },
+
     keys = {
-        { "<leader>a", nil, desc = "AI/CodeCompanion" },
-        { "<leader>aa", "<cmd>CodeCompanionActions<cr>", mode = { "n", "v" }, desc = "CodeCompanion Actions" },
+        {
+            "<leader>aa",
+            function()
+                ensure_copilot_and_run("CodeCompanionActions", "Triggered: CodeCompanion Actions")
+            end,
+            mode = { "n", "v" },
+            desc = "CodeCompanion Actions",
+        },
         {
             "<leader>ac",
-            "<cmd>CodeCompanionChat Toggle<cr>",
+            function()
+                ensure_copilot_and_run("CodeCompanionChat Toggle", "Triggered: Toggle CodeCompanion Chat")
+            end,
             mode = { "n", "v" },
             desc = "Toggle CodeCompanion Chat",
         },
-        { "ay", "<cmd>CodeCompanionChat Add<cr>", mode = "v", desc = "Add to CodeCompanion Chat" },
+        {
+            "ay",
+            function()
+                ensure_copilot_and_run("CodeCompanionChat Add", "Triggered: Add to CodeCompanion Chat")
+            end,
+            mode = "v",
+            desc = "Add to CodeCompanion Chat",
+        },
     },
 }
