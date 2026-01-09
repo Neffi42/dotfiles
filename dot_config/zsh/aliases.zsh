@@ -34,7 +34,7 @@ alias gcm='git commit -m'
 alias gsw='git switch'
 alias gswc='git switch -c'
 alias glg='git log'
-alias glog="git\ log\ --graph\ --pretty=\'\%Cred\%h\%Creset\ -\%C\(auto\)\%d\%Creset\ \%s\ \%Cgreen\(\%ad\)\ \%C\(bold\ blue\)\<\%an\>\%Creset\'\ --date=short"
+alias glog='git log --oneline --graph --decorate --all'
 alias gpll='git pull'
 alias gpsh='git push'
 alias gpf='git push --force-with-lease --force-if-includes'
