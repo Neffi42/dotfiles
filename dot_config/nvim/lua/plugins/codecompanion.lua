@@ -1,12 +1,13 @@
 local function ensure_copilot_and_run(cmd, notify_msg)
-    if not vim.g.snacks_copilot_enabled then
-        vim.g.snacks_copilot_enabled = true
-        require("copilot.command").enable()
+    if not vim.g.copilot_enabled then
+        ToggleCopilot()
     end
+
+    vim.cmd(cmd)
+
     if notify_msg then
         vim.notify(notify_msg)
     end
-    vim.cmd(cmd)
 end
 
 return {
@@ -20,7 +21,6 @@ return {
             log_level = "TRACE",
         },
     },
-
     keys = {
         {
             "<leader>aa",
@@ -45,6 +45,14 @@ return {
             end,
             mode = "v",
             desc = "Add to CodeCompanion Chat",
+        },
+        {
+            "<leader>at",
+            function()
+                ToggleCopilot()
+            end,
+            mode = { "n", "v" },
+            desc = "Toggled Copilot",
         },
     },
 }
