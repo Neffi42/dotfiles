@@ -1,23 +1,21 @@
 [user]
-    name = Neffi42
-    email = 114996380+Neffi42@users.noreply.github.com
-    signingkey = ~/.ssh/id_sign.pub
+  name = Neffi42
+  email = me@neffi.fr
+	signingkey = /home/neffi/.ssh/id_ed25519.pub
 [init]
-    defaultBranch = main
-[tag]
-	gpgsign = true
-[gpg]
-    format = ssh
-[commit]
-    gpgsign = true
+  defaultBranch = main
 [core]
-	excludesfile = ~/.gitignore
-	editor = nvim
+  excludesfile = ~/.gitignore
+  editor = nvim
 [push]
-	autosetupremote = true
+  autosetupremote = true
 [pull]
-	ff = only
+  ff = only
 [fetch]
-	prune = true
+  prune = true
 [color]
-	ui = auto
+  ui = auto
+[gpg]
+  format = ssh
+[commit]
+  gpgsign = true
