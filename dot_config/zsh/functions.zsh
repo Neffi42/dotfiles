@@ -73,14 +73,26 @@ set_theme() {
 }
 
 fresh() {
-  if [[ "$OS" == "Darwin" ]]; then
-    brew update && brew upgrade && brew cleanup
-  elif [[ "$OS" == "Linux" ]]; then
-    local distro="$(grep "^ID=" /etc/os-release | cut -d= -f2 | tr -d '"')"
-    if [[ "$distro" == "debian" ]]; then
-      sudo apt update && sudo apt upgrade -y && sudo apt autoremove
-    fi
-  else
-    echo "Unknown OS"
-  fi
+  case "$OS" in
+    Darwin)
+      brew update && brew upgrade
+      ;;
+    Linux)
+      local distro="$(grep "^ID=" /etc/os-release | cut -d= -f2 | tr -d '"')"
+      case "$distro" in
+        debian)
+          sudo apt update && sudo apt upgrade -y
+          ;;
+        arch)
+          yay -Suy
+          ;;
+        *)
+          echo "Unsupported Linux distribution: $distro"
+          ;;
+      esac
+      ;;
+    *)
+      echo "Unsupported OS: $OS"
+      ;;
+  esac
 }
