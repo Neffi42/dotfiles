@@ -68,7 +68,8 @@ export_if_unset EDITOR nvim
 [[ -z "${SSH_CONNECTION}" ]] && export_if_unset OS_THEME "Dark"
 
 # OS related env
-case "$(uname -s)" in
+export_if_unset OS "$(uname -s)"
+case "$OS" in
 Darwin)
     [[ -z "${SSH_CONNECTION}" ]] && check_macos_theme
 

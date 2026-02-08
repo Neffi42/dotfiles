@@ -71,3 +71,16 @@ set_theme() {
 
     export OS_THEME="$theme"
 }
+
+fresh() {
+  if [[ "$OS" == "Darwin" ]]; then
+    brew update && brew upgrade && brew cleanup
+  elif [[ "$OS" == "Linux" ]]; then
+    local distro="$(grep "^ID=" /etc/os-release | cut -d= -f2 | tr -d '"')"
+    if [[ "$distro" == "debian" ]]; then
+      sudo apt update && sudo apt upgrade -y && sudo apt autoremove
+    fi
+  else
+    echo "Unknown OS"
+  fi
+}
