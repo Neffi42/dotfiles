@@ -70,7 +70,7 @@ export_if_unset EDITOR nvim
 # OS related env
 export_if_unset OS "$(uname -s)"
 case "$OS" in
-Darwin)
+  Darwin)
     [[ -z "${SSH_CONNECTION}" ]] && check_macos_theme
 
     export_if_unset BROWSER open
@@ -92,7 +92,7 @@ Darwin)
     fi
     ;;
 
-Linux)
+  Linux)
     [[ -z "${SSH_CONNECTION}" ]] && check_linux_theme
 
     if [[ "$(uname -r)" == *-orbstack* ]]; then
