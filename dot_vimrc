@@ -39,7 +39,6 @@ set smartindent               " Smart indent
 syntax enable                 " Syntax highlighting
 set number                    " Line numbers
 set relativenumber            " Relative line numbers
-set cursorline                " Highlight current line
 set showmatch                 " Show matching brackets
 set showcmd                   " Show command in status line
 set showmode                  " Show current mode
@@ -119,7 +118,7 @@ nnoremap n nzzzv
 nnoremap N Nzzzv
 
 " Quick save
-nnoremap <leader>w :w<CR>
+nnoremap <C-s> :w<CR>
 
 " Quick quit
 nnoremap <leader>q :q<CR>
