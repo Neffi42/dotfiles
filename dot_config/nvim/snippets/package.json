@@ -1,13 +1,15 @@
 {
-    "name": "custom-snippets",
-    "contributes": {
-        "snippets": [
-            {
-                "language": [
-                    "python"
-                ],
-                "path": "./python.json"
-            }
-        ]
-    }
+  "name": "custom-snippets",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "python",
+        "path": "./python.json"
+      },
+      {
+        "language": "yaml",
+        "path": "./kubernetes.json"
+      }
+    ]
+  }
 }
