@@ -1,0 +1,2 @@
+" Source shared settings with vimrc
+source ~/.config/vim/vimrc.shared
