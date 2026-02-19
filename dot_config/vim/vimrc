@@ -1,34 +1,5 @@
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Maintainer:
-"       Amir Salihefendic - @amix3k
-"
-" Awesome_version:
-"       Get this config, nice color schemes and lots of plugins!
-"
-"       Install the awesome version from:
-"
-"           https://github.com/amix/vimrc
-"
-" Sections:
-"    -> General
-"    -> VIM user interface
-"    -> Colors and Fonts
-"    -> Files and backups
-"    -> Text, tab and indent related
-"    -> Visual mode related
-"    -> Moving around, tabs and buffers
-"    -> Status line
-"    -> Editing mappings
-"    -> vimgrep searching and cope displaying
-"    -> Spell checking
-"    -> Misc
-"    -> Helper functions
-"
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Source shared settings (also used by .ideavimrc)
+" => Source shared settings
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 source ~/.config/vim/vimrc.shared
 
@@ -77,10 +48,10 @@ set ruler
 
 " Always show cursor line
 set cursorline
-hi CursorLine term=bold cterm=bold guibg=Grey20
+hi CursorLine term=bold cterm=bold guibg=Grey40
 
-" Height of the command bar
-set cmdheight=1
+" Always show relative numbers
+set relativenumber
 
 " A buffer becomes hidden when it is abandoned
 set hid
@@ -109,10 +80,6 @@ if has("gui_macvim")
     autocmd GUIEnter * set vb t_vb=
 endif
 
-" Add a bit extra margin to the left
-set foldcolumn=1
-
-
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => Colors and Fonts
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -122,10 +89,6 @@ syntax enable
 " Set regular expression engine automatically
 set regexpengine=0
 
-"try
-"    colorscheme desert
-"catch
-"endtry
 set background=dark
 
 " Set extra options when running in GUI mode
