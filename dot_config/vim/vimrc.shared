@@ -5,33 +5,24 @@
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => General
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Clipboard
 if has("clipboard")
     set clipboard=unnamedplus
     nnoremap yy "+yy
     vnoremap y "+y
     nnoremap p "+p
+    vnoremap p "+p
 endif
 
-" Enable mouse support
 set mouse=a
 
 " Set 7 lines to the cursor - when moving vertically using j/k
 set so=7
 
-" With a map leader it's possible to do extra key combinations
-let mapleader = " "
 
-" Fast saving
-nmap <leader>w :w!<cr>
-nnoremap <C-s> :w<CR>
-inoremap <C-s> <Esc>:w<CR>gi
-vnoremap <C-s> <Esc>:w<CR>gv
-
-" macOS Cmd+S support (works in MacVim and IdeaVim)
-nnoremap <D-s> :w<CR>
-inoremap <D-s> <Esc>:w<CR>gi
-vnoremap <D-s> <Esc>:w<CR>gv
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" => VIM user interface
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+set relativenumber
 
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -46,54 +37,5 @@ set smartcase
 " Highlight search results
 set hlsearch
 
-" Makes search act like search in modern browsers
-set incsearch
-
 " Show matching brackets when text indicator is over them
 set showmatch
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Key mappings
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" Map <leader>f to search
-map <leader>f /
-map <leader>F ?
-
-" Disable highlight when <leader><cr> is pressed
-map <silent> <leader><cr> :noh<cr>
-
-" Smart way to move between windows
-map <C-j> <C-W>j
-map <C-k> <C-W>k
-map <C-h> <C-W>h
-map <C-l> <C-W>l
-
-" Remap 0 to first non-blank character
-map 0 ^
-
-" Move a line of text using ALT+[jk] or Command+[jk] on mac
-nmap <M-j> mz:m+<cr>`z
-nmap <M-k> mz:m-2<cr>`z
-vmap <M-j> :m'>+<cr>`<my`>mzgv`yo`z
-vmap <M-k> :m'<-2<cr>`>my`<mzgv`yo`z
-
-" macOS Cmd+J/K support
-nmap <D-j> <M-j>
-nmap <D-k> <M-k>
-vmap <D-j> <M-j>
-vmap <D-k> <M-k>
-
-" Quickly quit
-map <leader>q :q<cr>
-map <leader>x :x<cr>
-
-
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-" => Spell checking
-"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
-map <leader>ss :setlocal spell!<cr>
-map <leader>sn ]s
-map <leader>sp [s
-map <leader>sa zg
-map <leader>s? z=
