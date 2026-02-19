@@ -1,5 +1,5 @@
-local dark_theme = "onedark"
-local light_theme = "onelight"
+local dark_theme = "catppuccin-mocha"
+local light_theme = "catppuccin-latte"
 
 local function set_default_theme()
     local os_theme = os.getenv("OS_THEME") or "Dark"
@@ -14,8 +14,8 @@ end
 
 return {
     {
-        "olimorris/onedarkpro.nvim",
-        priority = 1000, -- Ensure it loads first
+        "LazyVim/LazyVim",
+        priority = 1000,
         config = function()
             set_default_theme()
             vim.keymap.set("n", "<leader>ut", function()
