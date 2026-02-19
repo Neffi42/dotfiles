@@ -6,10 +6,12 @@
 " => General
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " Clipboard
-set clipboard=unnamedplus
-nnoremap yy "+yy
-vnoremap y "+y
-nnoremap p "+p
+if has("clipboard")
+    set clipboard=unnamedplus
+    nnoremap yy "+yy
+    vnoremap y "+y
+    nnoremap p "+p
+endif
 
 " Enable mouse support
 set mouse=a
