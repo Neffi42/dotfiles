@@ -7,5 +7,5 @@ bold-color = bright
 background-opacity = 0.9
 background-opacity-cells = true
 
-keybind = ctrl+|=new_split:right
-keybind = ctrl+_=new_split:down
+keybind = ctrl+v=new_split:right
+keybind = ctrl+h=new_split:down
