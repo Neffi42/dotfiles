@@ -39,3 +39,27 @@ set hlsearch
 
 " Show matching brackets when text indicator is over them
 set showmatch
+
+
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" => Key mappings
+"""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
+" Fast saving
+nnoremap <C-s> :w<CR>
+inoremap <C-s> <Esc>:w<CR>gi
+vnoremap <C-s> <Esc>:w<CR>gv
+
+" macOS Cmd+S support (works in MacVim and IdeaVim)
+nnoremap <D-s> :w<CR>
+inoremap <D-s> <Esc>:w<CR>gi
+vnoremap <D-s> <Esc>:w<CR>gv
+
+" Split window
+map <C-w>h :split<CR>
+
+" Remap 0 to first non-blank character
+map 0 ^
+
+" Quickly quit
+map <leader>q :q<cr>
+map <leader>x :x<cr>

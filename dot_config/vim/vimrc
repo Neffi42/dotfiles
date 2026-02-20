@@ -39,6 +39,7 @@ set smartindent
 " Copy indent from current line to next line
 set autoindent
 
+
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => VIM user interface
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
@@ -99,49 +100,26 @@ set expandtab
 set shiftwidth=4
 set tabstop=4
 
-
 set ai "Auto indent
 set si "Smart indent
 set wrap "Wrap lines
+
+
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => Key mappings
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 let mapleader = " "
 
-" Fast saving
-nnoremap <C-s> :w<CR>
-inoremap <C-s> <Esc>:w<CR>gi
-vnoremap <C-s> <Esc>:w<CR>gv
-
-" macOS Cmd+S support (works in MacVim and IdeaVim)
-nnoremap <D-s> :w<CR>
-inoremap <D-s> <Esc>:w<CR>gi
-vnoremap <D-s> <Esc>:w<CR>gv
 
 " Map <leader>f to search
 map <leader>f /
 map <leader>F ?
-
-" Smart way to move between windows
-map <C-j> <C-W>j
-map <C-k> <C-W>k
-map <C-h> <C-W>h
-map <C-l> <C-W>l
-
-" Remap 0 to first non-blank character
-map 0 ^
 
 " Move a line of text using ALT+[jk] or Command+[jk] on mac
 nmap <M-j> mz:m+<cr>`z
 nmap <M-k> mz:m-2<cr>`z
 vmap <M-j> :m'>+<cr>`<my`>mzgv`yo`z
 vmap <M-k> :m'<-2<cr>`>my`<mzgv`yo`z
-
-" macOS Cmd+J/K support
-nmap <D-j> <M-j>
-nmap <D-k> <M-k>
-vmap <D-j> <M-j>
-vmap <D-k> <M-k>
 
 " Quickly quit
 map <leader>q :q<cr>
