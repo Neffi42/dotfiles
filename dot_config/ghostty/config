@@ -1,0 +1,11 @@
+shell-integration-features = sudo,ssh-terminfo
+
+maximize = true
+mouse-hide-while-typing = true
+theme = Catppuccin Mocha
+bold-color = bright
+background-opacity = 0.9
+background-opacity-cells = true
+
+keybind = ctrl+|=new_split:right
+keybind = ctrl+_=new_split:down
