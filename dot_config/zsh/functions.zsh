@@ -73,6 +73,8 @@ set_theme() {
 }
 
 fresh() {
+  chezmoi update
+
   case "$OS" in
     Darwin)
       brew update && brew upgrade
