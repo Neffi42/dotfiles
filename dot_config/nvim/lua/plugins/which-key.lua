@@ -9,7 +9,6 @@ return {
 
     -- Document existing key chains
     spec = {
-      { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
       { '<leader>t', group = '[T]oggle' },
       { '<C-w>', group = '[W]indow' },
     },
