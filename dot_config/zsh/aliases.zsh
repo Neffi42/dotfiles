@@ -15,15 +15,16 @@ alias lsa='ls -aGF'
 
 # Zsh
 alias zconf="cd $ZDOTDIR"
+alias ztime="time ZSH_DEBUGRC=1 zsh -i -c exit"
 
 # NeoVim
 if command -v nvim >/dev/null 2>&1; then
-    alias v='nvim'
-    alias sv='sudo -sE nvim'
-    alias vconf="cd $XDG_CONFIG_HOME/nvim"
+  alias v='nvim'
+  alias sv='sudo -sE nvim'
+  alias vconf="cd $XDG_CONFIG_HOME/nvim"
 else
-    alias v='vim'
-    alias sv='sudo -sE vim'
+  alias v='vim'
+  alias sv='sudo -sE vim'
 fi
 
 # Git
@@ -45,19 +46,19 @@ alias lg='lazygit'
 
 # C/C++
 if [[ ! -z $CC ]]; then
-    alias cc="$CC"
+  alias cc="$CC"
 fi
 
 if [[ ! -z $CXX ]]; then
-    alias c++="$CXX"
+  alias c++="$CXX"
 fi
 
 # Ssh
 if [[ $TERM == xterm-ghostty ]]; then
-    alias ssh=ghostty_ssh
+  alias ssh=ghostty_ssh
 fi
 
 # Podman
 if command -v podman >/dev/null 2>&1; then
-    alias docker="podman"
+  alias docker="podman"
 fi

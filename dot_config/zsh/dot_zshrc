@@ -1,26 +1,37 @@
+if [[ -v ZSH_DEBUGRC ]]; then
+  zmodload zsh/zprof
+fi
+
 # Only run in interactive shells
 [[ $- != *i* ]] && return
 
-source_zsh_files() {
-    prio_files=("functions.zsh" "env.zsh")
-    last_file="$ZDOTDIR/last.zsh"
-
-    # Source priority files first
-    for file in "${prio_files[@]}"; do
-        fullpath="$ZDOTDIR/$file"
-        [[ -f $fullpath ]] && . "$fullpath"
-    done
-
-    # Source other .zsh files not already in prio_files
-    for file in "$ZDOTDIR"/*.zsh; do
-        filename="${file##*/}"
-        if [[ $file != "$last_file" ]] && (( ! ${prio_files[(Ie)$filename]} )); then
-            [[ -f $file ]] && . "$file"
-        fi
-    done
-
-    # Source last.zsh at the very end if it exists
-    [[ -f $last_file ]] && . "$last_file"
+function safe_source() {
+  [[ -f "$1" ]] && source "$1"
 }
 
-source_zsh_files
+safe_source "$ZDOTDIR/functions.zsh"
+safe_source "$ZDOTDIR/env.zsh"
+safe_source "$ZDOTDIR/aliases.zsh"
+safe_source "$ZDOTDIR/completions.zsh"
+safe_source "$ZDOTDIR/history.zsh"
+safe_source "$ZDOTDIR/local.zsh"
+safe_source "$ZDOTDIR/prompt.zsh"
+
+# Starship
+if command -v starship >/dev/null 2>&1; then
+  eval "$(starship init zsh)"
+fi
+
+# Fzf
+if command -v fzf >/dev/null 2>&1; then
+  source <(fzf --zsh)
+fi
+
+# Auto-launch tmux only if via SSH and not already in a session
+if [[ -n "$PS1" ]] && [[ -z "$TMUX" ]] && [[ -n "$SSH_CONNECTION" ]]; then
+  tmux new-session -A -s main
+fi
+
+if [[ -v ZSH_DEBUGRC ]]; then
+  zprof
+fi
