@@ -1,5 +1,8 @@
 {
+  "clangd": "21.1.8",
   "lua-language-server": "3.17.1",
+  "pyright": "1.1.408",
+  "shfmt": "v3.12.0",
   "stylua": "v2.3.1",
   "vtsls": "0.3.0"
 }
