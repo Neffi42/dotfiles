@@ -1,24 +1,39 @@
 -- Highlight, edit, and navigate code
 return {
   'nvim-treesitter/nvim-treesitter',
-  config = function()
-    local filetypes = {
-      'bash',
-      'c',
-      'diff',
-      'html',
-      'lua',
-      'luadoc',
-      'markdown',
-      'markdown_inline',
-      'query',
-      'vim',
-      'vimdoc',
-    }
-    require('nvim-treesitter').install(filetypes)
-    vim.api.nvim_create_autocmd('filetype', {
-      pattern = filetypes,
-      callback = function() vim.treesitter.start() end,
-    })
-  end,
+  lazy = false,
+  build = ':TSUpdate',
+  opts = {
+    indent = { enable = true }, 
+    highlight = { enable = true }, 
+    folds = { enable = true }, 
+    ensure_installed = {
+      "bash",
+      "c",
+      "c_sharp",
+      "diff",
+      "html",
+      "javascript",
+      "jsdoc",
+      "json",
+      "jsonc",
+      "lua",
+      "luadoc",
+      "luap",
+      "markdown",
+      "markdown_inline",
+      "printf",
+      "python",
+      "query",
+      "regex",
+      "rust",
+      "toml",
+      "tsx",
+      "typescript",
+      "vim",
+      "vimdoc",
+      "xml",
+      "yaml",
+    },
+  },
 }
