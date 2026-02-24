@@ -10,6 +10,7 @@ return {
     -- Document existing key chains
     spec = {
       { '<leader>t', group = '[T]oggle' },
+      { '<leader>g', group = 'Git [H]unk' },
       { '<C-w>', group = '[W]indow' },
     },
   },
