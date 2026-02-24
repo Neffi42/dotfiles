@@ -1,4 +1,7 @@
 -- [[ Vim Options ]]
+-- See `:help vim.o`
+-- NOTE: You can change these options as you wish!
+--  For more options, you can see `:help option-list`
 
 -- Set <space> as the leader key
 -- See `:help mapleader`
@@ -11,11 +14,6 @@ vim.g.have_nerd_font = true
 
 vim.o.termguicolors = true
 vim.o.winborder = 'rounded'
-
--- [[ Setting options ]]
--- See `:help vim.o`
--- NOTE: You can change these options as you wish!
---  For more options, you can see `:help option-list`
 
 -- Make line number default
 vim.o.number = true
