@@ -11,6 +11,14 @@ for dir in "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOM
   [[ -d "$dir" ]] || mkdir -p "$dir"
 done
 
+# Set default color theme
+[[ -z "${SSH_CONNECTION}" ]] && export OS_THEME="Dark"
+
+# Editors
+export PAGER='less -FRX'
+export VISUAL=nvim
+export EDITOR=nvim
+
 # OS related env
 export OS="$(uname -s)"
 case "$OS" in
@@ -42,14 +50,6 @@ Linux)
   export MANGOHUD=1
   ;;
 esac
-
-# Editors
-export PAGER='less -FRX'
-export VISUAL=nvim
-export EDITOR=nvim
-
-# Set default color theme
-[[ -z "${SSH_CONNECTION}" ]] && export OS_THEME="Dark"
 
 # Antidote
 antidote_dir="$ZDOTDIR"/.antidote
