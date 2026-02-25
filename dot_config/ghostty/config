@@ -2,7 +2,7 @@ shell-integration-features = sudo,ssh-terminfo
 
 maximize = true
 mouse-hide-while-typing = true
-theme = Catppuccin Mocha
+theme = dark:Catppuccin Mocha,light:Catppuccin Latte
 bold-color = bright
 background-opacity = 0.9
 background-opacity-cells = true
