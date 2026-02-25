@@ -4,5 +4,7 @@
   "pyright": "1.1.408",
   "shfmt": "v3.12.0",
   "stylua": "v2.3.1",
-  "vtsls": "0.3.0"
+  "vtsls": "0.3.0",
+  "yaml-language-server": "1.20.0",
+  "yamlfmt": "v0.21.0"
 }
