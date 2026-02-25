@@ -4,8 +4,6 @@ maximize = true
 mouse-hide-while-typing = true
 theme = dark:Catppuccin Mocha,light:Catppuccin Latte
 bold-color = bright
-background-opacity = 0.9
-background-opacity-cells = true
 
 keybind = ctrl+v=new_split:right
 keybind = ctrl+h=new_split:down
