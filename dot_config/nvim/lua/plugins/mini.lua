@@ -11,7 +11,7 @@ return {
       require('mini.files').setup()
     end,
     keys = {
-      { '\\', ':lua MiniFiles.open()<CR>', desc = 'MiniFiles open', silent = true },
+      { '<leader>e', ':lua MiniFiles.open()<CR>', desc = 'MiniFiles open', silent = true },
     },
   },
 }

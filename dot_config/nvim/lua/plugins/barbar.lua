@@ -37,7 +37,7 @@ return {
       { '<C-b>p', '<Cmd>BufferPin<CR>', desc = 'Pin/Unpin' },
       { '<C-b>q', '<Cmd>BufferClose<CR>', desc = 'Close' },
       { '<C-b>o', '<Cmd>BufferCloseAllButCurrentOrPinned<CR>', desc = 'Close Others' },
-      { '<C-b>\\', '<Cmd>BufferPick<CR>', desc = 'Pick Mode' },
+      { '<C-b>e', '<Cmd>BufferPick<CR>', desc = 'Pick Mode' },
       { '<C-b>d', '<Cmd>BufferPickDelete<CR>', desc = 'Pick Delete' },
 
       -- Sorting Sub-group
