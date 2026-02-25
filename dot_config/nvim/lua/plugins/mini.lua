@@ -11,7 +11,8 @@ return {
       require('mini.files').setup()
     end,
     keys = {
-      { '<leader>e', ':lua MiniFiles.open()<CR>', desc = 'MiniFiles open', silent = true },
+      { '<leader>e', ':lua MiniFiles.open(vim.api.nvim_buf_get_name(0))<CR>', desc = '[E]xplore', silent = true },
+      { '<leader>E', ':lua MiniFiles.open(nil, false)<CR>', desc = '[E]xplore CWD', silent = true },
     },
   },
 }
