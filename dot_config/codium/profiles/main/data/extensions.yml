@@ -1,9 +1,11 @@
 disabled:
   - id: asvetliakov.vscode-neovim
-    uuid: 00000000-0000-0000-0000-000000000000
+    uuid: caf8995c-5426-4bf7-9d01-f7968ebd49bb
 enabled:
   - id: 13xforever.language-x86-64-assembly
     uuid: 7c8fcf53-a602-48d2-afdf-9c1318472604
+  - id: Catppuccin.catppuccin-vsc
+    uuid: 69264e4d-cd3b-468a-8f2b-e69673c7d864
   - id: charliermarsh.ruff
     uuid: c2ca9b43-fa38-44fc-928e-5125970b9c00
   - id: jeanp413.open-remote-ssh
@@ -26,7 +28,5 @@ enabled:
     uuid: 2061917f-f76a-458a-8da9-f162de22b97e
   - id: rust-lang.rust-analyzer
     uuid: 06574cb4-e5dc-4631-8174-a543a4533621
-  - id: zhuangtongfa.material-theme
-    uuid: 26a529c9-2654-4b95-a63f-02f6a52429e6
   - id: zokugun.cron-tasks
     uuid: b7bbbbd5-7a39-4312-87aa-ef6a41de67fb
