@@ -17,9 +17,12 @@ return {
   opts = {
     -- Define your formatters
     formatters_by_ft = {
+      css = { 'prettier' },
+      html = { 'prettier' },
       lua = { 'stylua' },
       python = { 'isort', 'black' },
-      javascript = { 'prettierd', 'prettier', stop_after_first = true },
+      javascript = { 'prettier' },
+      typescript = { 'prettier' },
       yaml = { 'yamlfmt' },
       zsh = { 'shfmt' },
     },
