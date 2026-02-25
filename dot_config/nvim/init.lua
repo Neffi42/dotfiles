@@ -51,5 +51,4 @@ require 'config.keymaps'
 require 'config.autocmds'
 require 'config.lazy'
 require 'config.lsp'
-
-vim.cmd.colorscheme 'catppuccin-mocha'
+require 'config.colorscheme'
