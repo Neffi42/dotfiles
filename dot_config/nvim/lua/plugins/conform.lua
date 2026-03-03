@@ -2,20 +2,7 @@ return {
   'stevearc/conform.nvim',
   event = { 'BufWritePre' },
   cmd = { 'ConformInfo' },
-  keys = {
-    {
-      -- Customize or remove this keymap to your liking
-      '<leader>f',
-      function() require('conform').format { async = true } end,
-      mode = '',
-      desc = '[F]ormat buffer',
-    },
-  },
-  -- This will provide type hinting with LuaLS
-  ---@module "conform"
-  ---@type conform.setupOpts
   opts = {
-    -- Define your formatters
     formatters_by_ft = {
       css = { 'prettier' },
       html = { 'prettier' },
@@ -26,13 +13,14 @@ return {
       yaml = { 'yamlfmt' },
       zsh = { 'shfmt' },
     },
-    -- Set default options
     default_format_opts = {
       lsp_format = 'fallback',
     },
-    -- Set up format-on-save
-    format_on_save = { timeout_ms = 500 },
-    -- Customize formatters
+    format_on_save = function(bufnr)
+      if vim.g.format_on_save then return {
+        timeout_ms = 500,
+      } end
+    end,
     formatters = {
       shfmt = {
         append_args = { '-i', '2' },
@@ -40,7 +28,28 @@ return {
     },
   },
   init = function()
-    -- If you want the formatexpr, here is the place to set it
     vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
+    vim.g.format_on_save = true
   end,
+  keys = {
+    {
+      '<leader>f',
+      function() require('conform').format { async = true } end,
+      mode = '',
+      desc = '[F]ormat buffer',
+    },
+    {
+      '<leader>tf',
+      function()
+        vim.g.format_on_save = not vim.g.format_on_save
+        if vim.g.format_on_save then
+          vim.notify('Format-on-save enabled globally', 'info')
+        else
+          vim.notify('Format-on-save disabled globally', 'info')
+        end
+      end,
+      mode = '',
+      desc = '[F]ormat-on-save',
+    },
+  },
 }
