@@ -12,6 +12,8 @@ return {
       typescript = { 'prettier' },
       yaml = { 'yamlfmt' },
       zsh = { 'shfmt' },
+      sh = { 'shfmt' },
+      bash = { 'shfmt' },
     },
     default_format_opts = {
       lsp_format = 'fallback',
