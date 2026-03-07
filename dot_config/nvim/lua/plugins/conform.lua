@@ -7,6 +7,7 @@ return {
       css = { 'prettier' },
       html = { 'prettier' },
       lua = { 'stylua' },
+      markdown = { 'prettier' },
       python = { 'isort', 'black' },
       javascript = { 'prettier' },
       typescript = { 'prettier' },
