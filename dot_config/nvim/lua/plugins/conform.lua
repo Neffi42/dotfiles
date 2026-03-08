@@ -8,7 +8,11 @@ return {
       html = { 'prettier' },
       lua = { 'stylua' },
       markdown = { 'prettier' },
-      python = { 'isort', 'black' },
+      python = {
+        'ruff_fix',
+        'ruff_format',
+        'ruff_organize_imports',
+      },
       javascript = { 'prettier' },
       typescript = { 'prettier' },
       yaml = { 'yamlfmt' },
