@@ -9,6 +9,6 @@
     "redhat.telemetry.enabled": false,
     "workbench.colorTheme": "Catppuccin Latte",
     "window.autoDetectColorScheme": true,
-    "workbench.preferredDarkColorTheme": "Catppuccin Mocha",
-    "workbench.preferredLightColorTheme": "Catppuccin Latte"
+    "workbench.preferredLightColorTheme": "Catppuccin Latte",
+    "workbench.preferredDarkColorTheme": "Gruvbox Dark Medium"
 }
