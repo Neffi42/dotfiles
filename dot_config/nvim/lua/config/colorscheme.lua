@@ -1,13 +1,13 @@
-local darkTheme = 'catppuccin-mocha'
-local lightTheme = 'catppuccin-latte'
 local osTheme = os.getenv 'OS_THEME' or 'Dark'
+local theme = 'gruvbox'
 
-vim.cmd.colorscheme((osTheme == 'Light') and lightTheme or darkTheme)
+vim.o.background = string.lower(osTheme)
+vim.cmd.colorscheme(theme)
 
 vim.keymap.set('n', '<leader>tc', function()
-  if vim.g.colors_name == darkTheme then
-    vim.cmd.colorscheme(lightTheme)
+  if vim.o.background == 'dark' then
+    vim.o.background = 'light'
   else
-    vim.cmd.colorscheme(darkTheme)
+    vim.o.background = 'dark'
   end
 end, { desc = 'Toggle [C]oloscheme' })

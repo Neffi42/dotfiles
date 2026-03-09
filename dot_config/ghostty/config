@@ -2,7 +2,7 @@ shell-integration-features = sudo,ssh-terminfo
 
 maximize = true
 mouse-hide-while-typing = true
-theme = dark:Catppuccin Mocha,light:Catppuccin Latte
+theme = dark:Gruvbox Dark,light:Gruvbox Light
 bold-color = bright
 
 keybind = ctrl+v=new_split:right
