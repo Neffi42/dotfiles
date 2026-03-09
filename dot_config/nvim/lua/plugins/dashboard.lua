@@ -1,3 +1,13 @@
+local logo = [[
+      ████ ██████           █████      ██                    
+     ███████████             █████                            
+     █████████ ███████████████████ ███   ███████████  
+    █████████  ███    █████████████ █████ ██████████████  
+   █████████ ██████████ █████████ █████ █████ ████ █████  
+ ███████████ ███    ███ █████████ █████ █████ ████ █████ 
+██████  █████████████████████ ████ █████ █████ ████ ██████
+]]
+
 return {
   'nvimdev/dashboard-nvim',
   event = 'VimEnter',
@@ -5,25 +15,23 @@ return {
   opts = {
     theme = 'hyper',
     config = {
-      week_header = {
-        enable = true,
-      },
+      header = vim.split(logo, '\n'),
       shortcut = {
-        { desc = '󰊳 Update', group = '@property', action = 'Lazy update', key = 'u' },
-        {
-          icon = ' ',
-          desc = 'Mason',
-          group = '@property',
-          action = 'Mason',
-          key = 'm',
-        },
         {
           icon = ' ',
-          icon_hl = '@variable',
+          icon_hl = 'Function',
           desc = 'Files',
           group = 'Label',
           action = 'Telescope find_files',
           key = 'f',
+        },
+        { desc = '󰊳 Update', group = 'String', action = 'Lazy update', key = 'u' },
+        {
+          icon = ' ',
+          desc = 'Mason',
+          group = 'Number',
+          action = 'Mason',
+          key = 'm',
         },
       },
     },
