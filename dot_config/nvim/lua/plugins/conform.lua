@@ -15,7 +15,7 @@ return {
       },
       javascript = { 'prettier' },
       typescript = { 'prettier' },
-      yaml = { 'yamlfmt' },
+      yaml = { 'prettier' },
       zsh = { 'shfmt' },
       sh = { 'shfmt' },
       bash = { 'shfmt' },
