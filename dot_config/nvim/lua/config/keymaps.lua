@@ -174,7 +174,7 @@ wk.add {
   },
 }
 
--- Gitsigns
+-- Git
 local gitsigns = require 'gitsigns'
 
 -- Smart navigation: jumps to the next hunk (or next change if in diff mode)
@@ -200,6 +200,7 @@ vim.keymap.set({ 'o', 'x' }, 'ih', ':<C-U>Gitsigns select_hunk<CR>', { desc = 'G
 
 wk.add {
   { '<leader>g', group = 'Git' },
+  { '<leader>gl', '<cmd>LazyGit<cr>', desc = 'LazyGit' },
   { '<leader>gs', gitsigns.stage_hunk, desc = 'Stage Hunk', mode = { 'n', 'v' } },
   { '<leader>gr', gitsigns.reset_hunk, desc = 'Reset Hunk', mode = { 'n', 'v' } },
   { '<leader>gS', gitsigns.stage_buffer, desc = 'Stage Buffer' },
