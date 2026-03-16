@@ -2,6 +2,11 @@
 local show_filtered_files = false
 local filters_patterns = {
   '^%.',
+  '%.uid$',
+  '%.import$',
+  '^%.godot$',
+  '^%.mono$',
+  '^godot.*%.tmp$',
 }
 
 local filter_show = function(fs_entry) return true end

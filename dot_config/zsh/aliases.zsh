@@ -23,6 +23,7 @@ if command -v nvim >/dev/null 2>&1; then
   alias v='nvim'
   alias sv='sudo -sE nvim'
   alias vconf="cd $XDG_CONFIG_HOME/nvim"
+  alias vgodot="nvim --listen /tmp/godot.pipe"
 else
   alias v='vim'
   alias sv='sudo -sE vim'

@@ -6,6 +6,11 @@ return {
     formatters_by_ft = {
       bash = { 'shfmt' },
       css = { 'prettier' },
+      gdscript = {
+        'gdscript-formatter',
+        'gdformat',
+        stop_after_first = true,
+      },
       go = { 'gofmt' },
       html = { 'prettier' },
       javascript = { 'prettier' },

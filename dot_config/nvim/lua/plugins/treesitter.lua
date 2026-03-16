@@ -12,6 +12,7 @@ return {
       'c',
       'c_sharp',
       'diff',
+      'gdscript',
       'go',
       'html',
       'javascript',
