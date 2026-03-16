@@ -16,6 +16,7 @@ alias lsa='ls -aGF'
 # Zsh
 alias zconf="cd $ZDOTDIR"
 alias ztime="time ZSH_DEBUGRC=1 zsh -i -c exit"
+alias zsource="source $ZDOTDIR/.zshrc"
 
 # NeoVim
 if command -v nvim >/dev/null 2>&1; then
