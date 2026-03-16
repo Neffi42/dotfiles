@@ -10,4 +10,4 @@ vim.keymap.set('n', '<leader>tc', function()
   else
     vim.o.background = 'dark'
   end
-end, { desc = 'Toggle [C]oloscheme' })
+end, { desc = '[C]oloscheme' })
