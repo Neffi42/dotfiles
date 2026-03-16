@@ -23,6 +23,7 @@ return {
           - Exec Flags: --server /tmp/godot.pipe --remote-send "<esc>:n {file}<CR>:call cursor({line},{col})<CR>"
           - Use External Editor: on
         --]]
+        --
         vim.lsp.enable 'gdscript'
       end,
     },

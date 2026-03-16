@@ -47,7 +47,7 @@ P.S. You can delete this when you're done too. It's your config now! :)
 --]]
 
 require 'config.options'
+require 'config.lazy'
 require 'config.keymaps'
 require 'config.autocmds'
-require 'config.lazy'
 require 'config.colorscheme'

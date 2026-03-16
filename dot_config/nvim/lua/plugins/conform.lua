@@ -45,25 +45,4 @@ return {
     vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
     vim.g.format_on_save = true
   end,
-  keys = {
-    {
-      '<leader>f',
-      function() require('conform').format { async = true } end,
-      mode = '',
-      desc = '[F]ormat buffer',
-    },
-    {
-      '<leader>tf',
-      function()
-        vim.g.format_on_save = not vim.g.format_on_save
-        if vim.g.format_on_save then
-          vim.notify('Format-on-save enabled globally', 'info')
-        else
-          vim.notify('Format-on-save disabled globally', 'info')
-        end
-      end,
-      mode = '',
-      desc = '[F]ormat-on-save',
-    },
-  },
 }
