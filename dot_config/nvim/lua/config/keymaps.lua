@@ -24,7 +24,7 @@ map('n', '<leader>q', '<cmd>q<CR>', { desc = '[Q]uit current window' })
 --  See `:help hlsearch`
 map('n', '<Esc>', '<cmd>nohlsearch<CR>')
 
-map('n', '<leader>D', vim.diagnostic.setloclist, { desc = 'Open [D]iagnostic list' })
+map('n', '<leader>d', vim.diagnostic.setloclist, { desc = '[D]iagnostics list' })
 
 -- Exit terminal mode in the builtin terminal with a shortcut that is a bit easier
 -- for people to discover. Otherwise, you normally need to press <C-\><C-n>, which
