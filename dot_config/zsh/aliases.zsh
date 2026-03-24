@@ -59,3 +59,8 @@ fi
 if [[ $TERM == xterm-ghostty ]]; then
   alias ssh=ghostty_ssh
 fi
+
+# Macos
+if [[ $OS == Darwin ]]; then
+  alias steam='wine .wine/drive_c/Program\ Files\ \(x86\)/Steam/steam.exe'
+fi
