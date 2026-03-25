@@ -7,15 +7,17 @@ return {
   },
   enabled = true,
   event = 'VimEnter',
-  opts = {
-    extensions = {
-      ['ui-select'] = { require('telescope.themes').get_dropdown() },
-    },
-  },
-  config = function(_, opts)
-    local telescope = require 'telescope'
+  config = function()
+    local telescope = require('telescope')
 
-    telescope.setup(opts)
+    telescope.setup({
+      extensions = {
+        ['ui-select'] = {
+          require('telescope.themes').get_dropdown(),
+        },
+      },
+    })
+
     pcall(telescope.load_extension, 'fzf')
     pcall(telescope.load_extension, 'ui-select')
     pcall(telescope.load_extension, 'fidget')
