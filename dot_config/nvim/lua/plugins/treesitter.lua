@@ -38,4 +38,9 @@ return {
       'yaml',
     },
   },
+  config = function(_, opts)
+    opts.install_dir = vim.fn.stdpath("data") .. "/site"
+    vim.opt.rtp:prepend(opts.install_dir)
+    require("nvim-treesitter").setup(opts)
+  end,
 }
