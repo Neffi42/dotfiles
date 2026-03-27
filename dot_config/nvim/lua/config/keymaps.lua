@@ -66,6 +66,8 @@ wk.add {
   { '<leader>ct', vim.lsp.buf.type_definition, desc = 'Type Definition' },
   { '<leader>co', vim.lsp.buf.document_symbol, desc = 'Document Symbols' },
   { '<leader>cs', vim.lsp.buf.signature_help, desc = 'Signature Help' },
+  { '<leader>c/', 'gcc', desc = 'Toggle Comment', mode = 'n', remap = true },
+  { '<leader>c/', 'gc', desc = 'Toggle Comment', mode = 'v', remap = true },
 }
 
 -- Windows
