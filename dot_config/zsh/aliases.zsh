@@ -22,8 +22,8 @@ alias zsource="source $ZDOTDIR/.zshrc"
 if command -v nvim >/dev/null 2>&1; then
   alias v='nvim'
   alias sv='sudo -sE nvim'
-  alias vconf="cd $NVIM_HOME"
-  alias vzconf="cd $ZDOTDIR"
+  alias vconf="nvim $NVIM_HOME"
+  alias vzconf="nvim $ZDOTDIR"
   alias vgodot="nvim --listen /tmp/godot.pipe"
 else
   alias v='vim'
@@ -67,5 +67,5 @@ fi
 
 # Macos
 if [[ $OS == Darwin ]]; then
-  alias steam='wine .wine/drive_c/Program\ Files\ \(x86\)/Steam/steam.exe'
+  alias steam="wine $HOME/.wine/drive_c/Program\ Files\ \(x86\)/Steam/steam.exe"
 fi
