@@ -6,6 +6,7 @@ export XDG_CACHE_HOME="$HOME/.cache"
 
 export ZSH_HOME="$ZDOTDIR"
 export NVIM_HOME="$XDG_CONFIG_HOME/nvim"
+export CHEZMOI_HOME="$XDG_DATA_HOME/chezmoi"
 
 for dir in "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"; do
   [[ -d "$dir" ]] || mkdir -p "$dir"

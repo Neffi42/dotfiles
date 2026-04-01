@@ -22,7 +22,8 @@ alias zsource="source $ZDOTDIR/.zshrc"
 if command -v nvim >/dev/null 2>&1; then
   alias v='nvim'
   alias sv='sudo -sE nvim'
-  alias vconf="cd $XDG_CONFIG_HOME/nvim"
+  alias vconf="cd $NVIM_HOME"
+  alias vzconf="cd $ZDOTDIR"
   alias vgodot="nvim --listen /tmp/godot.pipe"
 else
   alias v='vim'
@@ -45,6 +46,10 @@ alias gsth='git stash'
 alias gf='git fetch'
 alias gwhoami='echo "user.name:" (git config user.name) && echo "user.email:" (git config user.email)'
 alias lg='lazygit'
+
+# Chezmoi
+alias moiconf="cd $CHEZMOI_HOME"
+alias lgmoi="lazygit -p $CHEZMOI_HOME"
 
 # C/C++
 if [[ ! -z $CC ]]; then
