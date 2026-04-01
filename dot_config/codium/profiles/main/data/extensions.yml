@@ -4,6 +4,8 @@ enabled:
     uuid: 7c8fcf53-a602-48d2-afdf-9c1318472604
   - id: charliermarsh.ruff
     uuid: c2ca9b43-fa38-44fc-928e-5125970b9c00
+  - id: geequlim.godot-tools
+    uuid: bbcbb8de-2baf-455f-a458-d5a6f084cebb
   - id: jdinhlife.gruvbox
     uuid: c6d564c4-ca8c-45ba-abf6-c85f2d1468d8
   - id: jeanp413.open-remote-ssh
