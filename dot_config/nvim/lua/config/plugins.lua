@@ -19,6 +19,7 @@ vim.pack.add {
   'https://github.com/mason-org/mason.nvim',
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/mason-org/mason-lspconfig.nvim',
+  'https://github.com/seblyng/roslyn.nvim',
   'https://github.com/nvim-mini/mini.nvim',
   'https://github.com/stevearc/conform.nvim',
   'https://github.com/nvim-treesitter/nvim-treesitter',
@@ -103,6 +104,10 @@ require('mason').setup {
       package_uninstalled = '✗',
     },
   },
+  registries = {
+    'github:mason-org/mason-registry',
+    'github:Crashdummyy/mason-registry',
+  },
 }
 
 require('mason-lspconfig').setup {
@@ -110,6 +115,8 @@ require('mason-lspconfig').setup {
 }
 
 require('utils.lsp-config').setup()
+
+require('roslyn').setup()
 
 local mini_utils = require 'utils.mini'
 require('mini.files').setup { content = { filter = mini_utils.filter_hide } }
