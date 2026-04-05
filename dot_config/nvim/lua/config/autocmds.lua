@@ -28,7 +28,7 @@ vim.api.nvim_create_autocmd('VimResized', {
 vim.api.nvim_create_autocmd('User', {
   pattern = 'MiniFilesBufferCreate',
   callback = function(args)
-    local mini_utils = require 'plugins.mini'
+    local mini_utils = require 'utils.mini'
     local buf_id = args.data.buf_id
     vim.keymap.set('n', '<leader>te', mini_utils.toggle_hidden_files, {
       buffer = buf_id,

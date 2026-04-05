@@ -14,6 +14,7 @@ Documents/**
 {{ end }}
 
 .config/nvim/lazy-lock.json
+.config/nvim/nvim-pack-lock.json
 
 .config/zsh/.antidote
 .config/zsh/.zsh_history

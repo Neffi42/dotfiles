@@ -9,7 +9,7 @@ end
 
 unmap('n', { 'gra', 'gri', 'grn', 'grr', 'grt', 'gO' })
 unmap('v', { 'gra' })
-unmap('i', { '<C-S>' })
+--unmap('i', { '<C-S>' })
 
 -- [[ Basic barebone keymaps ]]
 local map = vim.keymap.set
