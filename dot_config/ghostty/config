@@ -5,5 +5,5 @@ mouse-hide-while-typing = true
 theme = dark:Gruvbox Dark,light:Gruvbox Light
 bold-color = bright
 
-keybind = ctrl+v=new_split:right
-keybind = ctrl+h=new_split:down
+keybind = ctrl+alt+v=new_split:right
+keybind = ctrl+alt+h=new_split:down
