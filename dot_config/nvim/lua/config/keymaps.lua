@@ -161,18 +161,18 @@ wk.add {
   },
 }
 
--- Grug-far
+-- Search-Replace
 wk.add {
+  { '<leader>r', group = '[R]eplace', mode = { 'n', 'x' } },
   {
-    '<leader>r',
-    function()
-      local grug = require 'grug-far'
-      grug.open {
-        transient = true,
-      }
-    end,
-    mode = { 'n', 'x' },
-    desc = 'Search and [R]eplace',
+    '<leader>rs',
+    function() require('rip-substitute').sub() end,
+    desc = 'Quick [S]ubstitute (Buffer)',
+  },
+  {
+    '<leader>rr',
+    function() require('grug-far').open { transient = true } end,
+    desc = '[R]eplace Project-wide',
   },
 }
 

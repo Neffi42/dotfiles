@@ -13,6 +13,7 @@ vim.pack.add {
   'https://github.com/romgrk/barbar.nvim',
   'https://github.com/nvim-lualine/lualine.nvim',
   'https://github.com/j-hui/fidget.nvim',
+  'https://github.com/chrisgrieser/nvim-rip-substitute',
   'https://github.com/MagicDuck/grug-far.nvim',
   'https://github.com/zapling/mason-lock.nvim',
   'https://github.com/zapling/mason-lock.nvim',
@@ -87,6 +88,8 @@ require('fidget').setup {
     override_vim_notify = true,
   },
 }
+
+require('rip-substitute').setup()
 
 require('grug-far').setup {
   headerMaxWidth = 80,
