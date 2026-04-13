@@ -9,7 +9,14 @@ end
 
 unmap('n', { 'gra', 'gri', 'grn', 'grr', 'grt', 'gO' })
 unmap('v', { 'gra' })
---unmap('i', { '<C-S>' })
+
+local function disable_keys(mode, keys)
+  for _, key in ipairs(keys) do
+    vim.keymap.set(mode, key, '<Nop>', { noremap = true })
+  end
+end
+
+disable_keys('n', { 'q' })
 
 -- [[ Basic barebone keymaps ]]
 local map = vim.keymap.set
