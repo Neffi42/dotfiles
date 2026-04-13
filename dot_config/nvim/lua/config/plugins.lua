@@ -117,7 +117,7 @@ require('mason-lspconfig').setup {
   automatic_enable = true,
 }
 
-require('utils.lsp-config').setup()
+require('utils.godot').setup()
 
 require('roslyn').setup()
 
