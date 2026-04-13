@@ -1,6 +1,6 @@
 {
   "clangd": "22.1.0",
-  "gdscript-formatter": "0.18.2",
+  "gdscript-formatter": "0.19.0",
   "gopls": "v0.21.1",
   "lua-language-server": "3.18.1",
   "prettier": "3.8.2",
