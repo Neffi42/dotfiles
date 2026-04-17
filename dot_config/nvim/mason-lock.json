@@ -2,13 +2,13 @@
   "clangd": "22.1.0",
   "gdscript-formatter": "0.19.0",
   "gopls": "v0.21.1",
-  "lua-language-server": "3.18.1",
-  "prettier": "3.8.2",
-  "pyright": "1.1.408",
-  "roslyn": "5.7.0-1.26203.6",
-  "ruff": "0.15.10",
+  "lua-language-server": "3.18.2",
+  "prettier": "3.8.3",
+  "pyright": "1.1.409",
+  "roslyn": "5.7.0-1.26213.1",
+  "ruff": "0.15.11",
   "shfmt": "v3.13.1",
   "stylua": "v2.4.1",
   "vtsls": "0.3.0",
-  "yaml-language-server": "1.21.0"
+  "yaml-language-server": "1.22.0"
 }
