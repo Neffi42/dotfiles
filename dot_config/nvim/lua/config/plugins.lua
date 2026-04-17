@@ -32,6 +32,10 @@ vim.pack.add {
   'https://github.com/nvim-telescope/telescope.nvim',
   'https://github.com/nvimdev/dashboard-nvim',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
+  {
+    src = 'https://www.github.com/olimorris/codecompanion.nvim',
+    version = vim.version.range '^19.0.0',
+  },
 }
 
 require('gruvbox').setup {
@@ -269,6 +273,22 @@ require('dashboard').setup {
       },
       { desc = '󰊳 Update', group = 'String', action = pack_utils.update, key = 'u' },
       { desc = '󰃢 Clean', group = 'Special', action = pack_utils.clean, key = 'x' },
+    },
+  },
+}
+
+require('codecompanion').setup {
+  interactions = {
+    cli = {
+      agent = 'copilot_cli',
+      agents = {
+        claude_code = {
+          cmd = 'copilot',
+          args = {},
+          description = 'Copilot CLI',
+          provider = 'terminal',
+        },
+      },
     },
   },
 }

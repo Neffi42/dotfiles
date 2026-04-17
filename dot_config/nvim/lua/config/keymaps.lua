@@ -240,3 +240,11 @@ wk.add {
   { '<leader>tb', gitsigns.toggle_current_line_blame, desc = 'Git [B]lame' },
   { '<leader>tw', gitsigns.toggle_word_diff, desc = 'Git [W]ord Diff' },
 }
+
+-- CodeCompanion
+wk.add {
+  { '<leader>a', group = '[A]I' },
+  { '<leader>aa', '<cmd>CodeCompanionActions<cr>', desc = '[A]ctions' },
+  { '<leader>ac', '<cmd>CodeCompanionChat<cr>', desc = '[C]hat' },
+  { '<leader>at', '<cmd>CodeCompanionCLI<cr>', desc = '[T]erminal' },
+}
