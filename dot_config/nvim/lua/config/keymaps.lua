@@ -57,7 +57,7 @@ wk.add {
     '<leader>tc',
     function()
       vim.o.background = vim.o.background == 'dark' and 'light' or 'dark'
-      vim.notify('Background set to: ' .. vim.o.background, 'info')
+      vim.notify('Background set to: ' .. vim.o.background, vim.log.levels.INFO)
     end,
     desc = '[C]olorscheme',
   },
