@@ -31,6 +31,7 @@ vim.pack.add {
   'https://github.com/nvim-telescope/telescope-ui-select.nvim',
   'https://github.com/nvim-telescope/telescope.nvim',
   'https://github.com/nvimdev/dashboard-nvim',
+  'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 }
 
 require('gruvbox').setup {
@@ -271,3 +272,5 @@ require('dashboard').setup {
     },
   },
 }
+
+require('render-markdown').setup()
