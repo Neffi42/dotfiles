@@ -130,6 +130,7 @@ local mini_utils = require 'utils.mini'
 require('mini.files').setup { content = { filter = mini_utils.filter_hide } }
 require('mini.ai').setup { n_lines = 500 }
 require('mini.surround').setup()
+require('mini.trailspace').setup()
 
 vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
 vim.g.format_on_save = true

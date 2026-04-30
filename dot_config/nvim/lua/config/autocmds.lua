@@ -36,3 +36,16 @@ vim.api.nvim_create_autocmd('User', {
     })
   end,
 })
+
+vim.api.nvim_create_autocmd('BufWritePre', {
+  pattern = '*',
+  callback = function()
+    MiniTrailspace.trim()
+    MiniTrailspace.trim_last_lines()
+  end,
+})
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'dashboard',
+  callback = function() vim.b.minitrailspace_disable = true end,
+})
