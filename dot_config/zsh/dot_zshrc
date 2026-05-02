@@ -28,8 +28,10 @@ if command -v fzf >/dev/null 2>&1; then
 fi
 
 # Auto-launch tmux only if via SSH and not already in a session
-if [[ -n "$PS1" ]] && [[ -z "$TMUX" ]] && [[ -n "$SSH_CONNECTION" ]]; then
-  tmux new-session -A -s main
+if [[ -n "$PS1" ]] && [[ -n "$SSH_CONNECTION" ]]; then
+  if [[ -z "$TMUX" ]] && [[ "$TERM" != (screen|tmux)* ]]; then
+    tmux new-session -A -s main
+  fi
 fi
 
 if [[ -v ZSH_DEBUGRC ]]; then
