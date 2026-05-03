@@ -137,11 +137,14 @@ vim.g.format_on_save = true
 require('conform').setup {
   formatters_by_ft = {
     bash = { 'shfmt' },
-    css = { 'prettier' },
+    sh = { 'shfmt' },
+    zsh = { 'shfmt' },
     gdscript = { 'gdscript-formatter' },
     go = { 'gofmt' },
     html = { 'prettier' },
+    css = { 'prettier' },
     javascript = { 'prettier' },
+    typescript = { 'prettier' },
     lua = { 'stylua' },
     markdown = { 'prettier' },
     python = {
@@ -150,10 +153,7 @@ require('conform').setup {
       'ruff_organize_imports',
     },
     rust = { 'rustfmt' },
-    sh = { 'shfmt' },
-    typescript = { 'prettier' },
     yaml = { 'prettier' },
-    zsh = { 'shfmt' },
   },
   default_format_opts = {
     lsp_format = 'fallback',
