@@ -9,6 +9,7 @@
   "ruff": "0.15.12",
   "shfmt": "v3.13.1",
   "stylua": "v2.4.1",
+  "terraform-ls": "v0.38.6",
   "vtsls": "0.3.0",
   "yaml-language-server": "1.22.0"
 }

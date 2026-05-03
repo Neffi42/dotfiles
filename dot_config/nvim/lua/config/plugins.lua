@@ -153,6 +153,8 @@ require('conform').setup {
       'ruff_organize_imports',
     },
     rust = { 'rustfmt' },
+    terraform = { 'terraform_fmt' },
+    hcl = { 'terraform_fmt' },
     yaml = { 'prettier' },
   },
   default_format_opts = {
