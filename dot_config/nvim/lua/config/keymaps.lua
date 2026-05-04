@@ -50,6 +50,12 @@ map('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
 -- [[ Which-key config ]]
 local wk = require 'which-key'
 
+-- Miser
+wk.add {
+  { '<leader>m', group = '[M]iser' },
+  { '<leader>ms', '<Cmd>Miser status<CR>', desc = '[S]tatus]' },
+}
+
 -- Toggles
 wk.add {
   { '<leader>t', group = '[T]oggle' },

@@ -15,14 +15,9 @@ vim.pack.add {
   'https://github.com/j-hui/fidget.nvim',
   'https://github.com/chrisgrieser/nvim-rip-substitute',
   'https://github.com/MagicDuck/grug-far.nvim',
-  'https://github.com/zapling/mason-lock.nvim',
-  'https://github.com/zapling/mason-lock.nvim',
-  'https://github.com/mason-org/mason.nvim',
+  'https://github.com/carldaws/miser.nvim',
   'https://github.com/neovim/nvim-lspconfig',
-  'https://github.com/mason-org/mason-lspconfig.nvim',
-  'https://github.com/seblyng/roslyn.nvim',
   'https://github.com/nvim-mini/mini.nvim',
-  'https://github.com/stevearc/conform.nvim',
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/rafamadriz/friendly-snippets',
   { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range '1.0' },
@@ -67,7 +62,6 @@ require('ibl').setup {
   exclude = {
     filetypes = {
       'dashboard',
-      'mason',
       'fzf',
       'checkhealth',
       'help',
@@ -100,77 +94,15 @@ require('grug-far').setup {
   headerMaxWidth = 80,
 }
 
-require('mason-lock').setup {
-  lockfile_path = vim.fn.stdpath 'config' .. '/mason-lock.json',
-}
-
-require('mason').setup {
-  ui = {
-    icons = {
-      package_installed = '✓',
-      package_pending = '➜',
-      package_uninstalled = '✗',
-    },
-  },
-  registries = {
-    'github:mason-org/mason-registry',
-    'github:Crashdummyy/mason-registry',
-  },
-}
-
-require('mason-lspconfig').setup {
-  automatic_enable = true,
-}
+require('miser').setup()
 
 require('utils.godot').setup()
-
-require('roslyn').setup()
 
 local mini_utils = require 'utils.mini'
 require('mini.files').setup { content = { filter = mini_utils.filter_hide } }
 require('mini.ai').setup { n_lines = 500 }
 require('mini.surround').setup()
 require('mini.trailspace').setup()
-
-vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
-vim.g.format_on_save = true
-require('conform').setup {
-  formatters_by_ft = {
-    bash = { 'shfmt' },
-    sh = { 'shfmt' },
-    zsh = { 'shfmt' },
-    gdscript = { 'gdscript-formatter' },
-    go = { 'gofmt' },
-    html = { 'prettier' },
-    css = { 'prettier' },
-    javascript = { 'prettier' },
-    typescript = { 'prettier' },
-    lua = { 'stylua' },
-    markdown = { 'prettier' },
-    python = {
-      'ruff_fix',
-      'ruff_format',
-      'ruff_organize_imports',
-    },
-    rust = { 'rustfmt' },
-    terraform = { 'terraform_fmt' },
-    hcl = { 'terraform_fmt' },
-    yaml = { 'prettier' },
-  },
-  default_format_opts = {
-    lsp_format = 'fallback',
-  },
-  format_on_save = function(bufnr)
-    if vim.g.format_on_save then return {
-      timeout_ms = 500,
-    } end
-  end,
-  formatters = {
-    shfmt = {
-      append_args = { '-i', '2' },
-    },
-  },
-}
 
 local ts_install_dir = vim.fn.stdpath 'data' .. '/site'
 vim.opt.rtp:prepend(ts_install_dir)
@@ -245,12 +177,12 @@ pcall(telescope.load_extension, 'ui-select')
 pcall(telescope.load_extension, 'fidget')
 
 local dashboard_logo = [[
-      ████ ██████           █████      ██                    
-     ███████████             █████                            
-     █████████ ███████████████████ ███   ███████████  
-    █████████  ███    █████████████ █████ ██████████████  
-   █████████ ██████████ █████████ █████ █████ ████ █████  
- ███████████ ███    ███ █████████ █████ █████ ████ █████ 
+      ████ ██████           █████      ██
+     ███████████             █████ 
+     █████████ ███████████████████ ███   ███████████
+    █████████  ███    █████████████ █████ ██████████████
+   █████████ ██████████ █████████ █████ █████ ████ █████
+ ███████████ ███    ███ █████████ █████ █████ ████ █████
 ██████  █████████████████████ ████ █████ █████ ████ ██████
 ]]
 local pack_utils = require 'utils.pack'
@@ -269,9 +201,9 @@ require('dashboard').setup {
       },
       {
         icon = ' ',
-        desc = 'Mason',
+        desc = 'Miser',
         group = 'Number',
-        action = 'Mason',
+        action = 'Miser status',
         key = 'm',
       },
       { desc = '󰊳 Update', group = 'String', action = pack_utils.update, key = 'u' },

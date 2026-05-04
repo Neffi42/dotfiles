@@ -58,11 +58,6 @@ antidote_dir="$ZDOTDIR"/.antidote
 source ${antidote_dir}/antidote.zsh
 antidote load
 
-# Mason
-if [[ -d "$XDG_DATA_HOME/nvim/mason/bin" ]]; then
-  export PATH="$PATH:$XDG_DATA_HOME/nvim/mason/bin"
-fi
-
 # Orbstack
 if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
   . ~/.orbstack/shell/init.zsh 2>/dev/null || :
