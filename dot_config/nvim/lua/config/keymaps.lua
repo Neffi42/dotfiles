@@ -50,6 +50,15 @@ map('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
 -- [[ Which-key config ]]
 local wk = require 'which-key'
 
+-- vim.pack
+local pack_utils = require 'utils.pack'
+wk.add {
+  { '<leader>p', group = '[P]ack' },
+  { '<leader>pu', pack_utils.update, desc = '[U]pdate' },
+  { '<leader>pc', pack_utils.clean, desc = '[C]lean' },
+  { '<leader>pr', pack_utils.restore, desc = '[R]estore' },
+}
+
 -- Miser
 wk.add {
   { '<leader>m', group = '[M]iser' },
