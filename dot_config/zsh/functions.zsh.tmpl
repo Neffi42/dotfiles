@@ -57,26 +57,11 @@ function fresh() {
 	mise self-update
 	mise upgrade -y
 
-	case "$OS" in
-	Darwin)
-		brew update && brew upgrade
-		;;
-	Linux)
-		local distro="$(grep "^ID=" /etc/os-release | cut -d= -f2 | tr -d '"')"
-		case "$distro" in
-		debian)
-			sudo apt update && sudo apt upgrade -y
-			;;
-		arch)
-			yay -Suy
-			;;
-		*)
-			echo "Unsupported Linux distribution: $distro"
-			;;
-		esac
-		;;
-	*)
-		echo "Unsupported OS: $OS"
-		;;
-	esac
+	{{- if eq .chezmoi.os "darwin" }}
+	brew update && brew upgrade
+	{{- else if eq .chezmoi.osRelease.id "debian" }}
+	sudo apt update && sudo apt upgrade -y
+	{{- else if eq .chezmoi.osRelease.id "arch" }}
+	yay -Suy
+	{{- end }}
 }
