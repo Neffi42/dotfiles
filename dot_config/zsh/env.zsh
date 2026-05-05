@@ -9,7 +9,7 @@ export NVIM_HOME="$XDG_CONFIG_HOME/nvim"
 export CHEZMOI_HOME="$XDG_DATA_HOME/chezmoi"
 
 for dir in "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"; do
-  [[ -d "$dir" ]] || mkdir -p "$dir"
+	[[ -d "$dir" ]] || mkdir -p "$dir"
 done
 
 # Set default color theme
@@ -24,53 +24,52 @@ export EDITOR=nvim
 export OS="$(uname -s)"
 case "$OS" in
 Darwin)
-  [[ -z "${SSH_CONNECTION}" ]] && check_macos_theme
+	[[ -z "${SSH_CONNECTION}" ]] && check_macos_theme
 
-  export BROWSER=open
+	export BROWSER=open
 
-  if [[ -z "$HOMEBREW_PREFIX" ]]; then
-    eval "$(/opt/homebrew/bin/brew shellenv)"
-  fi
-  export HOMEBREW_NO_ANALYTICS=1
+	if [[ -z "$HOMEBREW_PREFIX" ]]; then
+		eval "$(/opt/homebrew/bin/brew shellenv)"
+	fi
+	export HOMEBREW_NO_ANALYTICS=1
 
-  export PATH="$PATH:$(brew --prefix llvm)/bin"
-  export CC="$(brew --prefix llvm)/bin/clang"
-  export CXX="$(brew --prefix llvm)/bin/clang++"
-  export LDFLAGS="-L$(brew --prefix llvm)/lib/c++ -L$(brew --prefix llvm)/lib/unwind -lunwind -L$(brew --prefix llvm)/lib -L$(brew --prefix readline)/lib"
-  export CPPFLAGS="-I$(brew --prefix llvm)/include -I$(brew --prefix readline)/include"
-  export CFLAGS="-I$(brew --prefix llvm)/include -I$(brew --prefix readline)/include"
-  ;;
+	export PATH="$PATH:$(brew --prefix llvm)/bin"
+	export CC="$(brew --prefix llvm)/bin/clang"
+	export CXX="$(brew --prefix llvm)/bin/clang++"
+	export LDFLAGS="-L$(brew --prefix llvm)/lib/c++ -L$(brew --prefix llvm)/lib/unwind -lunwind -L$(brew --prefix llvm)/lib -L$(brew --prefix readline)/lib"
+	export CPPFLAGS="-I$(brew --prefix llvm)/include -I$(brew --prefix readline)/include"
+	export CFLAGS="-I$(brew --prefix llvm)/include -I$(brew --prefix readline)/include"
+	;;
 
 Linux)
-  [[ -z "${SSH_CONNECTION}" ]] && check_linux_theme
+	[[ -z "${SSH_CONNECTION}" ]] && check_linux_theme
 
-  if [[ "$(uname -r)" == *-orbstack* ]]; then
-    export DISPLAY="host.docker.internal:0"
-  fi
+	if [[ "$(uname -r)" == *-orbstack* ]]; then
+		export DISPLAY="host.docker.internal:0"
+	fi
 
-  export MANGOHUD=1
-  ;;
+	export MANGOHUD=1
+	;;
 esac
 
 # Antidote
-antidote_dir="$ZDOTDIR"/.antidote
+antidote_dir="$ZDOTDIR/.antidote"
 [[ -d ${antidote_dir} ]] || git clone --depth=1 https://github.com/mattmc3/antidote.git ${antidote_dir}
 source ${antidote_dir}/antidote.zsh
 antidote load
 
 # Orbstack
 if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
-  . ~/.orbstack/shell/init.zsh 2>/dev/null || :
+	. ~/.orbstack/shell/init.zsh 2>/dev/null || :
 fi
 
 # Mise
-if [[ -f $HOME/.local/bin/mise ]]; then
-  eval "$($HOME/.local/bin/mise activate zsh)"
-fi
+mise_bin="$HOME/.local/bin/mise"
+[[ -f ${mise_bin} ]] && eval "$(${mise_bin} activate zsh)"
 
 # Go
 if command -v go >/dev/null 2>&1; then
-  export GOPATH="$HOME/.local/share/go"
-  export GOBIN="$GOPATH/bin"
-  export PATH="$PATH:$GOBIN"
+	export GOPATH="$HOME/.local/share/go"
+	export GOBIN="$GOPATH/bin"
+	export PATH="$PATH:$GOBIN"
 fi

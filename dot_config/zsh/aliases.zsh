@@ -20,14 +20,14 @@ alias zsource="source $ZDOTDIR/.zshrc"
 
 # NeoVim
 if command -v nvim >/dev/null 2>&1; then
-  alias v='nvim'
-  alias sv='sudo -sE nvim'
-  alias vconf="nvim $NVIM_HOME"
-  alias vzconf="nvim $ZDOTDIR"
-  alias vgodot="nvim --listen /tmp/godot.pipe"
+	alias v='nvim'
+	alias sv='sudo -sE nvim'
+	alias vconf="nvim $NVIM_HOME"
+	alias vzconf="nvim $ZDOTDIR"
+	alias vgodot="nvim --listen /tmp/godot.pipe"
 else
-  alias v='vim'
-  alias sv='sudo -sE vim'
+	alias v='vim'
+	alias sv='sudo -sE vim'
 fi
 
 # Git
@@ -53,19 +53,19 @@ alias lgmoi="lazygit -p $CHEZMOI_HOME"
 
 # C/C++
 if [[ ! -z $CC ]]; then
-  alias cc="$CC"
+	alias cc="$CC"
 fi
 
 if [[ ! -z $CXX ]]; then
-  alias c++="$CXX"
+	alias c++="$CXX"
 fi
 
 # Ssh
 if [[ $TERM == xterm-ghostty ]]; then
-  alias ssh=ghostty_ssh
+	alias ssh=ghostty_ssh
 fi
 
 # Macos
 if [[ $OS == Darwin ]]; then
-  alias steam="wine $HOME/.wine/drive_c/Program\ Files\ \(x86\)/Steam/steam.exe"
+	alias steam="wine $HOME/.wine/drive_c/Program\ Files\ \(x86\)/Steam/steam.exe"
 fi
