@@ -25,7 +25,6 @@ vim.pack.add {
   'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
   'https://github.com/nvim-telescope/telescope-ui-select.nvim',
   'https://github.com/nvim-telescope/telescope.nvim',
-  'https://github.com/nvimdev/dashboard-nvim',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
   {
     src = 'https://www.github.com/olimorris/codecompanion.nvim',
@@ -61,7 +60,6 @@ require('gitsigns').setup {
 require('ibl').setup {
   exclude = {
     filetypes = {
-      'dashboard',
       'fzf',
       'checkhealth',
       'help',
@@ -175,42 +173,6 @@ telescope.setup {
 pcall(telescope.load_extension, 'fzf')
 pcall(telescope.load_extension, 'ui-select')
 pcall(telescope.load_extension, 'fidget')
-
-local dashboard_logo = [[
-      ████ ██████           █████      ██
-     ███████████             █████ 
-     █████████ ███████████████████ ███   ███████████
-    █████████  ███    █████████████ █████ ██████████████
-   █████████ ██████████ █████████ █████ █████ ████ █████
- ███████████ ███    ███ █████████ █████ █████ ████ █████
-██████  █████████████████████ ████ █████ █████ ████ ██████
-]]
-local pack_utils = require 'utils.pack'
-require('dashboard').setup {
-  theme = 'hyper',
-  config = {
-    header = vim.split(dashboard_logo, '\n'),
-    shortcut = {
-      {
-        icon = ' ',
-        icon_hl = 'Function',
-        desc = 'Files',
-        group = 'Label',
-        action = 'Telescope find_files',
-        key = 'f',
-      },
-      {
-        icon = ' ',
-        desc = 'Miser',
-        group = 'Number',
-        action = 'Miser status',
-        key = 'm',
-      },
-      { desc = '󰊳 Update', group = 'String', action = pack_utils.update, key = 'u' },
-      { desc = '󰃢 Clean', group = 'Special', action = pack_utils.clean, key = 'x' },
-    },
-  },
-}
 
 require('codecompanion').setup {
   interactions = {
