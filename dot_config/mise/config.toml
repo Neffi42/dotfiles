@@ -1,5 +1,9 @@
 [tools]
+k9s = "latest"
+kubectl = "latest"
+lazygit = "latest"
 lua-language-server = "latest"
+neovim = "latest"
 shellcheck = "latest"
 shfmt = "latest"
 stylua = "latest"
