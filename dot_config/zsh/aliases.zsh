@@ -51,6 +51,10 @@ alias lg='lazygit'
 alias moiconf="cd $CHEZMOI_HOME"
 alias lgmoi="lazygit -p $CHEZMOI_HOME"
 
+# Mise
+alias mug="mise use --global"
+alias mu="mise use"
+
 # C/C++
 if [[ ! -z $CC ]]; then
 	alias cc="$CC"
