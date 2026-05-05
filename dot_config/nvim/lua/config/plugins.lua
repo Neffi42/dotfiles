@@ -20,7 +20,8 @@ vim.pack.add {
   'https://github.com/nvim-mini/mini.nvim',
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/rafamadriz/friendly-snippets',
-  { src = 'https://github.com/saghen/blink.cmp', version = vim.version.range '1.0' },
+  'https://github.com/saghen/blink.lib',
+  'https://github.com/saghen/blink.cmp',
   'https://github.com/kdheepak/lazygit.nvim',
   'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
   'https://github.com/nvim-telescope/telescope-ui-select.nvim',
@@ -141,7 +142,9 @@ require('nvim-treesitter').setup {
   install_dir = ts_install_dir,
 }
 
-require('blink-cmp').setup {
+local cmp = require 'blink.cmp'
+cmp.build():wait(60000)
+cmp.setup {
   keymap = {
     preset = 'super-tab',
     ['<C-e>'] = { 'show', 'fallback' },
@@ -155,11 +158,7 @@ require('blink-cmp').setup {
     trigger = { show_in_snippet = false },
     ghost_text = { enabled = true },
   },
-  sources = {
-    default = { 'lsp', 'path', 'snippets', 'buffer' },
-  },
   signature = { enabled = true },
-  fuzzy = { implementation = 'prefer_rust_with_warning' },
 }
 
 local telescope = require 'telescope'
