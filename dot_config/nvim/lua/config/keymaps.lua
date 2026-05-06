@@ -56,7 +56,6 @@ wk.add {
   { '<leader>p', group = 'Pack' },
   { '<leader>pu', pack_utils.update, desc = 'Update' },
   { '<leader>pc', pack_utils.clean, desc = 'Clean' },
-  { '<leader>pr', pack_utils.restore, desc = 'Restore' },
 }
 
 -- Miser

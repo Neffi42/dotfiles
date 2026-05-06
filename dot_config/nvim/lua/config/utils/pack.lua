@@ -1,17 +1,6 @@
 local M = {}
 
-M.update = function()
-  vim.api.nvim_create_autocmd('BufWritePost', {
-    pattern = '*nvim-pack-lock.json',
-    once = true,
-    callback = function()
-      vim.notify('Updates confirmed. Restarting Neovim...', vim.log.levels.INFO)
-      vim.defer_fn(function() restart() end, 100)
-    end,
-    desc = 'Wait for vim.pack review confirmation, then restart',
-  })
-  vim.pack.update()
-end
+M.update = function() vim.pack.update() end
 
 vim.api.nvim_create_user_command('PackUpdate', M.update, {
   desc = 'Update vim.pack plugins',
@@ -33,28 +22,6 @@ end
 
 vim.api.nvim_create_user_command('PackClean', M.clean, {
   desc = 'Remove inactive vim.pack plugins from disk',
-})
-
-M.restore = function()
-  vim.api.nvim_create_autocmd('BufWritePost', {
-    pattern = '*nvim-pack-lock.json',
-    once = true,
-    callback = function()
-      M.clean()
-      vim.defer_fn(function()
-        vim.notify('Restore & Clean complete. Restarting Neovim...', vim.log.levels.INFO)
-        restart()
-      end, 500)
-    end,
-    desc = 'Wait for vim.pack review confirmation, then restart',
-  })
-
-  vim.notify('Restoring plugins from lockfile...', vim.log.levels.INFO)
-  vim.pack.update(nil, { target = 'lockfile' })
-end
-
-vim.api.nvim_create_user_command('PackRestore', M.restore, {
-  desc = 'Restore vim.pack plugins from lockfile',
 })
 
 return M
