@@ -62,7 +62,7 @@ wk.add {
 wk.add {
   { '<leader>m', group = 'Miser' },
   { '<leader>ms', '<Cmd>Miser status<CR>', desc = 'Status' },
-  { '<leader>ms', '<Cmd>Miser install<CR>', desc = 'Install' },
+  { '<leader>mi', '<Cmd>Miser install<CR>', desc = 'Install' },
 }
 
 -- Toggles
