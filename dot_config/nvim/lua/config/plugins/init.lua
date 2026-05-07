@@ -13,7 +13,6 @@ vim.pack.add {
   'https://github.com/j-hui/fidget.nvim',
   'https://github.com/chrisgrieser/nvim-rip-substitute',
   'https://github.com/MagicDuck/grug-far.nvim',
-  'https://github.com/carldaws/miser.nvim',
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/nvim-mini/mini.nvim',
   'https://github.com/nvim-treesitter/nvim-treesitter',
@@ -28,6 +27,11 @@ vim.pack.add {
   {
     src = 'https://www.github.com/olimorris/codecompanion.nvim',
     version = vim.version.range '^19.0.0',
+  },
+  {
+
+    src = 'https://github.com/carldaws/miser.nvim',
+    version = 'main',
   },
 }
 
