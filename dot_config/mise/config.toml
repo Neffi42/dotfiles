@@ -1,4 +1,5 @@
 [tools]
+"github:aristocratos/btop" = "latest"
 k9s = "latest"
 kubectl = "latest"
 lazygit = "latest"
