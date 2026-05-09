@@ -1,5 +1,1 @@
-require('miser').setup {
-  registry = {
-    ['npm:yaml-language-server'] = { lsp = 'yamlls' },
-  },
-}
+require('miser').setup()

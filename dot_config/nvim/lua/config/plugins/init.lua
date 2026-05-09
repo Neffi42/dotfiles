@@ -30,7 +30,7 @@ vim.pack.add {
   },
   {
 
-    src = 'https://github.com/carldaws/miser.nvim',
+    src = 'https://github.com/Neffi42/miser.nvim',
     version = 'main',
   },
 }
