@@ -6,7 +6,7 @@
   defaultBranch = main
 [core]
   excludesfile = ~/.gitignore
-  editor = nvim
+  editor = vim
 [push]
   autosetupremote = true
 [pull]
