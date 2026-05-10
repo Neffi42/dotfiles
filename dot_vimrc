@@ -74,13 +74,16 @@ set magic
 set noerrorbells
 set novisualbell
 
-colorscheme default
-
 set background=dark
 
-if has('termguicolors')
-  set termguicolors
-endif
+" Disable true color (forces Vim to use terminal palette)
+set notermguicolors
+
+" Tell Vim your terminal only supports 16 colors
+set t_Co=16
+
+" Use the default theme, which maps directly to basic ANSI colors
+colorscheme default
 
 """""""""""""""""""""""""""""""""""""""""""""""""""""""""""""""
 " => Files, backups and undo
