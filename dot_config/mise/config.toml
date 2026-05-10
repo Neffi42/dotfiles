@@ -1,5 +1,5 @@
 [tools]
-"github:aristocratos/btop" = "latest"
+"github:aristocratos/btop" = { version = "latest", os = ["linux"] }
 go = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 k9s = "latest"
