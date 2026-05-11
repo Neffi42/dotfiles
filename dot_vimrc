@@ -58,8 +58,23 @@ set so=7
 " Turn on the Wild menu
 set wildmenu
 
+" Force cursor block shape
+set guicursor=a:block
+
+" Append the block cursor sequence to the default terminal initialization (keeps alternate screen)
+let &t_ti .= "\<Esc>[2 q"
+
+" Force block cursor in different modes
+let &t_SI = "\<Esc>[2 q" " Insert mode
+let &t_EI = "\<Esc>[2 q" " Normal mode
+let &t_SR = "\<Esc>[2 q" " Replace mode
+
+" Append a sequence to reset the cursor shape when exiting Vim
+let &t_te .= "\<Esc>[0 q"
+
+" Enable the cursorline
 set cursorline
-hi CursorLine term=bold cterm=bold guibg=Grey40
+hi CursorLine cterm=NONE ctermbg=8 ctermfg=NONE
 
 " A buffer becomes hidden when it is abandoned
 set hid
