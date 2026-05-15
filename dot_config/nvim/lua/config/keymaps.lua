@@ -118,6 +118,8 @@ wk.add {
   { '<C-b>s', group = 'Sort-Buffer' },
 
   -- Navigation
+  { 'H', '<Cmd>BufferPrevious<CR>', desc = 'Previous' },
+  { 'L', '<Cmd>BufferNext<CR>', desc = 'Next' },
   { '<C-b>h', '<Cmd>BufferPrevious<CR>', desc = 'Previous' },
   { '<C-b>l', '<Cmd>BufferNext<CR>', desc = 'Next' },
   { '<C-b><', '<Cmd>BufferMovePrevious<CR>', desc = 'Move Previous' },
