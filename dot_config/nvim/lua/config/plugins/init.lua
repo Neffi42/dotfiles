@@ -24,14 +24,10 @@ vim.pack.add {
   'https://github.com/nvim-telescope/telescope-ui-select.nvim',
   'https://github.com/nvim-telescope/telescope.nvim',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
+  'https://github.com/carldaws/miser.nvim',
   {
     src = 'https://www.github.com/olimorris/codecompanion.nvim',
     version = vim.version.range '^19.0.0',
-  },
-  {
-
-    src = 'https://github.com/Neffi42/miser.nvim',
-    version = 'main',
   },
 }
 
