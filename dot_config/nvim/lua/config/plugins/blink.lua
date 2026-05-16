@@ -1,10 +1,6 @@
 local cmp = require 'blink.cmp'
 cmp.build():wait(60000)
 cmp.setup {
-  keymap = {
-    preset = 'super-tab',
-    ['<C-e>'] = { 'show', 'fallback' },
-  },
   appearance = {
     nerd_font_variant = 'mono',
   },
