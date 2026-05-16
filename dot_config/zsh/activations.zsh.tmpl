@@ -5,6 +5,11 @@ if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
 fi
 {{- end }}
 
+# jj
+if command -v jj >/dev/null 2>&1; then
+	source <(jj util completion zsh)
+fi
+
 # Starship
 if command -v starship >/dev/null 2>&1; then
 	eval "$(starship init zsh)"
