@@ -1,0 +1,16 @@
+{{- if eq .chezmoi.os "darwin" }}
+# Orbstack environment
+if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
+	. ~/.orbstack/shell/init.zsh 2>/dev/null || :
+fi
+{{- end }}
+
+# Starship
+if command -v starship >/dev/null 2>&1; then
+	eval "$(starship init zsh)"
+fi
+
+# Fzf
+if command -v fzf >/dev/null 2>&1; then
+	source <(fzf --zsh)
+fi

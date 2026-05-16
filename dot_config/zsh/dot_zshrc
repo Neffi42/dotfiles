@@ -9,23 +9,14 @@ function safe_source() {
 	[[ -f "$1" ]] && source "$1"
 }
 
+safe_source "$ZDOTDIR/init.zsh"
 safe_source "$ZDOTDIR/functions.zsh"
 safe_source "$ZDOTDIR/env.zsh"
 safe_source "$ZDOTDIR/aliases.zsh"
-safe_source "$ZDOTDIR/completions.zsh"
 safe_source "$ZDOTDIR/history.zsh"
-safe_source "$ZDOTDIR/local.zsh"
-safe_source "$ZDOTDIR/prompt.zsh"
-
-# Starship
-if command -v starship >/dev/null 2>&1; then
-	eval "$(starship init zsh)"
-fi
-
-# Fzf
-if command -v fzf >/dev/null 2>&1; then
-	source <(fzf --zsh)
-fi
+safe_source "$ZDOTDIR/completions.zsh"
+safe_source "$ZDOTDIR/antidote.zsh"
+safe_source "$ZDOTDIR/activations.zsh"
 
 if [[ -v ZSH_DEBUGRC ]]; then
 	zprof
