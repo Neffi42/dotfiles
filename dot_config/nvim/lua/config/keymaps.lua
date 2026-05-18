@@ -42,10 +42,10 @@ map('n', '<leader>d', vim.diagnostic.setloclist, { desc = 'Diagnostics list' })
 map('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
 -- TIP: Disable arrow keys in normal mode
-map('n', '<left>', '<cmd>echo "Use h to move!!"<CR>')
-map('n', '<right>', '<cmd>echo "Use l to move!!"<CR>')
-map('n', '<up>', '<cmd>echo "Use k to move!!"<CR>')
-map('n', '<down>', '<cmd>echo "Use j to move!!"<CR>')
+map('n', '<left>', function() vim.notify('Use h to move!!', vim.log.levels.WARN) end, { desc = 'Disable left arrow key' })
+map('n', '<right>', function() vim.notify('Use l to move!!', vim.log.levels.WARN) end, { desc = 'Disable right arrow key' })
+map('n', '<up>', function() vim.notify('Use k to move!!', vim.log.levels.WARN) end, { desc = 'Disable up arrow key' })
+map('n', '<down>', function() vim.notify('Use j to move!!', vim.log.levels.WARN) end, { desc = 'Disable down arrow key' })
 
 -- [[ Which-key config ]]
 local wk = require 'which-key'
