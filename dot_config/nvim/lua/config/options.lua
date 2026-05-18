@@ -86,3 +86,13 @@ vim.diagnostic.config {
     current_line = true,
   },
 }
+
+-- Dynamic filetype matching with template files
+vim.filetype.add {
+  pattern = {
+    ['.*%.tmpl'] = function(path, bufnr)
+      local base_path = path:gsub('%.tmpl$', '')
+      return vim.filetype.match { filename = base_path }
+    end,
+  },
+}
