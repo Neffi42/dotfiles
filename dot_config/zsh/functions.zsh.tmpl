@@ -8,17 +8,6 @@ function man_colored() {
 		command man "$@"
 }
 
-function ghostty_cmd() {
-	local cmd="$1"
-	shift
-
-	TERM=xterm-256color command "$cmd" "$@"
-}
-
-function ghostty_ssh() {
-	ghostty_cmd ssh "$@"
-}
-
 function ssh-awake() {
 	ssh -t "$@" "systemd-inhibit --what=sleep --who='ssh-awake' --why='Remote session active' --mode=block zsh -l"
 }
@@ -32,11 +21,11 @@ function set_macos_theme() {
 }
 
 function toggle_theme() {
-    if [[ "$OS_THEME" == "Dark" ]]; then
-        export OS_THEME="Light"
-    else
-        export OS_THEME="Dark"
-    fi
+	if [[ "$OS_THEME" == "Dark" ]]; then
+		export OS_THEME="Light"
+	else
+		export OS_THEME="Dark"
+	fi
 }
 
 function fresh() {

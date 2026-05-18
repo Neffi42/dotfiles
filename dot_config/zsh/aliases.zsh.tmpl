@@ -70,11 +70,6 @@ if [[ ! -z $CXX ]]; then
 	alias c++="$CXX"
 fi
 
-# Ssh
-if [[ $TERM == xterm-ghostty ]]; then
-	alias ssh=ghostty_ssh
-fi
-
 {{- if eq .chezmoi.os "darwin" }}
 alias steam="wine $HOME/.wine/drive_c/Program\ Files\ \(x86\)/Steam/steam.exe"
 {{- end}}
