@@ -12,6 +12,7 @@ show-cryptographic-signatures = true
 [signing]
 behavior = "own"
 backend = "ssh"
+backends.ssh.allowed-signers = "~/.config/git/allowed_signers"
 key = "~/.ssh/id_neffi.pub"
 
 [remotes.origin]

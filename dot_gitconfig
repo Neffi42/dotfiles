@@ -15,10 +15,12 @@
   prune = true
 [color]
   ui = auto
-[gpg]
-  format = ssh
 [commit]
   gpgsign = true
+[gpg]
+  format = ssh
+[gpg "ssh"]
+  allowedSignersFile = ~/.config/git/allowed_signers
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
