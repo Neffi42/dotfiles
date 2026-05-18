@@ -22,8 +22,9 @@ alias zsource="source $ZDOTDIR/.zshrc"
 if command -v nvim >/dev/null 2>&1; then
 	alias v='nvim'
 	alias sv='sudo -sE nvim'
-	alias vconf="nvim $NVIM_HOME"
-	alias vzconf="nvim $ZDOTDIR"
+	alias vconf="nvim_wd  $NVIM_HOME"
+	alias vzconf="nvim_wd $ZDOTDIR"
+	alias vzmoi="nvim_wd $CHEZMOI_HOME"
 	alias vgodot="nvim --listen /tmp/godot.pipe"
 else
 	alias v='vim'

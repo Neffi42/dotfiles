@@ -42,3 +42,27 @@ function fresh() {
 	yay -Suy
 	{{- end }}
 }
+
+function moi_update() {
+	echo "Syncing dotfiles via jj..."
+
+	local dotfiles_dir=$(chezmoi source-path)
+	cd "$dotfiles_dir" || return 1
+
+	jj gfr
+	chezmoi apply
+
+	cd - >/dev/null
+}
+
+function nvim_wd() {
+	local wd=$1
+
+	[[ -z "$wd" ]] && echo "Usage: $FUNCNAME <targeted working directory>" && return 1
+
+	cd "$wd" || return 1
+
+	nvim
+
+	cd - >/dev/null
+}
