@@ -4,6 +4,7 @@ require('miser').setup {
     ['rust-analyzer'] = { lsp = 'rust_analyzer' },
     ['terraform-ls'] = { lsp = 'terraformls' },
     ['tombi'] = { lsp = 'tombi' },
+    ['ty'] = { lsp = 'ty' },
     ['npm:yaml-language-server'] = { lsp = 'yamlls' },
   },
 }
