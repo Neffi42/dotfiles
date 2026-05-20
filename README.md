@@ -1,6 +1,22 @@
 # dotfiles
 
-To install config on a new UNIX machine:
+## Install mise and chezmoi
+
 ```sh
-sh -c "$(curl -fsLS get.chezmoi.io/lb)" -- init --apply https://codeberg.org/Neffi42/dotfiles.git
+curl https://mise.run | sh
+mise use --global chezmoi@
+```
+
+## Init chezmoi
+
+### Private machine
+
+```sh
+chezmoi init --apply git@codeberg.org/Neffi42/dotfiles.git
+```
+
+### Public machine
+
+```sh
+chezmoi init --apply https://codeberg.org/Neffi42/dotfiles.git
 ```
