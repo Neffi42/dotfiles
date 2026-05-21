@@ -29,7 +29,7 @@ function toggle-theme() {
 }
 
 function fresh() {
-	chezmoi update
+	fresh-moi
 
 	mise self-update
 	mise upgrade -y
@@ -44,15 +44,19 @@ function fresh() {
 }
 
 function fresh-moi() {
-	echo "Syncing dotfiles via jj..."
+	if command -v fzf >/dev/null 2>&1; then
+		echo "Syncing dotfiles via jj..."
 
-	local dotfiles_dir=$(chezmoi source-path)
-	cd "$dotfiles_dir" || return 1
+		local dotfiles_dir=$(chezmoi source-path)
+		cd "$dotfiles_dir" || return 1
 
-	jj gfr
-	chezmoi apply
+		jj gfr
+		chezmoi apply
 
-	cd - >/dev/null
+		cd - >/dev/null
+	else
+		chezmoi update
+	fi
 }
 
 function nvim-wd() {
