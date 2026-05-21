@@ -1,4 +1,5 @@
 [tools]
+chezmoi = "latest"
 flux2 = "latest"
 fzf = "latest"
 "github:aristocratos/btop" = { version = "latest", os = ["linux"] }
