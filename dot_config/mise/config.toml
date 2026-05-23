@@ -23,3 +23,6 @@ tmux = "latest"
 tombi = "latest"
 ty = "latest"
 usage = "latest"
+
+[settings]
+env_shell_expand = true
