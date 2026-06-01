@@ -6,6 +6,7 @@ require('miser').setup {
     ['terraform-ls'] = { lsp = 'terraformls' },
     ['tombi'] = { lsp = 'tombi' },
     ['ty'] = { lsp = 'ty' },
+    ['npm:@vtsls/language-server'] = { lsp = 'vtsls' },
     ['npm:yaml-language-server'] = { lsp = 'yamlls' },
   },
 }
