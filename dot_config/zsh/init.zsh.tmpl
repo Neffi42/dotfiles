@@ -20,7 +20,9 @@ if command -v mise &>/dev/null; then
 	{{- end }}
 fi
 
+{{- if or (contains "oliver" .chezmoi.fqdnHostname ) (contains "raspberrypi" .chezmoi.fqdnHostname) }}
 # Tmux auto-launch (only in login shells)
 if command -v tmux &>/dev/null && [[ -n "$PS1" ]] && [[ -z "$TMUX" ]]; then
 	exec tmux new-session -A -s main
 fi
+{{- end }}
