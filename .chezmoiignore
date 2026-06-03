@@ -9,9 +9,9 @@ README.md
 Documents/**
 {{- end }}
 
-{{ if eq .chezmoi.os "windows" }}
+{{- if eq .chezmoi.os "windows" }}
 .config/fish/**
-{{ end }}
+{{- end }}
 
 {{- if contains "raspberrypi" .chezmoi.fqdnHostname }}
 .config/mise/conf.d/dev.toml
