@@ -1,9 +1,71 @@
 shell-integration-features = sudo,ssh-terminfo
-
 maximize = true
 mouse-hide-while-typing = true
 theme = dark:Gruvbox Dark,light:Gruvbox Light
 bold-color = bright
+font-size = 13
 
-keybind = ctrl+alt+v=new_split:right
-keybind = ctrl+alt+h=new_split:down
+# ── Tabs (tmux "windows") ────────────────────────────────────────────────────
+
+keybind = ctrl+a>c=new_tab
+keybind = ctrl+a>n=next_tab
+keybind = ctrl+a>p=previous_tab
+keybind = ctrl+a>x=close_surface
+
+# Jump to tab by number
+keybind = ctrl+a>1=goto_tab:1
+keybind = ctrl+a>2=goto_tab:2
+keybind = ctrl+a>3=goto_tab:3
+keybind = ctrl+a>4=goto_tab:4
+keybind = ctrl+a>5=goto_tab:5
+keybind = ctrl+a>6=goto_tab:6
+keybind = ctrl+a>7=goto_tab:7
+keybind = ctrl+a>8=goto_tab:8
+keybind = ctrl+a>9=goto_tab:9
+
+# ── Splits (tmux "panes") ────────────────────────────────────────────────────
+
+keybind = ctrl+a>v=new_split:right
+keybind = ctrl+a>s=new_split:down
+
+# Focus pane — vim-style
+keybind = ctrl+a>h=goto_split:left
+keybind = ctrl+a>j=goto_split:down
+keybind = ctrl+a>k=goto_split:up
+keybind = ctrl+a>l=goto_split:right
+
+# Focus pane — arrow keys
+keybind = ctrl+a>left=goto_split:left
+keybind = ctrl+a>down=goto_split:down
+keybind = ctrl+a>up=goto_split:up
+keybind = ctrl+a>right=goto_split:right
+
+# Resize pane — Shift + vim direction (10-cell steps)
+keybind = ctrl+a>shift+h=resize_split:left,10
+keybind = ctrl+a>shift+j=resize_split:down,10
+keybind = ctrl+a>shift+k=resize_split:up,10
+keybind = ctrl+a>shift+l=resize_split:right,10
+
+# Zoom / un-zoom current pane
+keybind = ctrl+a>z=toggle_split_zoom
+
+# ── Scrollback ───────────────────────────────────────────────────────────────
+
+keybind = ctrl+a>[=scroll_page_up
+keybind = ctrl+a>]=scroll_page_down
+keybind = ctrl+a>g=scroll_to_top
+keybind = ctrl+a>shift+g=scroll_to_bottom
+
+# ── Clipboard ────────────────────────────────────────────────────────────────
+
+keybind = ctrl+a>y=copy_to_clipboard
+keybind = ctrl+a>shift+p=paste_from_clipboard
+
+# ── Misc ─────────────────────────────────────────────────────────────────────
+
+# Reset terminal state
+keybind = ctrl+a>r=reset
+
+# Send a literal ctrl+a to the terminal (e.g. when running tmux inside Ghostty).
+# Press the leader key twice, just like tmux's own passthrough.
+keybind = ctrl+a>ctrl+a=text:\x01
