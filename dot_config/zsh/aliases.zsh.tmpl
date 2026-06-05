@@ -55,8 +55,12 @@ alias moiconf="cd $CHEZMOI_HOME"
 alias glmoi="lazygit -p $CHEZMOI_HOME"
 
 # Mise
-alias mug="mise use --global"
 alias mu="mise use"
+alias mug="mise use --global"
+alias mudev="mise use -p $HOME/.config/mise/conf.d/dev.toml"
+alias mr="mise remove"
+alias mrg="mise remove --global"
+alias mrdev="mise remove -p $HOME/.config/mise/conf.d/dev.toml"
 
 # C/C++
 if [[ ! -z $CC ]]; then
