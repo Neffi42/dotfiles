@@ -114,41 +114,41 @@ wk.add {
 
 -- Barbar
 wk.add {
-  { '<C-b>', group = 'Buffer' },
-  { '<C-b>s', group = 'Sort-Buffer' },
+  { '<leader>b', group = 'Buffer' },
+  { '<leader>bs', group = 'Sort-Buffer' },
 
   -- Navigation
   { 'H', '<Cmd>BufferPrevious<CR>', desc = 'Previous' },
   { 'L', '<Cmd>BufferNext<CR>', desc = 'Next' },
-  { '<C-b>h', '<Cmd>BufferPrevious<CR>', desc = 'Previous' },
-  { '<C-b>l', '<Cmd>BufferNext<CR>', desc = 'Next' },
-  { '<C-b><', '<Cmd>BufferMovePrevious<CR>', desc = 'Move Previous' },
-  { '<C-b>>', '<Cmd>BufferMoveNext<CR>', desc = 'Move Next' },
+  { '<leader>bh', '<Cmd>BufferPrevious<CR>', desc = 'Previous' },
+  { '<leader>bl', '<Cmd>BufferNext<CR>', desc = 'Next' },
+  { '<leader>b<', '<Cmd>BufferMovePrevious<CR>', desc = 'Move Previous' },
+  { '<leader>b>', '<Cmd>BufferMoveNext<CR>', desc = 'Move Next' },
 
   -- Direct Access (1-9, 0 for last)
-  { '<C-b>1', '<Cmd>BufferGoto 1<CR>', desc = 'Buffer 1' },
-  { '<C-b>2', '<Cmd>BufferGoto 2<CR>', desc = 'Buffer 2' },
-  { '<C-b>3', '<Cmd>BufferGoto 3<CR>', desc = 'Buffer 3' },
-  { '<C-b>4', '<Cmd>BufferGoto 4<CR>', desc = 'Buffer 4' },
-  { '<C-b>5', '<Cmd>BufferGoto 5<CR>', desc = 'Buffer 5' },
-  { '<C-b>6', '<Cmd>BufferGoto 6<CR>', desc = 'Buffer 6' },
-  { '<C-b>7', '<Cmd>BufferGoto 7<CR>', desc = 'Buffer 7' },
-  { '<C-b>8', '<Cmd>BufferGoto 8<CR>', desc = 'Buffer 8' },
-  { '<C-b>9', '<Cmd>BufferGoto 9<CR>', desc = 'Buffer 9' },
-  { '<C-b>0', '<Cmd>BufferLast<CR>', desc = 'Last Buffer' },
+  { '<leader>b1', '<Cmd>BufferGoto 1<CR>', desc = 'Buffer 1' },
+  { '<leader>b2', '<Cmd>BufferGoto 2<CR>', desc = 'Buffer 2' },
+  { '<leader>b3', '<Cmd>BufferGoto 3<CR>', desc = 'Buffer 3' },
+  { '<leader>b4', '<Cmd>BufferGoto 4<CR>', desc = 'Buffer 4' },
+  { '<leader>b5', '<Cmd>BufferGoto 5<CR>', desc = 'Buffer 5' },
+  { '<leader>b6', '<Cmd>BufferGoto 6<CR>', desc = 'Buffer 6' },
+  { '<leader>b7', '<Cmd>BufferGoto 7<CR>', desc = 'Buffer 7' },
+  { '<leader>b8', '<Cmd>BufferGoto 8<CR>', desc = 'Buffer 8' },
+  { '<leader>b9', '<Cmd>BufferGoto 9<CR>', desc = 'Buffer 9' },
+  { '<leader>b0', '<Cmd>BufferLast<CR>', desc = 'Last Buffer' },
 
   -- Management
-  { '<C-b>p', '<Cmd>BufferPin<CR>', desc = 'Pin/Unpin' },
-  { '<C-b>q', '<Cmd>BufferClose<CR>', desc = 'Close' },
-  { '<C-b>o', '<Cmd>BufferCloseAllButCurrentOrPinned<CR>', desc = 'Close Others' },
-  { '<C-b>e', '<Cmd>BufferPick<CR>', desc = 'Pick Mode' },
-  { '<C-b>d', '<Cmd>BufferPickDelete<CR>', desc = 'Pick Delete' },
+  { '<leader>bp', '<Cmd>BufferPin<CR>', desc = 'Pin/Unpin' },
+  { '<leader>bq', '<Cmd>BufferClose<CR>', desc = 'Close' },
+  { '<leader>bo', '<Cmd>BufferCloseAllButCurrentOrPinned<CR>', desc = 'Close Others' },
+  { '<leader>be', '<Cmd>BufferPick<CR>', desc = 'Pick Mode' },
+  { '<leader>bd', '<Cmd>BufferPickDelete<CR>', desc = 'Pick Delete' },
 
   -- Sorting Sub-group
-  { '<C-b>sb', '<Cmd>BufferOrderByBufferNumber<CR>', desc = 'By Number' },
-  { '<C-b>sn', '<Cmd>BufferOrderByName<CR>', desc = 'By Name' },
-  { '<C-b>sd', '<Cmd>BufferOrderByDirectory<CR>', desc = 'By Directory' },
-  { '<C-b>sl', '<Cmd>BufferOrderByLanguage<CR>', desc = 'By Language' },
+  { '<leader>bsb', '<Cmd>BufferOrderByBufferNumber<CR>', desc = 'By Number' },
+  { '<leader>bsn', '<Cmd>BufferOrderByName<CR>', desc = 'By Name' },
+  { '<leader>bsd', '<Cmd>BufferOrderByDirectory<CR>', desc = 'By Directory' },
+  { '<leader>bsl', '<Cmd>BufferOrderByLanguage<CR>', desc = 'By Language' },
 }
 
 -- Telescope
