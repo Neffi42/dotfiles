@@ -109,7 +109,7 @@ wk.add {
 
 -- Windows
 wk.add {
-  { '<C-w>', group = 'Window' },
+  { '<leader>w', proxy = '<c-w>', group = 'windows' },
 }
 
 -- Barbar
