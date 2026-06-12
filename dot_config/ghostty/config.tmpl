@@ -1,3 +1,6 @@
+{{ if eq .chezmoi.os "darwin" -}}
+macos-option-as-alt = left
+{{- end }}
 shell-integration-features = sudo,ssh-terminfo
 maximize = true
 mouse-hide-while-typing = true
