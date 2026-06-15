@@ -7,7 +7,6 @@ vim.pack.add {
   'https://github.com/lukas-reineke/indent-blankline.nvim',
   'https://github.com/NMAC427/guess-indent.nvim',
   'https://github.com/folke/which-key.nvim',
-  'https://github.com/folke/todo-comments.nvim',
   'https://github.com/romgrk/barbar.nvim',
   'https://github.com/nvim-lualine/lualine.nvim',
   'https://github.com/j-hui/fidget.nvim',
