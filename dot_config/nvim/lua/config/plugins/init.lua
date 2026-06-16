@@ -2,7 +2,6 @@ vim.pack.add {
   'https://github.com/ellisonleao/gruvbox.nvim',
   'https://github.com/nvim-lua/plenary.nvim',
   'https://github.com/nvim-tree/nvim-web-devicons',
-  'https://github.com/windwp/nvim-autopairs',
   'https://github.com/lewis6991/gitsigns.nvim',
   'https://github.com/lukas-reineke/indent-blankline.nvim',
   'https://github.com/NMAC427/guess-indent.nvim',
