@@ -24,28 +24,3 @@ vim.api.nvim_create_autocmd('VimResized', {
   desc = 'Resize splits on window resize',
   callback = function() vim.cmd 'tabdo wincmd =' end,
 })
-
-vim.api.nvim_create_autocmd('User', {
-  pattern = 'MiniFilesBufferCreate',
-  callback = function(args)
-    local mini_utils = require 'config.utils.mini'
-    local buf_id = args.data.buf_id
-    vim.keymap.set('n', '<leader>te', mini_utils.toggle_hidden_files, {
-      buffer = buf_id,
-      desc = '[E]xplorer Hidden Files',
-    })
-  end,
-})
-
-vim.api.nvim_create_autocmd('BufWritePre', {
-  pattern = '*',
-  callback = function()
-    MiniTrailspace.trim()
-    MiniTrailspace.trim_last_lines()
-  end,
-})
-
-vim.api.nvim_create_autocmd('FileType', {
-  pattern = 'dashboard',
-  callback = function() vim.b.minitrailspace_disable = true end,
-})
