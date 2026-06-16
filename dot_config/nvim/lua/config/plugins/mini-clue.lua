@@ -48,8 +48,8 @@ miniclue.setup {
     { mode = 'n', keys = '<leader>g', desc = 'Git' },
     { mode = 'n', keys = '<leader>m', desc = 'Miser' },
     { mode = 'n', keys = '<leader>p', desc = 'Pack' },
-    { mode = 'n', keys = '<leader>r', desc = 'Search & Replace' },
-    { mode = 'n', keys = '<leader>s', desc = 'Telescope' },
+    { mode = 'n', keys = '<leader>r', desc = 'Replace' },
+    { mode = 'n', keys = '<leader>s', desc = 'Search ' },
     { mode = 'n', keys = '<leader>t', desc = 'Toggles' },
   },
 }
