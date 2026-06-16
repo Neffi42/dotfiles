@@ -89,6 +89,7 @@ map('n', '<leader>c/', 'gcc', { desc = 'Toggle Comment', remap = true })
 map('v', '<leader>c/', 'gc', { desc = 'Toggle Comment', remap = true })
 map('n', '<leader>cf', '<Cmd>Miser format<CR>', { desc = 'Format buffer' })
 
+-- Open LazyGit
 -- Barbar
 -- Navigation
 map('n', 'H', '<Cmd>BufferPrevious<CR>', { desc = 'Previous' })
@@ -159,48 +160,7 @@ map('x', '<leader>rs', function() require('rip-substitute').sub() end, { desc = 
 map('n', '<leader>rr', function() require('grug-far').open { transient = true } end, { desc = 'Replace Project-wide' })
 map('x', '<leader>rr', function() require('grug-far').open { transient = true } end, { desc = 'Replace Project-wide' })
 
--- Git
-local gitsigns = require 'gitsigns'
-
--- Smart navigation: jumps to the next hunk (or next change if in diff mode)
-vim.keymap.set('n', ']h', function()
-  if vim.wo.diff then
-    vim.cmd.normal { ']c', bang = true }
-  else
-    gitsigns.nav_hunk 'next'
-  end
-end, { desc = 'Next Hunk' })
-
--- Smart navigation: jumps to the previous hunk (or previous change if in diff mode)
-vim.keymap.set('n', '[h', function()
-  if vim.wo.diff then
-    vim.cmd.normal { '[c', bang = true }
-  else
-    gitsigns.nav_hunk 'prev'
-  end
-end, { desc = 'Prev Hunk' })
-
--- Hunk text-object: allows actions like 'dih' (delete hunk) or 'vih' (select hunk)
-vim.keymap.set({ 'o', 'x' }, 'ih', ':<C-U>Gitsigns select_hunk<CR>', { desc = 'Git Hunk' })
-
--- Git keymaps
 map('n', '<leader>gl', '<cmd>LazyGit<cr>', { desc = 'LazyGit' })
-map('n', '<leader>gs', gitsigns.stage_hunk, { desc = 'Stage Hunk' })
-map('v', '<leader>gs', gitsigns.stage_hunk, { desc = 'Stage Hunk' })
-map('n', '<leader>gr', gitsigns.reset_hunk, { desc = 'Reset Hunk' })
-map('v', '<leader>gr', gitsigns.reset_hunk, { desc = 'Reset Hunk' })
-map('n', '<leader>gS', gitsigns.stage_buffer, { desc = 'Stage Buffer' })
-map('n', '<leader>gR', gitsigns.reset_buffer, { desc = 'Reset Buffer' })
-map('n', '<leader>gp', gitsigns.preview_hunk, { desc = 'Preview Hunk' })
-map('n', '<leader>gi', gitsigns.preview_hunk_inline, { desc = 'Preview Hunk Inline' })
-map('n', '<leader>gb', function() gitsigns.blame_line { full = true } end, { desc = 'Blame Line' })
-map('n', '<leader>gd', gitsigns.diffthis, { desc = 'Diff This' })
-map('n', '<leader>gD', function() gitsigns.diffthis '~' end, { desc = 'Diff This (~)' })
-map('n', '<leader>gq', gitsigns.setqflist, { desc = 'Send to QF' })
-map('n', '<leader>gQ', function() gitsigns.setqflist 'all' end, { desc = 'Send all to QF' })
-map('n', '<leader>tb', gitsigns.toggle_current_line_blame, { desc = 'Blame' })
-map('n', '<leader>tw', gitsigns.toggle_word_diff, { desc = 'Word Diff' })
-
 -- CodeCompanion
 map('n', '<leader>aa', '<cmd>CodeCompanionActions<cr>', { desc = 'Actions' })
 map('n', '<leader>ac', '<cmd>CodeCompanionChat<cr>', { desc = 'Chat' })
