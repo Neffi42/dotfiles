@@ -15,8 +15,6 @@ vim.pack.add {
   'https://github.com/nvim-mini/mini.nvim',
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/rafamadriz/friendly-snippets',
-  'https://github.com/saghen/blink.lib',
-  'https://github.com/saghen/blink.cmp',
   'https://github.com/kdheepak/lazygit.nvim',
   'https://github.com/nvim-telescope/telescope-fzf-native.nvim',
   'https://github.com/nvim-telescope/telescope-ui-select.nvim',
