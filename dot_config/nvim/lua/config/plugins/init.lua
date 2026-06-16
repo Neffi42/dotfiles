@@ -6,7 +6,6 @@ vim.pack.add {
   'https://github.com/lukas-reineke/indent-blankline.nvim',
   'https://github.com/NMAC427/guess-indent.nvim',
   'https://github.com/romgrk/barbar.nvim',
-  'https://github.com/nvim-lualine/lualine.nvim',
   'https://github.com/chrisgrieser/nvim-rip-substitute',
   'https://github.com/MagicDuck/grug-far.nvim',
   'https://github.com/neovim/nvim-lspconfig',
