@@ -7,7 +7,7 @@ done
 
 {{- if hasSuffix ".paris.42.school" .chezmoi.fqdnHostname }}
 # 42 School environment - set before mise activation
-export MISE_DATA_DIR="$HOME/goinfre/mise" ANTIDOTE_DATA_DIR="$HOME/goinfre/antidote"
+export MISE_DATA_DIR="$HOME/goinfre/mise" ANTIDOTE_DATA_DIR="$HOME/goinfre/antidote" GITHUB_TOKEN="$(cat $HOME/Documents/github-read-only-token)"
 mkdir -p $HOME/goinfre/Downloads
 {{- end }}
 
@@ -18,7 +18,7 @@ if command -v mise &>/dev/null; then
 	{{- if hasSuffix ".paris.42.school" .chezmoi.fqdnHostname }}
 	local setup_42="/tmp/setup.paris.42.school"
 	if [[ ! -f "$setup_42" ]]; then
-		mise upgrade
+		mise upgrade -y
 		touch "$setup_42"
 	fi
 	{{- end }}
