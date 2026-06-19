@@ -22,6 +22,8 @@ for _, file_path in ipairs(vim.api.nvim_get_runtime_file('lua/config/plugins/*.l
   if file_name ~= 'init' then
     local module_path = 'config.plugins.' .. file_name
     local status_ok, err = pcall(require, module_path)
-    if not status_ok then vim.notify('Failed to load ' .. module_path .. '\n' .. err, vim.log.ERROR) end
+    if not status_ok then
+      vim.notify('Failed to load ' .. module_path .. '\n' .. err, vim.log.ERROR)
+    end
   end
 end

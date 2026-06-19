@@ -19,7 +19,14 @@ vim.keymap.set('n', '<leader>sc', '<cmd>Pick commands<CR>', { desc = 'Commands' 
 -- Buffers and Current File
 vim.keymap.set('n', '<leader><leader>', '<cmd>Pick buffers<CR>', { desc = 'Search Buffers' })
 vim.keymap.set('n', '<leader>sb', '<cmd>Pick buffers<CR>', { desc = 'Search Buffers (Alt)' })
-vim.keymap.set({ 'n', 'v' }, '<leader>/', '<cmd>Pick buf_lines scope="current"<CR>', { desc = 'Fuzzy Search Current Buffer' })
+vim.keymap.set(
+  { 'n', 'v' },
+  '<leader>/',
+  '<cmd>Pick buf_lines scope="current"<CR>',
+  { desc = 'Fuzzy Search Current Buffer' }
+)
 
 -- Custom: Search Neovim Config Files
-vim.keymap.set('n', '<leader>sn', function() MiniPick.builtin.files { source = { cwd = vim.fn.stdpath 'config' } } end, { desc = 'Config Files' })
+vim.keymap.set('n', '<leader>sn', function()
+  MiniPick.builtin.files { source = { cwd = vim.fn.stdpath 'config' } }
+end, { desc = 'Config Files' })

@@ -20,9 +20,13 @@ M.setup = function()
   end
 
   local is_server_running = vim.uv.fs_stat(pipe_file)
-  if is_godot_project and not is_server_running then vim.fn.serverstart(pipe_file) end
+  if is_godot_project and not is_server_running then
+    vim.fn.serverstart(pipe_file)
+  end
 
-  if is_godot_project then vim.lsp.enable 'gdscript' end
+  if is_godot_project then
+    vim.lsp.enable 'gdscript'
+  end
 end
 
 return M

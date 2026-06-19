@@ -1,7 +1,12 @@
 require('miser').setup {
   registry = {
-    ['github:llvm/llvm-project'] = { lsp = 'clangd', formatter = { cmd = { 'clang-format' }, filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' } } },
-    ['go:github.com/docker/docker-language-server/cmd/docker-language-server'] = { lsp = 'docker_language_server' },
+    ['github:llvm/llvm-project'] = {
+      lsp = 'clangd',
+      formatter = { cmd = { 'clang-format' }, filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' } },
+    },
+    ['go:github.com/docker/docker-language-server/cmd/docker-language-server'] = {
+      lsp = 'docker_language_server',
+    },
     ['oxfmt'] = {
       formatter = {
         cmd = { 'oxfmt' },
