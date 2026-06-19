@@ -7,7 +7,11 @@ done
 
 {{- if hasSuffix ".paris.42.school" .chezmoi.fqdnHostname }}
 # 42 School environment - set before mise activation
-export MISE_DATA_DIR="$HOME/goinfre/mise" ANTIDOTE_DATA_DIR="$HOME/goinfre/antidote" GITHUB_TOKEN="$(cat $HOME/Documents/github-read-only-token)"
+export MISE_DATA_DIR="$HOME/goinfre/mise" \
+	ANTIDOTE_DATA_DIR="$HOME/goinfre/antidote" \
+	RUSTUP_HOME="$HOME/goinfre/rustup" \
+	CARGO_HOME="$HOME/goinfre/cargo" \
+	GITHUB_TOKEN="$(cat $HOME/Documents/github-read-only-token)"
 mkdir -p $HOME/goinfre/Downloads
 {{- end }}
 
