@@ -15,6 +15,7 @@ vim.pack.add {
     src = 'https://www.github.com/olimorris/codecompanion.nvim',
     version = vim.version.range '^19.0.0',
   },
+  'https://github.com/m4xshen/hardtime.nvim',
 }
 
 for _, file_path in ipairs(vim.api.nvim_get_runtime_file('lua/config/plugins/*.lua', true)) do
