@@ -99,6 +99,13 @@ format = '\[[$symbol($version)]($style)\]'
 [kubernetes]
 format = '\[[$symbol$context( \($namespace\))]($style)\]'
 
+[custom.kubeconfig]
+command = 'basename "$KUBECONFIG"'
+when = '[ -n "$KUBECONFIG" ]'
+symbol = "☸ "
+style = "bold blue"
+format = '\[[$symbol$output]($style)\]'
+
 [lua]
 format = '\[[$symbol($version)]($style)\]'
 
