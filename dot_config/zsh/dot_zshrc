@@ -14,7 +14,6 @@ safe_source "$ZDOTDIR/functions.zsh"
 safe_source "$ZDOTDIR/env.zsh"
 safe_source "$ZDOTDIR/aliases.zsh"
 safe_source "$ZDOTDIR/history.zsh"
-safe_source "$ZDOTDIR/completions.zsh"
 safe_source "$ZDOTDIR/antidote.zsh"
 safe_source "$ZDOTDIR/activations.zsh"
 
