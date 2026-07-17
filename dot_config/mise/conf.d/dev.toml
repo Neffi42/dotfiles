@@ -1,6 +1,7 @@
 [tools]
 bun = "latest"
 "github:clangd/clangd" = "latest"
+"github:jj-vcs/jj" = "latest"
 go = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 node = "latest"
