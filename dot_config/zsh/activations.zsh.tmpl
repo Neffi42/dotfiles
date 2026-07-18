@@ -17,6 +17,11 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
 fi
 
 [[ ! -f $ZDOTDIR/.p10k.zsh ]] || source $ZDOTDIR/.p10k.zsh
+if [[ -d "$ZDOTDIR/.p10k.d" ]]; then
+  	for f in "$ZDOTDIR/.p10k.d"/*.zsh(N.-); do
+		source "$f"
+  	done
+fi
 
 # Fzf
 if command -v fzf >/dev/null 2>&1; then

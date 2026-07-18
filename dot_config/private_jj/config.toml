@@ -21,6 +21,7 @@ auto-track-bookmarks = "main"
 [revset-aliases]
 HEAD = 'coalesce(@ ~ description(exact:""), @-)'
 trunk = "coalesce(present(main@origin), present(master@origin))"
+'closest_bookmark(to)' = 'heads(::to & bookmarks())'
 
 [aliases]
 update = ["util", "exec", "--", "sh", "-c", """
@@ -48,6 +49,24 @@ gfr = ["util", "exec", "--", "sh", "-c", """
 jj gf
 jj rr
 """, ""]
+
+[template-aliases]
+'format_short_change_id(id)' = 'id.shortest(4)'
+'format_short_commit_id(id)' = 'id.shortest(4)'
+prompt = '''
+separate(" ",
+  format_short_change_id(self),
+  format_short_commit_id(commit_id),
+  if(empty, label("empty", "(empty)"), ""),
+  if(description == "", label("description placeholder", "(no description)"), ""),
+  if(description.contains("megamerge"), label("mega", "(mega)"), ""),
+  if(description.starts_with("wip"), label("wip", "(wip)"), ""),
+  if(description.starts_with("todo"), label("todo", "(todo)"), ""),
+  if(description.starts_with("vibe"), label("vibe", "(vibe)"), ""),
+  if(description.starts_with("mega"), label("mega", "(mega)"), ""),
+  if(conflict, label("conflict", "(conflict)"), "")
+)
+'''
 
 [colors]
 wip = "yellow"
