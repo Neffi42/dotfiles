@@ -29,7 +29,15 @@ function toggle-theme() {
 }
 
 function fresh() {
-	chezmoi update
+	if command -v jj >/dev/null 2>&1; then
+		local dotfiles_dir=$(chezmoi source-path)
+		cd "$dotfiles_dir" || return 1
+		jj gfr
+		chezmoi apply
+		cd - >/dev/null
+	else
+		chezmoi update
+	fi
 
 	mise self-update
 	mise upgrade -y
