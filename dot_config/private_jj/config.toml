@@ -1,0 +1,56 @@
+#:schema https://docs.jj-vcs.dev/latest/config-schema.json
+
+[user]
+name = "Neffi42"
+email = "me@neffi.fr"
+
+[ui]
+editor = "vim"
+default-command = "st"
+show-cryptographic-signatures = true
+
+[signing]
+behavior = "own"
+backend = "ssh"
+backends.ssh.allowed-signers = "~/.config/git/allowed_signers"
+key = "~/.ssh/id_neffi.pub"
+
+[remotes.origin]
+auto-track-bookmarks = "main"
+
+[revset-aliases]
+HEAD = 'coalesce(@ ~ description(exact:""), @-)'
+trunk = "coalesce(present(main@origin), present(master@origin))"
+
+[aliases]
+update = ["util", "exec", "--", "sh", "-c", """
+if [ "x$1" = "x" ]; then
+  jj bookmark move --from "latest(::@ & bookmarks())" --to HEAD
+else
+  jj bookmark move --to HEAD "$@"
+fi
+""", ""]
+
+gf = ["git", "fetch"]
+
+up = ["util", "exec", "--", "sh", "-c", """
+jj update "$@"
+jj git push
+""", ""]
+
+l = ["log"]
+
+ll = ["log", "-r", "::"]
+
+rr = ["rebase", "-d", "trunk"]
+
+gfr = ["util", "exec", "--", "sh", "-c", """
+jj gf
+jj rr
+""", ""]
+
+[colors]
+wip = "yellow"
+todo = "blue"
+vibe = "cyan"
+mega = "red"
