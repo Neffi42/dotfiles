@@ -1,10 +1,3 @@
-{{- if eq .chezmoi.os "darwin" }}
-# Orbstack environment
-if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
-	. ~/.orbstack/shell/init.zsh 2>/dev/null || :
-fi
-{{- end }}
-
 # Jujutsu
 if command -v jj >/dev/null 2>&1; then
 	source <(jj util completion zsh)
