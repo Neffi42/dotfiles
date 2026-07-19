@@ -66,3 +66,47 @@ function nvim-wd() {
 
 	cd - >/dev/null
 }
+
+function generate_zsh_completions() {
+	local COMP_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions"
+	mkdir -p "$COMP_DIR"
+
+	echo "Generating completions into $COMP_DIR...\n"
+	typeset -A generators
+	generators=(
+		[mise]="completion zsh"
+		[chezmoi]="completion zsh"
+		[flux]="completion zsh"
+		[jj]="util completion zsh"
+		[helm]="completion zsh"
+		[k9s]="completion zsh"
+		[kubectl]="completion zsh"
+		[lazygit]="completion zsh"
+		[pipx]="completions"
+		[ruff]="generate-shell-completion zsh"
+		[rustup]="completions zsh"
+		[cargo]="completions zsh"
+		[terraform]="-install-autocomplete"
+		[usage]="completion zsh"
+	)
+
+	local tool cmd_args comp_file
+	for tool in ${(k)generators}; do
+		comp_file="$COMP_DIR/_$tool"
+		if command -v "$tool" >/dev/null 2>&1; then
+			echo -n "Generating $tool... "
+			cmd_args=(${=generators[$tool]})
+			"$tool" "${cmd_args[@]}" >"$comp_file" 2>/dev/null
+			if [[ -s "$comp_file" ]]; then
+				echo "Done."
+			else
+				echo "Failed (empty output)."
+				rm -f "$comp_file"
+			fi
+		else
+			echo "Skipping $tool (not installed in current path)."
+		fi
+	done
+
+	echo "\nAll done! Restart your shell or run 'exec zsh' to load them."
+}

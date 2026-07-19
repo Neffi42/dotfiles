@@ -15,7 +15,22 @@ safe_source "$ZDOTDIR/env.zsh"
 safe_source "$ZDOTDIR/aliases.zsh"
 safe_source "$ZDOTDIR/history.zsh"
 safe_source "$ZDOTDIR/antidote.zsh"
-safe_source "$ZDOTDIR/activations.zsh"
+
+# Completions
+local COMP_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions"
+
+[[ -z "$(ls -A "$COMP_DIR" 2>/dev/null)" ]] && generate_zsh_completions
+
+typeset -U fpath
+fpath=("$COMP_DIR" $fpath)
+
+autoload -Uz compinit
+compinit
+
+zstyle ':completion:*' menu select
+zstyle ':completion:*' list-colors ''
+zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#) ([0-9a-z-]#)*=01;34=0=01'
+
 # Last activations
 if command -v fzf >/dev/null 2>&1; then
 	source <(fzf --zsh)
