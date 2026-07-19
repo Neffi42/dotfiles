@@ -5,6 +5,11 @@ for dir in "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOM
 	[[ -d "$dir" ]] || mkdir -p "$dir"
 done
 
+# P10k Instant prompt
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+	source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
+
 {{- if hasSuffix ".paris.42.school" .chezmoi.fqdnHostname }}
 # 42 School environment - set before mise activation
 export MISE_DATA_DIR="$HOME/goinfre/mise" \
