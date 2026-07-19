@@ -1,15 +1,23 @@
-zsh-users/zsh-completions
-zsh-users/zsh-syntax-highlighting
+# 1. Core Libraries
+mafredri/zsh-async
 
-mattmc3/zephyr path:plugins/color
-mattmc3/zephyr path:plugins/completion
-mattmc3/zephyr path:plugins/directory
-mattmc3/zephyr path:plugins/editor
+# 2. Framework Utilities
 mattmc3/zephyr path:plugins/utility
 {{- if eq .chezmoi.os "darwin" }}
-mattmc3/zephyr path:plugins/homebrew
 mattmc3/zephyr path:plugins/macos
+mattmc3/zephyr path:plugins/homebrew
 {{- end }}
 
+# 3. Completions (Definitions FIRST, Initialization SECOND)
+zsh-users/zsh-completions
+
+# 4. Shell Behavior
+mattmc3/zephyr path:plugins/directory
+mattmc3/zephyr path:plugins/editor
+
+# 5. Visuals & Prompt
+mattmc3/zephyr path:plugins/color
 romkatv/powerlevel10k
-mafredri/zsh-async
+
+# 6. Syntax Highlighting (MUST BE LAST)
+zsh-users/zsh-syntax-highlighting
