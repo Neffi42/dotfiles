@@ -13,7 +13,7 @@ Documents/**
 .config/fish/**
 {{- end }}
 
-{{- if contains "raspberrypi" .chezmoi.fqdnHostname }}
+{{- if or (contains "oliver" .chezmoi.fqdnHostname ) (contains "raspberrypi" .chezmoi.fqdnHostname) }}
 .config/mise/conf.d/dev.toml
 {{- end }}
 
