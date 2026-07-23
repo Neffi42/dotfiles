@@ -1,14 +1,12 @@
-() {
-	local COMP_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions"
-	[[ -z "$(ls -A "$COMP_DIR" 2>/dev/null)" ]] && generate_zsh_completions
+local COMP_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions"
+[[ -z "$(ls -A "$COMP_DIR" 2>/dev/null)" ]] && generate_zsh_completions
 
-	typeset -U fpath
-	fpath=("$COMP_DIR" $fpath)
+typeset -U fpath
+fpath=("$COMP_DIR" $fpath)
 
-	if [[ -d "${HOMEBREW_PREFIX:-}/share/zsh/site-functions" ]]; then
-		fpath+=("$HOMEBREW_PREFIX/share/zsh/site-functions")
-	fi
-}
+if [[ -d "${HOMEBREW_PREFIX:-}/share/zsh/site-functions" ]]; then
+	fpath+=("$HOMEBREW_PREFIX/share/zsh/site-functions")
+fi
 
 zmodload zsh/complist
 
@@ -18,13 +16,8 @@ bindkey -M menuselect 'k' vi-up-line-or-history
 bindkey -M menuselect 'l' vi-forward-char
 bindkey -M menuselect 'j' vi-down-line-or-history
 
-autoload -Uz compinit
-local zcd="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump"
-if [[ -n "${zcd}"(#qN.mh+24) ]]; then
-	compinit -d "$zcd"
-else
-	compinit -C -d "$zcd"
-fi
+autoload -U compinit
+compinit
 
 zstyle ':completion:*' menu select
 zstyle ':completion:*' verbose yes
