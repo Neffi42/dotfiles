@@ -16,8 +16,13 @@ bindkey -M menuselect 'k' vi-up-line-or-history
 bindkey -M menuselect 'l' vi-forward-char
 bindkey -M menuselect 'j' vi-down-line-or-history
 
-autoload -U compinit
-compinit
+autoload -Uz compinit && compinit
+autoload -Uz bashcompinit && bashcompinit
+
+# terraform
+if command -v terraform >/dev/null 2>&1; then
+	complete -o nospace -C $(which terraform) terraform
+fi
 
 zstyle ':completion:*' menu select
 zstyle ':completion:*' verbose yes
