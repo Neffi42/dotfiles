@@ -1,0 +1,13 @@
+mafredri/zsh-async
+
+zsh-users/zsh-completions
+
+using:mattmc3/zephyr path:plugins
+utility
+directory
+editor
+color
+
+jeffreytse/zsh-vi-mode
+romkatv/powerlevel10k
+zsh-users/zsh-syntax-highlighting

@@ -1,0 +1,25 @@
+# XDG
+for dir in "$XDG_CONFIG_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME" "$XDG_CACHE_HOME"; do
+	[[ -d "$dir" ]] || mkdir -p "$dir"
+done
+
+{{- if hasSuffix ".paris.42.school" .chezmoi.fqdnHostname }}
+# 42 School
+mkdir -p $HOME/goinfre/Downloads
+
+# mise
+if command -v mise &>/dev/null; then
+	local setup_42="/tmp/setup.paris.42.school"
+	if [[ ! -f "$setup_42" ]]; then
+		mise upgrade -y
+		touch "$setup_42"
+	fi
+fi
+{{- end }}
+
+{{- if or (contains "oliver" .chezmoi.fqdnHostname ) (contains "raspberrypi" .chezmoi.fqdnHostname) }}
+# Tmux auto-launch
+if command -v tmux &>/dev/null && [[ -n "$PS1" ]] && [[ -z "$TMUX" ]]; then
+	exec tmux new-session -A -s main
+fi
+{{- end }}

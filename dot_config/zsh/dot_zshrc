@@ -2,41 +2,23 @@ if [[ -v ZSH_DEBUGRC ]]; then
 	zmodload zsh/zprof
 fi
 
-# Only run in interactive shells
-[[ $- != *i* ]] && return
+# p10k instant prompt
+if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
+	source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+fi
 
-function safe_source() {
-	[[ -f "$1" ]] && source "$1"
-}
+source "$ZDOTDIR/functions.zsh"
+source "$ZDOTDIR/options.zsh"
+source "$ZDOTDIR/aliases.zsh"
+source "$ZDOTDIR/antidote.zsh"
+source "$ZDOTDIR/completions.zsh"
 
-safe_source "$ZDOTDIR/init.zsh"
-safe_source "$ZDOTDIR/functions.zsh"
-safe_source "$ZDOTDIR/env.zsh"
-safe_source "$ZDOTDIR/aliases.zsh"
-safe_source "$ZDOTDIR/history.zsh"
-safe_source "$ZDOTDIR/antidote.zsh"
-
-# Completions
-local COMP_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/completions"
-
-[[ -z "$(ls -A "$COMP_DIR" 2>/dev/null)" ]] && generate_zsh_completions
-
-typeset -U fpath
-fpath=("$COMP_DIR" $fpath)
-
-autoload -Uz compinit
-compinit
-
-zstyle ':completion:*' menu select
-zstyle ':completion:*' list-colors ''
-zstyle ':completion:*:*:kill:*:processes' list-colors '=(#b) #([0-9]#) ([0-9a-z-]#)*=01;34=0=01'
-zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
-
-# Last activations
+# fzf
 if command -v fzf >/dev/null 2>&1; then
 	source <(fzf --zsh)
 fi
 
+# p10k final prompt
 [[ ! -f $ZDOTDIR/.p10k.zsh ]] || source $ZDOTDIR/.p10k.zsh
 if [[ -d "$ZDOTDIR/.p10k.d" ]]; then
 	for f in "$ZDOTDIR/.p10k.d"/*.zsh(N.-); do

@@ -1,7 +1,3 @@
-HISTFILE=$XDG_CACHE_HOME/zsh/.zsh_history
-HISTSIZE=500000
-SAVEHIST=$HISTSIZE
-
 setopt INC_APPEND_HISTORY
 setopt EXTENDED_HISTORY       # Write the history file in the ':start:elapsed;command' format.
 setopt HIST_EXPIRE_DUPS_FIRST # Expire a duplicate event first when trimming history.

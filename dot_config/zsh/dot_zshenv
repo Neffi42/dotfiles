@@ -1,7 +1,0 @@
-# PATH setup
-export PATH="$HOME/.local/bin:$PATH"
-
-# Cargo
-if [[ -f "$HOME/.cargo/env" ]]; then
-  . "$HOME/.cargo/env"
-fi
