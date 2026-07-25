@@ -9,13 +9,6 @@ if [[ -d "${HOMEBREW_PREFIX:-}/share/zsh/site-functions" ]]; then
 fi
 
 zmodload zsh/complist
-
-# vi mode in the completion menu
-bindkey -M menuselect 'h' vi-backward-char
-bindkey -M menuselect 'k' vi-up-line-or-history
-bindkey -M menuselect 'l' vi-forward-char
-bindkey -M menuselect 'j' vi-down-line-or-history
-
 autoload -Uz compinit && compinit
 autoload -Uz bashcompinit && bashcompinit
 

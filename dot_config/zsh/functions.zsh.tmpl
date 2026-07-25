@@ -101,3 +101,16 @@ function generate_zsh_completions() {
 
 	echo "\nAll done! Restart your shell or run 'exec zsh' to load them."
 }
+
+function zvm_after_init() {
+	# fzf
+	if command -v fzf >/dev/null 2>&1; then
+		source <(fzf --zsh)
+	fi
+
+	# vi mode in the completion menu
+	bindkey -M menuselect 'h' vi-backward-char
+	bindkey -M menuselect 'k' vi-up-line-or-history
+	bindkey -M menuselect 'l' vi-forward-char
+	bindkey -M menuselect 'j' vi-down-line-or-history
+}

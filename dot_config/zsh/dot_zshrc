@@ -13,11 +13,6 @@ source "$ZDOTDIR/aliases.zsh"
 source "$ZDOTDIR/antidote.zsh"
 source "$ZDOTDIR/completions.zsh"
 
-# fzf
-if command -v fzf >/dev/null 2>&1; then
-	source <(fzf --zsh)
-fi
-
 # p10k final prompt
 [[ ! -f $ZDOTDIR/.p10k.zsh ]] || source $ZDOTDIR/.p10k.zsh
 if [[ -d "$ZDOTDIR/.p10k.d" ]]; then
