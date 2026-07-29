@@ -12,11 +12,11 @@ mise use --global chezmoi@
 ### Private machine
 
 ```sh
-chezmoi init --apply git@codeberg.org/Neffi42/dotfiles.git
+chezmoi init --apply git@code.neffi.fr/Neffi42/dotfiles.git
 ```
 
 ### Public machine
 
 ```sh
-chezmoi init --apply https://codeberg.org/Neffi42/dotfiles.git
+chezmoi init --apply https://code.neffi.fr/Neffi42/dotfiles.git
 ```
