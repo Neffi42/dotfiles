@@ -17,6 +17,11 @@ if command -v terraform >/dev/null 2>&1; then
 	complete -o nospace -C $(which terraform) terraform
 fi
 
+# opentofu
+if command -v tofu >/dev/null 2>&1; then
+	complete -o nospace -C $(which tofu) tofu
+fi
+
 zstyle ':completion:*' menu select
 zstyle ':completion:*' verbose yes
 
