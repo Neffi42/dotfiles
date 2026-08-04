@@ -43,7 +43,6 @@ miniclue.setup {
     miniclue.gen_clues.registers { show_contents = true },
     miniclue.gen_clues.windows { submode_resize = true, submode_move = true },
     miniclue.gen_clues.z(),
-    { mode = 'n', keys = '<leader>a', desc = 'AI' },
     { mode = 'n', keys = '<leader>b', desc = 'Buffers' },
     { mode = 'n', keys = '<leader>m', desc = 'Miser' },
     { mode = 'n', keys = '<leader>p', desc = 'Pack' },
