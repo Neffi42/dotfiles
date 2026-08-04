@@ -1,7 +1,6 @@
 vim.keymap.set('n', '<C-s>', '<cmd>w<CR>', { desc = 'Save buffer' })
 vim.keymap.set('n', '<leader>q', '<cmd>q<CR>', { desc = 'Quit window' })
 vim.keymap.set('n', '<leader>d', vim.diagnostic.setloclist, { desc = 'Diagnostics list' })
-vim.keymap.set('n', '<leader>f', '<Cmd>Miser format<CR>', { desc = 'Format buffer' })
 vim.keymap.set('n', '<leader>w', '<C-w>', { remap = true, desc = 'Windows' })
 vim.keymap.set('n', '<leader>g', 'g', { remap = true, desc = 'g' })
 vim.keymap.set('n', 'H', '<Cmd>bprevious<CR>', { desc = 'Previous buffer' })

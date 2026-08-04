@@ -46,6 +46,4 @@ require('miser').setup {
   },
 }
 
-vim.keymap.set('n', '<leader>ms', '<Cmd>Miser status<CR>', { desc = 'Status' })
-vim.keymap.set('n', '<leader>mi', '<Cmd>Miser install<CR>', { desc = 'Install' })
-vim.keymap.set('n', '<leader>mf', '<Cmd>Miser format<CR>', { desc = 'Format buffer (Alt)' })
+vim.keymap.set('n', '<leader>f', '<Cmd>Miser format<CR>', { desc = 'Format buffer' })
