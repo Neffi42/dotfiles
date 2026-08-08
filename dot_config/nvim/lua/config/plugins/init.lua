@@ -12,7 +12,6 @@ vim.pack.add {
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
   'https://github.com/carldaws/miser.nvim',
   'https://github.com/m4xshen/hardtime.nvim',
-  'https://github.com/nosduco/remote-sshfs.nvim',
 }
 
 for _, file_path in ipairs(vim.api.nvim_get_runtime_file('lua/config/plugins/*.lua', true)) do
