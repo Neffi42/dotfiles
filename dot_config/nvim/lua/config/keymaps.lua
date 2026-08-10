@@ -5,6 +5,7 @@ vim.keymap.set('n', '<leader>w', '<C-w>', { remap = true, desc = 'Windows' })
 vim.keymap.set('n', '<leader>g', 'g', { remap = true, desc = 'g' })
 vim.keymap.set('n', 'H', '<Cmd>bprevious<CR>', { desc = 'Previous buffer' })
 vim.keymap.set('n', 'L', '<Cmd>bnext<CR>', { desc = 'Next buffer' })
+vim.keymap.set('n', '<leader>cd', ':cd ', { desc = 'Change directory (tab to complete)' })
 
 -- Disable recording
 vim.keymap.set('n', 'q', '<Nop>', { noremap = true })
