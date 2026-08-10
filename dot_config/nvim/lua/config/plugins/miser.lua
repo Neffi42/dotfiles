@@ -46,4 +46,4 @@ require('miser').setup {
   },
 }
 
-vim.keymap.set('n', '<leader>f', '<Cmd>Miser format<CR>', { desc = 'Format buffer' })
+vim.keymap.set('n', '<leader>bf', '<Cmd>Miser format<CR>', { desc = 'Format buffer' })
