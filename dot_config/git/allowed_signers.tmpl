@@ -1,3 +1,1 @@
-# chezmoi:template:left-delimiter="[[" right-delimiter=]]
-
-[[ .email ]] {{ output "cat" (joinPath .chezmoi.homeDir [[ .sshkey | quote ]]) | trim }}
+{{ .email }} {{ output "cat" .sshkey | trim }}
