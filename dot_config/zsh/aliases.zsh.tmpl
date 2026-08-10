@@ -1,8 +1,6 @@
 # Gotta go fast
 alias c='clear'
 alias h='history'
-alias k='kubectl'
-alias k9a='k9s -A'
 alias py='python3'
 alias ..='cd ..'
 alias dbg='pwndbg'
@@ -68,6 +66,12 @@ alias mudev="mise use -p $HOME/.config/mise/conf.d/dev.toml"
 alias mr="mise remove"
 alias mrg="mise remove --global"
 alias mrdev="mise remove -p $HOME/.config/mise/conf.d/dev.toml"
+
+# Kubernetes
+alias k='kubectl'
+alias k9a='k9s -A'
+alias kctx='kubectx'
+alias kns='kubens'
 
 # C/C++
 if [[ ! -z $CC ]]; then
