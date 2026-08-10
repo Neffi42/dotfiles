@@ -1,1 +1,3 @@
-me@neffi.fr {{ output "cat" (joinPath .chezmoi.homeDir ".ssh/id_neffi.pub") | trim }}
+# chezmoi:template:left-delimiter="[[" right-delimiter=]]
+
+[[ .email ]] {{ output "cat" (joinPath .chezmoi.homeDir [[ .sshkey | quote ]]) | trim }}

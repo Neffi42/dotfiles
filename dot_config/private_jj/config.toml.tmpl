@@ -1,8 +1,8 @@
 #:schema https://docs.jj-vcs.dev/latest/config-schema.json
 
 [user]
-name = "Neffi42"
-email = "me@neffi.fr"
+name = {{ .name | quote }}
+email = {{ .email | quote }}
 
 [ui]
 editor = "vim"
@@ -13,7 +13,7 @@ show-cryptographic-signatures = true
 behavior = "own"
 backend = "ssh"
 backends.ssh.allowed-signers = "~/.config/git/allowed_signers"
-key = "~/.ssh/id_neffi.pub"
+key = {{ .sshkey | quote }}
 
 [remotes.origin]
 auto-track-bookmarks = "main"
