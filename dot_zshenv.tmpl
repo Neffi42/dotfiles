@@ -42,6 +42,8 @@ fi
 if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
 	source ~/.orbstack/shell/init.zsh 2>/dev/null || :
 fi
+
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
 {{- else if eq .chezmoi.os "linux" }}
 # Linux
 export MANGOHUD=1 OS_THEME="Dark"
