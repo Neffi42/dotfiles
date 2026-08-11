@@ -19,6 +19,9 @@ miniclue.setup {
     -- `g` key
     { mode = { 'n', 'x' }, keys = 'g' },
 
+    -- `s` key - mini.surround
+    { mode = { 'n', 'x' }, keys = 's' },
+
     -- Marks
     { mode = { 'n', 'x' }, keys = "'" },
     { mode = { 'n', 'x' }, keys = '`' },
