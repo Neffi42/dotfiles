@@ -1,0 +1,5 @@
+--when.repositories = ["~/perso", "~/Dev", "~/.local/share/chezmoi"]
+
+[user]
+name = "Neffi42"
+email = "me@neffi.fr"
