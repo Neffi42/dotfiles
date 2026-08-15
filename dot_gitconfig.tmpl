@@ -2,25 +2,44 @@
   name = {{ .name }}
   email = {{ .email }}
 	signingkey = {{ .sshkey }}
+
+[includeIf "gitdir:~/perso/"]
+    path = ~/.config/git/perso.gitconfig
+
+[includeIf "gitdir:~/Dev/"]
+    path = ~/.config/git/perso.gitconfig
+
+[includeIf "gitdir:~/.local/share/chezmoi/"]
+    path = ~/.config/git/perso.gitconfig
+
 [init]
   defaultBranch = main
+
 [core]
   excludesfile = ~/.gitignore
   editor = vim
+
 [push]
   autosetupremote = true
+
 [pull]
   ff = only
+
 [fetch]
   prune = true
+
 [color]
   ui = auto
+
 [commit]
   gpgsign = true
+
 [gpg]
   format = ssh
+
 [gpg "ssh"]
   allowedSignersFile = ~/.config/git/allowed_signers
+
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
