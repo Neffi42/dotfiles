@@ -1,0 +1,80 @@
+# XDG
+export XDG_CONFIG_HOME="$HOME/.config"
+export XDG_DATA_HOME="$HOME/.local/share"
+export XDG_STATE_HOME="$HOME/.local/state"
+export XDG_CACHE_HOME="$HOME/.cache"
+
+# zsh
+export HISTFILE=$XDG_CACHE_HOME/zsh/.zsh_history
+export HISTSIZE=10000
+export SAVEHIST=$HISTSIZE
+export KEYTIMEOUT=1
+
+# Homes
+export ZSH_HOME="$ZDOTDIR"
+export NVIM_HOME="$XDG_CONFIG_HOME/nvim"
+export CHEZMOI_HOME="$XDG_DATA_HOME/chezmoi"
+
+# Editors
+export PAGER='less -FRX'
+export VISUAL=nvim
+export EDITOR=nvim
+
+# Default color theme
+[[ -z "${SSH_CONNECTION}" ]] && export OS_THEME="Dark"
+
+{{- if eq .chezmoi.os "darwin" }}
+# MacOS
+if defaults read -g AppleInterfaceStyle 2>/dev/null | grep -q Dark; then
+  export OS_THEME="Dark"
+else
+  export OS_THEME="Light"
+fi
+
+export BROWSER=open
+export HOMEBREW_NO_ANALYTICS=1
+
+if [[ -z "$HOMEBREW_PREFIX" ]]; then
+	eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
+
+if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
+	source ~/.orbstack/shell/init.zsh 2>/dev/null || :
+fi
+
+export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+{{- else if eq .chezmoi.os "linux" }}
+# Linux
+export MANGOHUD=1 OS_THEME="Dark"
+{{- end }}
+
+{{- if contains "-orbstack" .chezmoi.fqdnHostname }}
+# Orbstack
+export DISPLAY="host.docker.internal:0"
+{{- end }}
+
+{{- if hasSuffix ".paris.42.school" .chezmoi.fqdnHostname }}
+# 42 School environment
+export MISE_DATA_DIR="$HOME/goinfre/mise"
+export ANTIDOTE_DATA_DIR="$HOME/goinfre/antidote"
+export RUSTUP_HOME="$HOME/goinfre/rustup"
+export CARGO_HOME="$HOME/goinfre/cargo"
+export GITHUB_TOKEN="$(cat $HOME/Documents/github-read-only-token)"
+{{- end }}
+
+# PATH
+export PATH="$HOME/.local/bin:$PATH"
+[[ -d $XDG_CONFIG_HOME/emacs/bin ]] && export PATH="$XDG_CONFIG_HOME/emacs/bin:$PATH"
+
+# Kubernetes
+[[ -f "$HOME/.kube/config" ]] && export KUBECONFIG="$HOME/.kube/config"
+
+# cargo
+if [[ -f "$HOME/.cargo/env" ]]; then
+  source "$HOME/.cargo/env"
+fi
+
+# mise
+if command -v mise &>/dev/null; then
+	eval "$(mise activate zsh)"
+fi
