@@ -45,7 +45,7 @@ fi
 export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
 {{- else if eq .chezmoi.os "linux" }}
 # Linux
-export MANGOHUD=1 OS_THEME="Dark"
+export OS_THEME="Dark"
 {{- end }}
 
 {{- if contains "-orbstack" .chezmoi.fqdnHostname }}
