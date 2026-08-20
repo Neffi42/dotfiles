@@ -20,6 +20,10 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 - Familiar with HashiCorp Vault, Terraform, CloudNativePG, Cilium, Tailscale.
 - Intermediate-to-advanced programmer; interested in functional programming.
 
+## Project CLAUDE.md files
+
+- Whenever a CLAUDE.md is created for a project (e.g. via `/init`) or would otherwise go at the repo root, put it at `.claude/CLAUDE.md` instead and symlink `./AGENTS.md` to `.claude/CLAUDE.md`. Write it to address any AI coding agent, not just Claude Code.
+
 ## Tooling defaults
 
 - My editor is Neovim. Prefer Lua/Neovim-native solutions over generic ones.
