@@ -1,0 +1,25 @@
+# ~/.config/rclone/filter-junk.txt
+
+# macOS
+- .DS_Store
+- ._*
+- .Spotlight-V100/**
+- .Trashes/**
+- .fseventsd/**
+
+# Windows
+- Thumbs.db
+- desktop.ini
+
+# KeePass / editor temp & backup files
+- *.kdbx.~*
+- *~
+- *.swp
+- *.tmp
+
+# dev caches
+- .ruff_cache/**
+- __pycache__/**
+- .pytest_cache/**
+- .mypy_cache/**
+- node_modules/**
