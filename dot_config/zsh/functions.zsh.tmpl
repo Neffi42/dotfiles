@@ -6,20 +6,8 @@ function toggle-theme() {
 	fi
 }
 
-function moi-jj-update() {
-	if command -v jj >/dev/null 2>&1; then
-		local dotfiles_dir=$(chezmoi source-path)
-		cd "$dotfiles_dir" || return 1
-		jj gfr
-		chezmoi apply
-		cd - >/dev/null
-	else
-		chezmoi update
-	fi
-}
-
 function fresh() {
-	moi-jj-update
+	chezmoi update
 
 	mise self-update
 	mise upgrade -y
