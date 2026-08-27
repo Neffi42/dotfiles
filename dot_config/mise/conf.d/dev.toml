@@ -1,12 +1,10 @@
 [tools]
 bun = "latest"
 "github:clangd/clangd" = "latest"
-"github:jj-vcs/jj" = "latest"
 "github:opentofu/tofu-ls" = "latest"
 go = "latest"
 "go:golang.org/x/tools/gopls" = "latest"
 helm = "latest"
-jjui = "latest"
 kubectx = "latest"
 kubens = "latest"
 node = "latest"
