@@ -8,6 +8,7 @@ vim.pack.add {
   'https://github.com/neovim/nvim-lspconfig',
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/rafamadriz/friendly-snippets',
+  'https://github.com/budimanjojo/k8s-snippets',
   'https://github.com/kdheepak/lazygit.nvim',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
   'https://github.com/carldaws/miser.nvim',
