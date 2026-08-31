@@ -13,6 +13,7 @@ require('miser').setup {
     ['go:github.com/docker/docker-language-server/cmd/docker-language-server'] = {
       lsp = 'docker_language_server',
     },
+    ['helm-ls'] = { lsp = 'helm_ls' },
     ['oxfmt'] = {
       formatter = {
         cmd = { 'oxfmt' },
