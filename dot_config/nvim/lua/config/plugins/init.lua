@@ -12,6 +12,7 @@ vim.pack.add {
   'https://github.com/kdheepak/lazygit.nvim',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
   'https://github.com/carldaws/miser.nvim',
+  'https://github.com/ibhagwan/fzf-lua',
   'https://github.com/m4xshen/hardtime.nvim',
 }
 
