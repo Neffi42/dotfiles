@@ -1,4 +1,5 @@
 require('miser').setup {
+  auto_format = true,
   registry = {
     ['github:clangd/clangd'] = {
       lsp = 'clangd',
@@ -47,3 +48,10 @@ require('miser').setup {
 }
 
 vim.keymap.set('n', '<leader>bf', '<Cmd>Miser format<CR>', { desc = 'Format buffer' })
+vim.keymap.set('n', '<leader>tf', function()
+  local miser = require('miser')
+  miser.opts.auto_format = not miser.opts.auto_format
+  require('miser.format').refresh(miser.state, miser.opts)
+  require('miser.lsp').setup_format_on_save(miser.state, miser.opts)
+  vim.notify('miser: auto_format ' .. (miser.opts.auto_format and 'on' or 'off'))
+end, { desc = 'Auto format' })
