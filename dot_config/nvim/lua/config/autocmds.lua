@@ -25,3 +25,12 @@ vim.api.nvim_create_autocmd('VimResized', {
     vim.cmd 'tabdo wincmd ='
   end,
 })
+
+vim.api.nvim_create_autocmd('FileType', {
+  pattern = 'helm',
+  callback = function()
+    vim.bo.commentstring = '# %s'
+    vim.bo.expandtab = true
+    vim.bo.shiftwidth = 2
+  end,
+})

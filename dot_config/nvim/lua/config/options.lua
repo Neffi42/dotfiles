@@ -79,10 +79,12 @@ vim.diagnostic.config {
   },
 }
 
--- Dynamic filetype matching with template files
 vim.filetype.add {
   pattern = {
-    ['.*%.tmpl'] = function(path, bufnr)
+    ['.*/templates/.*%.ya?ml'] = 'helm',
+    ['.*/templates/.*%.tpl'] = 'helm',
+    ['helmfile.*%.ya?ml'] = 'helm',
+    ['.*%.tmpl'] = function(path, bufnr) -- Dynamic filetype matching with template files
       local base_path = path:gsub('%.tmpl$', '')
       return vim.filetype.match { filename = base_path }
     end,
