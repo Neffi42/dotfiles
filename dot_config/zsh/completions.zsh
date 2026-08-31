@@ -22,6 +22,9 @@ if command -v tofu >/dev/null 2>&1; then
 	complete -o nospace -C $(which tofu) tofu
 fi
 
+# custom functions
+compdef ssht=ssh
+
 zstyle ':completion:*' menu select
 zstyle ':completion:*' verbose yes
 

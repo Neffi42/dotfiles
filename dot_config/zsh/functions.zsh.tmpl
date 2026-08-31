@@ -110,3 +110,13 @@ function clip() {
 		return 1
 	fi
 }
+
+function ssht() {
+	local session=main
+	if [[ $1 == -s ]]; then
+		[[ -n $2 ]] || { print -u2 "ssht: -s needs a session name"; return 2 }
+		session=$2
+		shift 2
+	fi
+	ssh -t "$@" tmux -u new-session -A -s "$session"
+}
