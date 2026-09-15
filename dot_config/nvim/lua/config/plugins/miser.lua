@@ -10,7 +10,7 @@ require('miser').setup {
         filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
       },
     },
-    ['go:github.com/docker/docker-language-server/cmd/docker-language-server'] = {
+    ['github:docker/docker-language-server'] = {
       lsp = 'docker_language_server',
     },
     ['helm-ls'] = { lsp = 'helm_ls' },
