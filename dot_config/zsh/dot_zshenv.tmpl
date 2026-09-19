@@ -43,6 +43,7 @@ if [[ -f $HOME/.orbstack/shell/init.zsh ]]; then
 fi
 
 export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
+[[ -d "$HOME/Library/Application Support/heroic/tools/wine/Wine-Staging-macOS-latest/Contents/MacOS" ]] && export PATH="$HOME/Library/Application Support/heroic/tools/wine/Wine-Staging-macOS-latest/Contents/MacOS:$PATH"
 {{- else if eq .chezmoi.os "linux" }}
 # Linux
 export OS_THEME="Dark"
