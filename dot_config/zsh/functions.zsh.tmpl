@@ -1,11 +1,3 @@
-function toggle-theme() {
-	if [[ "$OS_THEME" == "Dark" ]]; then
-		export OS_THEME="Light"
-	else
-		export OS_THEME="Dark"
-	fi
-}
-
 function fresh() {
 	chezmoi update
 
