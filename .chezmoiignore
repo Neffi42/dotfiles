@@ -14,7 +14,8 @@ Documents/**
 .config/fish/**
 {{- end }}
 
-{{- if or (contains "oliver" .chezmoi.fqdnHostname ) (contains "raspberrypi" .chezmoi.fqdnHostname) }}
+{{- $triggerFile := joinPath .chezmoi.homeDir ".ignore_mise_dev" }}
+{{- if stat $triggerFile }}
 .config/mise/conf.d/dev.toml
 {{- end }}
 
