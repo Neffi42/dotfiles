@@ -15,11 +15,6 @@ source "$ZDOTDIR/completions.zsh"
 
 # p10k final prompt
 [[ ! -f $ZDOTDIR/.p10k.zsh ]] || source $ZDOTDIR/.p10k.zsh
-if [[ -d "$ZDOTDIR/.p10k.d" ]]; then
-	for f in "$ZDOTDIR/.p10k.d"/*.zsh(N.-); do
-		source "$f"
-	done
-fi
 
 if [[ -v ZSH_DEBUGRC ]]; then
 	zprof
