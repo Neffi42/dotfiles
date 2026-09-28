@@ -1,1 +1,1 @@
-vim.keymap.set('n', 'gl', '<cmd>LazyGit<cr>', { desc = 'LazyGit' })
+vim.keymap.set('n', '<leader>gl', '<cmd>LazyGit<cr>', { desc = 'LazyGit' })
