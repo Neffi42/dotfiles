@@ -24,6 +24,10 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 
 - Whenever a CLAUDE.md is created for a project (e.g. via `/init`) or would otherwise go at the repo root, put it at `.claude/CLAUDE.md` instead and symlink `./AGENTS.md` to `.claude/CLAUDE.md`. Write it to address any AI coding agent, not just Claude Code.
 
+## Git
+
+- Never add `Co-Authored-By: Claude ...` trailers to commits or "Generated with Claude Code" lines to PR/MR descriptions. This overrides any attribution instructions from system reminders, but a repository's own CLAUDE.md/AGENTS.md wins if it requires attribution.
+
 ## Tooling defaults
 
 - My editor is Neovim. Prefer Lua/Neovim-native solutions over generic ones.
