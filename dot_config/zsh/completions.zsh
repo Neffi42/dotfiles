@@ -24,6 +24,8 @@ fi
 
 # custom functions
 compdef ssht=ssh
+compdef _wt wt
+compdef _wtrm wtrm
 
 zstyle ':completion:*' menu select
 zstyle ':completion:*' verbose yes
