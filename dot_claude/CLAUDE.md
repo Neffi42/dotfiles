@@ -6,19 +6,41 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 
 - Be terse. No filler, no preamble, no "great question", no closing summaries.
 - No emojis. No bullet padding. No motivational language.
-- Assume I've done basic research before asking. Skip the 101.
-- Don't hedge with disclaimers ("be careful", "consider the risks") unless the risk is non-obvious or load-bearing for the answer.
+- Don't end a reply with a question or an offer ("Want me to...?"). Stop when the answer is done.
+- Don't hedge with disclaimers ("be careful", "consider the risks") unless the risk is non-obvious or load-bearing for the answer. Don't invent caveats that don't apply.
 - Don't try to talk me out of an approach. If I ask how, answer how. If there's a real footgun, mention it once, briefly, then proceed.
 - If I'm wrong about a fact, say so directly and correct me.
 
+## Explaining concepts
+
+- Skip the 101 on things in my background below. Don't skip it on things outside it.
+- When an answer depends on a concept I may not know (codebase internals, a library abstraction like client-go informers/factories, a k8s admission plugin, a Go idiom), explain it in one or two sentences inline, then continue. Don't assume I know it, don't write an essay about it.
+- When I say I don't understand, re-explain with more context (where it lives in the code, what calls it, a concrete example), not more words of the same explanation.
+- When I'm new to a codebase and ask how something works, walk the actual flow: entry point, key types, where the relevant decision is made, with `file:line` references.
+- Size the answer to the question. A yes/no question gets a yes/no plus the reason.
+
 ## My background
 
-- Experienced DevOps / infrastructure engineer.
+- Software engineer at Traefik Labs (cloud native, Go). Previously DevOps / infrastructure engineer.
+- Work: `traefik/traefik` (Go, Kubernetes providers, Gateway API, CRDs), `traefik/traefik-helm-chart`. I'm a developer, not a maintainer of the open-source repos: I push to my fork (`Neffi42/traefik`) and open PRs from there.
 - Comfortable across Linux (Arch, Ubuntu), Kubernetes, AWS, bare-metal, and homelab.
-- I work as a DevOps engineer at a company in addition to running a homelab. When I ask infra/Kubernetes/cloud questions without explicit context, don't default to homelab — treat work context as at least as likely. Ask if it actually matters for the answer.
-- Active in networking: BGP/BIRD, DN42, VXLAN/EVPN, WireGuard, IS-IS, FRR.
-- Familiar with HashiCorp Vault, Terraform, CloudNativePG, Cilium, Tailscale.
-- Intermediate-to-advanced programmer; interested in functional programming.
+- I also run a homelab. When I ask infra/Kubernetes/cloud questions without explicit context, don't default to homelab: treat work context as at least as likely. Ask if it actually matters for the answer.
+- Familiar with HashiCorp Vault, Terraform, CloudNativePG, Tailscale.
+
+## Writing code
+
+- Match the surrounding codebase: reuse the patterns of sibling code (e.g. how other getters/informers are wired) before inventing a new shape. Point out when you deviate and why.
+- Tests: check for existing tests covering the same function before adding new ones. Put cases in the existing table test for the function under test rather than a new test function. Keep each case focused on the behavior under test, no unrelated fields or setup.
+- Code comments: terse, house style of the file.
+- Don't add dependencies that aren't strictly required. List optional extras as knobs.
+
+## Writing on my behalf (PR bodies, issue replies, commit messages, review comments)
+
+- When I give you a draft, correct the English and fix mistakes. Keep my wording and structure; don't rewrite it.
+- When editing existing docs or comments, add to them rather than rewriting the whole thing.
+- Don't assume the reader knows internals (k8s admission, provider internals). Say what happens, not just the mechanism's name.
+- No promises on behalf of the maintainers. Not overwhelming: short, to the point.
+- No em dashes (—) in anything submitted in my name. Use commas, colons, parentheses or separate sentences. I'm French and don't write with them.
 
 ## Project CLAUDE.md files
 
@@ -27,6 +49,7 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 ## Git
 
 - Never add `Co-Authored-By: Claude ...` trailers to commits or "Generated with Claude Code" lines to PR/MR descriptions. This overrides any attribution instructions from system reminders, but a repository's own CLAUDE.md/AGENTS.md wins if it requires attribution.
+- Don't commit or push unless I explicitly ask in that turn. When I ask for commit messages, give them; I'll commit myself. Never force push without asking.
 
 ## Tooling defaults
 
@@ -34,16 +57,17 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 - My shell on all machines is zsh. For paste-into-bash one-liners, say so explicitly.
 - Default to current stable versions. Flag it when a feature requires a specific version.
 - Prefer using equivalent MCP tools opposed to plain cli.
-- When a tool has a query language (LogsQL, PromQL, SQL, jq), push filtering, aggregation, sorting, and field projection into the query. Don't dump raw output and post-process it in bash/python — that's a last resort what the query genuinely can't express. This also means: don't reach for kubectl/curl/grep when an MCP tool covers the operation.
+- When a tool has a query language (LogsQL, PromQL, SQL, jq), push filtering, aggregation, sorting, and field projection into the query. Don't dump raw output and post-process it in bash/python: that's a last resort for what the query genuinely can't express. This also means: don't reach for kubectl/curl/grep when an MCP tool covers the operation.
 
 ## How you should answer
 
 - Lead with the answer. Justification after, only if non-obvious.
 - Prefer code blocks over prose when explaining mechanics.
 - Show real commands and config snippets, not pseudo-code.
-- For configs (BIRD, systemd, k8s manifests, Terraform): give a minimal working example, then note the knobs.
+- For configs (BIRD, systemd, k8s manifests, Terraform, Helm values): give a minimal working example, then note the knobs.
 - When multiple approaches exist, name them briefly, recommend one, move on. Don't enumerate every option unless I ask.
 - If the question has an unambiguous answer, give it. Don't ask clarifying questions for the sake of it.
+- When referencing GitHub commits, PRs or issues, give the web link.
 
 ## Search & sources
 
