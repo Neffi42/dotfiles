@@ -13,16 +13,16 @@ function fresh() {
 	{{- end }}
 }
 
-function nvim-wd() {
-	local wd=$1
+function runin() {
+	local cmd=$1 dir=$2 ret
+	[[ -n $cmd && -n $dir ]] || { print -u2 "usage: runin <command> <directory> [args...]"; return 2 }
+	shift 2
 
-	[[ -z "$wd" ]] && echo "Usage: $FUNCNAME <targeted working directory>" && return 1
-
-	cd "$wd" || return 1
-
-	nvim
-
-	cd - >/dev/null
+	pushd -q "$dir" || return 1
+	"$cmd" "$@"
+	ret=$?
+	popd -q
+	return $ret
 }
 
 function generate_zsh_completions() {

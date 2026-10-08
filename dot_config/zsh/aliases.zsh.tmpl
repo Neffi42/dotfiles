@@ -19,9 +19,9 @@ alias zsource="source $HOME/.zshenv $ZDOTDIR/.zshrc"
 if command -v nvim >/dev/null 2>&1; then
 	alias v='nvim'
 	alias vsudo='sudo -sE nvim'
-	alias vconf="nvim-wd  $NVIM_HOME"
-	alias vzconf="nvim-wd $ZDOTDIR"
-	alias vmoi="nvim-wd $CHEZMOI_HOME"
+	alias vconf="runin nvim $NVIM_HOME"
+	alias vzconf="runin nvim $ZDOTDIR"
+	alias vmoi="runin nvim $CHEZMOI_HOME"
 	alias vgodot="nvim --listen /tmp/godot.pipe"
 else
 	alias v='vim'
@@ -55,7 +55,8 @@ alias jini="jj git init --colocate"
 
 # Chezmoi
 alias moiconf="cd $CHEZMOI_HOME"
-alias glmoi="lazygit -p $CHEZMOI_HOME"
+alias glmoi="runin lazygit $CHEZMOI_HOME"
+alias crmoi="runin tuicr $CHEZMOI_HOME"
 
 # Mise
 alias mu="mise use"
