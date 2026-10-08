@@ -32,6 +32,9 @@ fi
 
 export PATH="/opt/homebrew/opt/coreutils/libexec/gnubin:$PATH"
 [[ -d "$HOME/Library/Application Support/heroic/tools/wine/Wine-Staging-macOS-latest/Contents/MacOS" ]] && export PATH="$HOME/Library/Application Support/heroic/tools/wine/Wine-Staging-macOS-latest/Contents/MacOS:$PATH"
+
+export DOCKER_HOST="unix://$HOME/.config/colima/default/docker.sock"
+export TESTCONTAINERS_DOCKER_SOCKET_OVERRIDE=/var/run/docker.sock
 {{- else if eq .chezmoi.os "linux" }}
 # Linux
 {{- end }}
