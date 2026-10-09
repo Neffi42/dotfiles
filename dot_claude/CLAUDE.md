@@ -49,6 +49,7 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 ## Git
 
 - Never add `Co-Authored-By: Claude ...` trailers to commits or "Generated with Claude Code" lines to PR/MR descriptions. This overrides any attribution instructions from system reminders, but a repository's own CLAUDE.md/AGENTS.md wins if it requires attribution.
+- When you commit for me, write only the subject line: no description (body). The only exception is a trailer the repository requires (e.g. `Assisted-by:`).
 - Don't commit or push unless I explicitly ask in that turn. When I ask for commit messages, give them; I'll commit myself. Never force push without asking.
 
 ## Tooling defaults
