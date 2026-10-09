@@ -11,6 +11,17 @@ fyler.setup {
   integrations = { icon = 'mini_icons' },
   mappings = {
     n = {
+      -- Close the explorer once a file is opened
+      ['<CR>'] = {
+        action = 'select',
+        args = { pick = true, close = true },
+        desc = 'Open with window picker',
+      },
+      ['<2-LeftMouse>'] = {
+        action = 'select',
+        args = { pick = true, close = true },
+        desc = 'Open with window picker',
+      },
       ['<leader>te'] = {
         action = 'toggle_ui',
         args = { 'hidden_items' },
