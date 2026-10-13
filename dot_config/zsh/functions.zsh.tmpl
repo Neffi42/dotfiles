@@ -9,8 +9,14 @@ function fresh() {
 	{{- else if eq .chezmoi.osRelease.id "debian" }}
 	sudo apt update && sudo apt upgrade -y
 	{{- else if eq .chezmoi.osRelease.id "arch" }}
-	yay -Suy
+	yay -Syu
+	{{- else if eq .chezmoi.osRelease.id "fedora" }}
+	sudo dnf upgrade --refresh -y
 	{{- end }}
+
+	if command -v flatpak &>/dev/null; then
+		flatpak update -y
+	fi
 }
 
 function runin() {
