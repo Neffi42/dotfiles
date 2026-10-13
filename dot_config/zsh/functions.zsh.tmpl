@@ -21,7 +21,10 @@ function fresh() {
 
 function runin() {
 	local cmd=$1 dir=$2 ret
-	[[ -n $cmd && -n $dir ]] || { print -u2 "usage: runin <command> <directory> [args...]"; return 2 }
+	[[ -n $cmd && -n $dir ]] || {
+		print -u2 "usage: runin <command> <directory> [args...]"
+		return 2
+	}
 	shift 2
 
 	pushd -q "$dir" || return 1
@@ -113,7 +116,10 @@ function clip() {
 function ssht() {
 	local session=main
 	if [[ $1 == -s ]]; then
-		[[ -n $2 ]] || { print -u2 "ssht: -s needs a session name"; return 2 }
+		[[ -n $2 ]] || {
+			print -u2 "ssht: -s needs a session name"
+			return 2
+		}
 		session=$2
 		shift 2
 	fi
@@ -136,7 +142,10 @@ function _wt_resolve() {
 
 function wt() {
 	local branch=$1 base=${2:-HEAD} main dir name
-	[[ -n $branch ]] || { print -u2 "usage: wt <branch> [base]"; return 2 }
+	[[ -n $branch ]] || {
+		print -u2 "usage: wt <branch> [base]"
+		return 2
+	}
 	_wt_resolve "$branch" || return 1
 
 	if [[ ! -d $dir ]]; then
@@ -163,11 +172,20 @@ function wt() {
 
 function wtrm() {
 	local force=() branch main dir name
-	[[ $1 == -f ]] && { force=(--force); shift }
+	[[ $1 == -f ]] && {
+		force=(--force)
+		shift
+	}
 	branch=${1:-$(git branch --show-current 2>/dev/null)}
-	[[ -n $branch ]] || { print -u2 "usage: wtrm [-f] [branch]"; return 2 }
+	[[ -n $branch ]] || {
+		print -u2 "usage: wtrm [-f] [branch]"
+		return 2
+	}
 	_wt_resolve "$branch" || return 1
-	[[ -d $dir ]] || { print -u2 "wtrm: no worktree at $dir"; return 1 }
+	[[ -d $dir ]] || {
+		print -u2 "wtrm: no worktree at $dir"
+		return 1
+	}
 
 	[[ $PWD == $dir || $PWD == $dir/* ]] && cd "$main"
 	git worktree remove $force "$dir" || return 1
@@ -178,8 +196,10 @@ function wtrm() {
 
 function _wt() {
 	local -a branches
-	branches=(${(fu)"$(git for-each-ref --format='%(refname:lstrip=2)' refs/heads 2>/dev/null
-		git for-each-ref --format='%(refname:lstrip=3)' refs/remotes 2>/dev/null | grep -vx HEAD)"})
+	branches=(${(fu)"$(
+		git for-each-ref --format='%(refname:lstrip=2)' refs/heads 2>/dev/null
+		git for-each-ref --format='%(refname:lstrip=3)' refs/remotes 2>/dev/null | grep -vx HEAD
+	)"})
 	compadd -a branches
 }
 
