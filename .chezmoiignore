@@ -1,21 +1,12 @@
 README.md
 AGENTS.md
 
-{{- if ne .chezmoi.os "darwin" }}
-.config/fish/conf.d/brew.fish
-.config/fish/completions/orb.fish
-{{- end }}
-
 {{- if ne .chezmoi.os "linux" }}
 .config/systemd/**
 {{- end }}
 
 {{- if ne .chezmoi.os "windows" }}
 Documents/**
-{{- end }}
-
-{{- if eq .chezmoi.os "windows" }}
-.config/fish/**
 {{- end }}
 
 {{- $triggerFile := joinPath .chezmoi.homeDir ".ignore_mise_dev" }}
@@ -36,4 +27,3 @@ Documents/**
 
 **/.gdb_history
 **/.DS_Store
-**/.jj

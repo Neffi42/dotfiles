@@ -10,9 +10,6 @@ require('miser').setup {
         filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
       },
     },
-    ['github:docker/docker-language-server'] = {
-      lsp = 'docker_language_server',
-    },
     ['helm-ls'] = { lsp = 'helm_ls' },
     ['oxfmt'] = {
       formatter = {
@@ -39,8 +36,7 @@ require('miser').setup {
       },
     },
     ['rust'] = { formatter = { cmd = { 'rustfmt' }, filetypes = { 'rust' } } },
-    ['rust-analyzer'] = { lsp = 'rust_analyzer' },
-    ['terraform-ls'] = { lsp = 'terraformls' },
+    ['github:opentofu/tofu-ls'] = { lsp = 'tofu_ls' },
     ['tombi'] = { lsp = 'tombi' },
     ['ty'] = { lsp = 'ty' },
     ['npm:@vtsls/language-server'] = { lsp = 'vtsls' },

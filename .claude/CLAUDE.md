@@ -11,14 +11,14 @@ Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/), source repo a
 chezmoi source names map to target dotfiles via prefixes/suffixes — get this wrong and the file lands in the wrong place or with the wrong permissions:
 
 - `dot_foo` → `.foo` in `$HOME`.
-- `private_foo` → `.foo`/`foo` with mode 0600/0700 (e.g. `dot_config/private_jj`, `dot_config/private_k9s` contain machine-specific or sensitive config).
+- `private_foo` → `.foo`/`foo` with mode 0600/0700 (e.g. `dot_config/private_k9s` contains machine-specific or sensitive config).
 - `empty_foo` → creates an empty file (e.g. `dot_config/codium/profiles/main/empty_dot_gitkeep`).
 - `*.tmpl` → Go template, rendered through chezmoi's template engine before being written (variables come from `.chezmoi.toml.tmpl`'s prompts: `.name`, `.email`, `.sshkey`, plus builtins like `.chezmoi.os`, `.chezmoi.fqdnHostname`).
 - Directory names follow the same prefix rules as files (`dot_config` → `.config`).
 
-So `dot_config/zsh/dot_zshrc` → `~/.config/zsh/.zshrc`, `dot_config/private_jj/config.toml.tmpl` → `~/.config/jj/config.toml` (rendered, mode 0600).
+So `dot_config/zsh/dot_zshrc` → `~/.config/zsh/.zshrc`, `dot_gitconfig.tmpl` → `~/.gitconfig` (rendered).
 
-`.chezmoiignore` controls what's excluded per-machine/OS (uses the same template syntax — e.g. fish completions only on non-Windows, `dev.toml` mise config only on hosts matching `oliver`/`raspberrypi`, lockfiles and local zsh state never managed).
+`.chezmoiignore` controls what's excluded per-machine/OS (uses the same template syntax — e.g. systemd units only on Linux, `dev.toml` mise config skipped when `~/.ignore_mise_dev` exists, lockfiles and local zsh state never managed).
 
 `.chezmoi.toml.tmpl` prompts once (`promptStringOnce`) for `name`, `email`, `sshkey` and exposes them as template data to every `.tmpl` file.
 
@@ -37,14 +37,14 @@ shfmt -d dot_config/zsh      # shell format check (.editorconfig sets shfmt styl
 
 There is no build/test suite or CI in this repo. Validate changes by running `chezmoi diff`/`chezmoi apply` and by sourcing/loading the affected tool (nvim, zsh, etc.) directly.
 
-Tool versions are pinned via [mise](https://mise.jdx.dev/): root `dot_config/mise/config.toml` for global tools, plus per-directory `mise.toml` files (`dot_config/nvim/mise.toml`, `dot_config/zsh/mise.toml`) scoping dev tools (lua-language-server/stylua for nvim work, shellcheck/shfmt for zsh work) to when you're working in that subtree.
+Tool versions are pinned via [mise](https://mise.jdx.dev/): `dot_config/mise/config.toml` for global tools (including lua-language-server/stylua and shellcheck/shfmt used on this repo), `dot_config/mise/conf.d/dev.toml` for language runtimes and LSPs.
 
 ## Structure
 
 - `dot_config/nvim/` — Neovim config. Entry point `init.lua` → `lua/config/init.lua`, which requires `options`, `plugins`, `keymaps`, `autocmds`, then sets up `config.utils.pack`. Plugins use Neovim's native `vim.pack.add` (declared in `lua/config/plugins/init.lua`), **not** lazy.nvim/packer. Individual plugin configs live one-per-file in `lua/config/plugins/*.lua` and are auto-`require`d by iterating `nvim_get_runtime_file('lua/config/plugins/*.lua')` — dropping a new `foo.lua` there is enough to load it, no registration step needed. Most plugins are from the `mini.nvim` family (`mini-*.lua` files configure individual mini modules). Formatting/LSP wiring goes through `miser.nvim` (`plugins/miser.lua`), which maps registry keys (often mise/mason-style tool ids) to LSP names and formatter commands.
-- `dot_config/zsh/` — zsh config, `ZDOTDIR`-rooted (see `dot_zshenv.tmpl` at repo root, which sets `ZDOTDIR` and sources `$ZDOTDIR/.zshenv`). `dot_zshrc` sources, in order: `functions.zsh`, `options.zsh`, `aliases.zsh` (template), `antidote.zsh` (plugin manager, plugin list in `dot_zsh_plugins.txt`), `completions.zsh`, then powerlevel10k (`dot_p10k.zsh` + any `dot_p10k.d/*.zsh` segments, e.g. `jj.zsh` for a Jujutsu prompt segment). `local.zsh` is machine-local and chezmoi-ignored.
-- `dot_config/git/`, `dot_config/private_jj/` — git and Jujutsu config. Root `dot_gitconfig.tmpl` conditionally includes `perso.gitconfig` for paths under `~/perso/`, `~/Dev/`, and this chezmoi source dir itself. jj config mirrors this with its own `conf.d/perso.toml`.
-- `dot_config/private_k9s/`, `dot_config/ghostty/`, `dot_config/doom/`, `dot_config/btop/`, `dot_config/codium/` — per-tool config, generally flat; check each for a `.tmpl` before editing if it looks like it should differ per-machine.
+- `dot_config/zsh/` — zsh config, `ZDOTDIR`-rooted (see `dot_zshenv.tmpl` at repo root, which sets `ZDOTDIR` and sources `$ZDOTDIR/.zshenv`). `dot_zshrc` sources, in order: `functions.zsh`, `options.zsh`, `aliases.zsh` (template), `antidote.zsh` (plugin manager, plugin list in `dot_zsh_plugins.txt`), `completions.zsh`, then powerlevel10k (`dot_p10k.zsh`). `local.zsh` is machine-local and chezmoi-ignored.
+- `dot_config/git/` — git config. Root `dot_gitconfig.tmpl` conditionally includes `perso.gitconfig` for paths under `~/perso/`, `~/Dev/`, and this chezmoi source dir itself.
+- `dot_config/private_k9s/`, `dot_config/ghostty/`, `dot_config/btop/`, `dot_config/codium/` — per-tool config, generally flat; check each for a `.tmpl` before editing if it looks like it should differ per-machine.
 - `dot_claude/` — Claude Code's own global config, managed through this repo: `dot_claude/CLAUDE.md` deploys to `~/.claude/CLAUDE.md` (the global instructions shown to every Claude Code session — editing it here changes Claude's own behavior everywhere), `dot_claude/settings.json` deploys to `~/.claude/settings.json`. This project-level guide (`.claude/CLAUDE.md`, symlinked from `./AGENTS.md`) is separate from that — it's scoped to this repo only.
 
 ## Conventions

@@ -6,9 +6,7 @@ ts.setup { install_dir = vim.fn.stdpath 'data' .. '/site' }
 ts.install {
   'bash',
   'c',
-  'c_sharp',
   'diff',
-  'gdscript',
   'go',
   'gomod',
   'gosum',

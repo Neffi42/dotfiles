@@ -18,8 +18,5 @@ usage = "latest"
 [settings]
 env_shell_expand = true
 
-[settings.npm]
-package_manager = "bun"
-
 [settings.github]
 credential_command = "gh auth token"

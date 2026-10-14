@@ -22,7 +22,6 @@ if command -v nvim >/dev/null 2>&1; then
 	alias vconf="runin nvim $NVIM_HOME"
 	alias vzconf="runin nvim $ZDOTDIR"
 	alias vmoi="runin nvim $CHEZMOI_HOME"
-	alias vgodot="nvim --listen /tmp/godot.pipe"
 else
 	alias v='vim'
 	alias sv='sudo -sE vim'
@@ -47,16 +46,9 @@ alias gr='git rebase'
 alias gri='git rebase -i'
 alias gl='lazygit'
 
-# Jujutsu
-alias jcm='jj commit -m'
-alias jdm='jj describe -m'
-alias jcl="jj git clone --colocate"
-alias jini="jj git init --colocate"
-
 # Chezmoi
 alias moiconf="cd $CHEZMOI_HOME"
 alias glmoi="runin lazygit $CHEZMOI_HOME"
-alias crmoi="runin tuicr $CHEZMOI_HOME"
 
 # Mise
 alias mu="mise use"

@@ -32,12 +32,6 @@ fyler.setup {
   ui = {
     hidden_items = {
       switches = { 'dotfiles' },
-      -- Lua patterns matched against the full path
-      patterns = {
-        '%.uid$',
-        '%.import$',
-        '/godot[^/]*%.tmp$',
-      },
     },
   },
 }
