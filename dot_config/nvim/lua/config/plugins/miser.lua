@@ -1,5 +1,5 @@
 require('miser').setup {
-  auto_format = true,
+  auto_format = false,
   registry = {
     ['github:clangd/clangd'] = {
       lsp = 'clangd',
