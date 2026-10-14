@@ -47,6 +47,7 @@ miniclue.setup {
     miniclue.gen_clues.windows { submode_resize = true, submode_move = true },
     miniclue.gen_clues.z(),
     { mode = 'n', keys = '<leader>b', desc = 'Buffers' },
+    { mode = 'n', keys = '<leader>c', desc = 'Change' },
     { mode = 'n', keys = '<leader>d', desc = 'Debug' },
     { mode = 'n', keys = '<leader>g', desc = 'Git' },
     { mode = 'n', keys = '<leader>p', desc = 'Pack' },
