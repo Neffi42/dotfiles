@@ -1,0 +1,10 @@
+[Unit]
+Description=rclone bisync fb-quantum
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/rclone bisync fb-quantum: /home/neffi/Cloud --resilient --size-only --filter-from /home/neffi/.config/rclone/filter-junk.txt
+StandardOutput=journal
+StandardError=journal
