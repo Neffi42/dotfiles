@@ -140,6 +140,13 @@ function _wt_resolve() {
 	name=${name//[.:]/_}
 }
 
+# Save tmux state with tmux-resurrect, run by the server so it survives the caller's session being killed
+function _tmux_save() {
+	local save
+	save=$(tmux show-option -gqv @resurrect-save-script-path 2>/dev/null)
+	[[ -n $save ]] && tmux run-shell -b "sleep 1; '$save' quiet"
+}
+
 function wt() {
 	local branch=$1 base=${2:-HEAD} main dir name
 	[[ -n $branch ]] || {
@@ -159,7 +166,9 @@ function wt() {
 	fi
 
 	if (($+commands[tmux])); then
-		tmux has-session -t "=$name" 2>/dev/null || tmux new-session -ds "$name" -c "$dir"
+		if ! tmux has-session -t "=$name" 2>/dev/null; then
+			tmux new-session -ds "$name" -c "$dir" && _tmux_save
+		fi
 		if [[ -n $TMUX ]]; then
 			tmux switch-client -t "=$name"
 		else
@@ -190,6 +199,7 @@ function wtrm() {
 	[[ $PWD == $dir || $PWD == $dir/* ]] && cd "$main"
 	git worktree remove $force "$dir" || return 1
 	# Last: this may kill the session we're running in
+	_tmux_save
 	tmux kill-session -t "=$name" 2>/dev/null
 	return 0
 }

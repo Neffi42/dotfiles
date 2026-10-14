@@ -1,0 +1,15 @@
+[Unit]
+Description=tmux server
+Documentation=man:tmux(1)
+
+[Service]
+Type=forking
+# zsh -c sources .zshenv, so mise's PATH (tmux, tpack) reaches the server and tmux.conf's run commands.
+# exit-empty off keeps the server alive with no sessions until terminals attach.
+ExecStart=/bin/zsh -c 'exec tmux start-server ";" set-option -s exit-empty off'
+ExecStop=/bin/zsh -c '~/.tmux/plugins/tmux-resurrect/scripts/save.sh quiet'
+ExecStop=/bin/zsh -c 'tmux kill-server'
+KillMode=control-group
+
+[Install]
+WantedBy=default.target

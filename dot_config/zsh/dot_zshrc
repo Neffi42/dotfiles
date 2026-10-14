@@ -3,10 +3,10 @@ if [[ -v ZSH_DEBUGRC ]]; then
 fi
 
 # Auto-launch tmux (opt-in: touch ~/.auto_tmux). Must run before p10k instant prompt.
-# Attaches to the scratch session "main" (killed by a tmux hook once it has no clients).
+# Each terminal gets its own numbered scratch session, destroyed once no client is attached to it.
 if [[ -f $HOME/.auto_tmux && -o interactive && -z $TMUX && -z $NVIM && -z $INSIDE_EMACS
 	&& $TERM_PROGRAM != vscode ]] && (($+commands[tmux])); then
-	tmux new-session -A -s main && exit
+	tmux new-session \; set-option destroy-unattached on && exit
 fi
 
 # p10k instant prompt

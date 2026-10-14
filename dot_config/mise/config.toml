@@ -3,6 +3,7 @@ chezmoi = "latest"
 flux2 = "latest"
 fzf = "latest"
 "github:aristocratos/btop" = { version = "latest", os = ["linux"] }
+"go:github.com/tmuxpack/tpack/cmd/tpack" = "latest"
 k9s = "latest"
 kubectl = "latest"
 lazygit = "latest"
