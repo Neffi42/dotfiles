@@ -13,6 +13,7 @@ vim.pack.add {
   'https://github.com/budimanjojo/k8s-snippets',
   'https://github.com/kdheepak/lazygit.nvim',
   'https://github.com/lewis6991/gitsigns.nvim',
+  'https://github.com/sindrets/diffview.nvim',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
   'https://github.com/carldaws/miser.nvim',
   'https://github.com/ibhagwan/fzf-lua',
