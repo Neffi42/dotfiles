@@ -10,5 +10,7 @@
     "workbench.colorTheme": "Catppuccin Latte",
     "window.autoDetectColorScheme": true,
     "workbench.preferredLightColorTheme": "Catppuccin Latte",
-    "workbench.preferredDarkColorTheme": "Kanagawa Wave"
+    "workbench.preferredDarkColorTheme": "Kanagawa Wave",
+    "claudeCode.preferredLocation": "panel",
+    "workbench.iconTheme": "material-icon-theme"
 }
