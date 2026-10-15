@@ -12,5 +12,8 @@
     "workbench.preferredLightColorTheme": "Catppuccin Latte",
     "workbench.preferredDarkColorTheme": "Kanagawa Wave",
     "claudeCode.preferredLocation": "panel",
-    "workbench.iconTheme": "material-icon-theme"
+    "workbench.iconTheme": "material-icon-theme",
+    "git.blame.editorDecoration.enabled": false,
+    "git.blame.statusBarItem.enabled": true,
+    "telemetry.telemetryLevel": "off"
 }
