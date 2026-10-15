@@ -5,7 +5,7 @@ fi
 # Auto-launch tmux (opt-in: touch ~/.auto_tmux). Must run before p10k instant prompt.
 # Each terminal gets its own numbered scratch session, destroyed once no client is attached to it.
 if [[ -f $HOME/.auto_tmux && -o interactive && -z $TMUX && -z $NVIM && -z $INSIDE_EMACS
-	&& $TERM_PROGRAM != vscode ]] && (($+commands[tmux])); then
+	&& $TERM_PROGRAM != vscode ]] && command -v tmux &>/dev/null; then
 	tmux new-session \; set-option destroy-unattached on && exit
 fi
 

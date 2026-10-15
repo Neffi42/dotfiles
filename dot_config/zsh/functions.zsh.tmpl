@@ -59,7 +59,7 @@ function generate_zsh_completions() {
 	local tool cmd_args comp_file
 	for tool in ${(k)generators}; do
 		comp_file="$COMP_DIR/_$tool"
-		if command -v "$tool" >/dev/null 2>&1; then
+		if command -v "$tool" &>/dev/null; then
 			echo -n "Generating $tool... "
 			cmd_args=(${=generators[$tool]})
 			"$tool" "${cmd_args[@]}" >"$comp_file" 2>/dev/null
@@ -79,7 +79,7 @@ function generate_zsh_completions() {
 
 function zvm_after_init() {
 	# fzf
-	if command -v fzf >/dev/null 2>&1; then
+	if command -v fzf &>/dev/null; then
 		source <(fzf --zsh)
 	fi
 
@@ -164,7 +164,7 @@ function wt() {
 		fi
 	fi
 
-	if (($+commands[tmux])); then
+	if command -v tmux &>/dev/null; then
 		if ! tmux has-session -t "=$name" 2>/dev/null; then
 			tmux new-session -ds "$name" -c "$dir" && _tmux_save
 		fi

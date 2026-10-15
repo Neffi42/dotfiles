@@ -16,7 +16,7 @@ alias ztime="time ZSH_DEBUGRC=1 zsh -i -c exit"
 alias zsource="source $HOME/.zshenv $ZDOTDIR/.zshrc"
 
 # NeoVim
-if command -v nvim >/dev/null 2>&1; then
+if command -v nvim &>/dev/null; then
 	alias v='nvim'
 	alias vsudo='sudo -sE nvim'
 	alias vconf="runin nvim $NVIM_HOME"

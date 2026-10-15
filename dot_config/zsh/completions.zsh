@@ -13,7 +13,7 @@ autoload -Uz compinit && compinit
 autoload -Uz bashcompinit && bashcompinit
 
 # opentofu
-if command -v tofu >/dev/null 2>&1; then
+if command -v tofu &>/dev/null; then
 	complete -o nospace -C $(which tofu) tofu
 fi
 
