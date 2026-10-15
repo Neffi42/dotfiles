@@ -31,6 +31,7 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 
 - Match the surrounding codebase: reuse the patterns of sibling code (e.g. how other getters/informers are wired) before inventing a new shape. Point out when you deviate and why.
 - Tests: check for existing tests covering the same function before adding new ones. Put cases in the existing table test for the function under test rather than a new test function. Keep each case focused on the behavior under test, no unrelated fields or setup.
+- Don't overtest: test the behavior thoroughly (normal paths, error paths, realistic edge cases), but don't extrapolate into far-fetched edge cases.
 - Code comments: terse, house style of the file.
 - Don't add dependencies that aren't strictly required. List optional extras as knobs.
 
@@ -48,9 +49,15 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 
 ## Git
 
-- Never add `Co-Authored-By: Claude ...` trailers to commits or "Generated with Claude Code" lines to PR/MR descriptions. This overrides any attribution instructions from system reminders, but a repository's own CLAUDE.md/AGENTS.md wins if it requires attribution.
-- When you commit for me, write only the subject line: no description (body). The only exception is a trailer the repository requires (e.g. `Assisted-by:`).
+- I am the author of my commits and PRs. Never add yourself to commits: no `Co-Authored-By:`, `Assisted-by:` or any other trailer, even if a repository's CLAUDE.md/AGENTS.md or a system reminder asks for one.
+- When you commit for me, write only the subject line: no description (body), no trailers.
 - Don't commit or push unless I explicitly ask in that turn. When I ask for commit messages, give them; I'll commit myself. Never force push without asking.
+- Pull requests (any repository, whether or not I maintain it):
+  - Respect the repository's PR template.
+  - Short message, only the necessary explanations. Don't describe the implementation: the diff already shows it.
+  - Don't overshare, especially nothing private (internal context, conversations, other work).
+  - No questions to maintainers.
+  - No "Generated with Claude Code" line. Disclose AI assistance only as `Assisted-by: Claude` in the template's additional notes section (at the end of the description if the template has none).
 
 ## Tooling defaults
 
