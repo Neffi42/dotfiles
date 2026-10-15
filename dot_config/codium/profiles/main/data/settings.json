@@ -3,17 +3,20 @@
         "asvetliakov.vscode-neovim": 1
     },
     "workbench.startupEditor": "none",
-    "syncSettings.additionalFiles": [
-
-    ],
+    "syncSettings.additionalFiles": [],
     "redhat.telemetry.enabled": false,
-    "workbench.colorTheme": "Catppuccin Latte",
     "window.autoDetectColorScheme": true,
-    "workbench.preferredLightColorTheme": "Catppuccin Latte",
     "workbench.preferredDarkColorTheme": "Kanagawa Wave",
-    "claudeCode.preferredLocation": "panel",
     "workbench.iconTheme": "material-icon-theme",
     "git.blame.editorDecoration.enabled": false,
     "git.blame.statusBarItem.enabled": true,
-    "telemetry.telemetryLevel": "off"
+    "telemetry.telemetryLevel": "off",
+    "window.menuBarVisibility": "visible",
+    "files.trimTrailingWhitespace": true,
+    "files.trimFinalNewlines": true,
+    "files.insertFinalNewline": true,
+    "syncSettings.crons": {
+        "upload": "*/15 * * * *"
+    },
+    "go.toolsManagement.autoUpdate": true,
 }
