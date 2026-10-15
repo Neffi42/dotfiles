@@ -1,10 +1,35 @@
+Anthropic.claude-code: "{\"extensionUpdateCheck\":{\"version\":\"2.1.299\"},\"s\
+  ettingsMigrated20251024\":true,\"lastClaudeLocationMigrated\":true,\"lastProv\
+  iderVerdictThirdParty\":false,\"experimentGates.firstParty\":[{\"account\":\"\
+  60b0690596156016\",\"gates\":{\"tengu_vscode_review_upsell\":false,\"tengu_co\
+  balt_harbor_notice\":true,\"tengu_vscode_onboarding\":true,\"tengu_vscode_res\
+  ume_precheck\":true,\"tengu_vscode_stored_startup_config\":true,\"tengu_vscod\
+  e_python_beside_start\":true,\"tengu_vscode_inline_pastes\":true,\"tengu_tran\
+  quil_cloud\":true,\"tengu_staged_ladybug\":true,\"tengu_brick_follow\":false,\
+  \"tengu_vellum_siding\":false,\"tengu_lantern_sconce\":true,\"tengu_auto_mode\
+  _state\":\"enabled\",\"tengu_lantern_sconce_copy\":\"{\\\"credits_on\\\":\\\"\
+  Usage limit reached · continuing to work, then switching to usage
+  credits\\\"}\",\"tengu_wise_bear_copy\":\"{\\\"note_session\\\":\\\"Use your
+  limit reset to reset it now: `clau.de/reset`\\\",\\\"note_weekly\\\":\\\"Use
+  your limit reset to reset it now:
+  `clau.de/reset`\\\",\\\"note_model\\\":\\\"Use your limit reset to reset it
+  now:
+  `clau.de/reset`\\\",\\\"only_if_unused_reset\\\":true}\",\"tengu_quiet_fern\"\
+  :true,\"tengu_vscode_cc_auth\":true,\"tengu_slate_ribbon\":true,\"tengu_loggi\
+  a_carousel\":true,\"tengu_loggia_carousel_config\":true,\"startup_announcement\
+  \":\"{\\\"id\\\":\\\"sonnet-5-5-launch\\\",\\\"title\\\":\\\"Introducing
+  Sonnet 5.5\\\",\\\"text\\\":\\\"Sonnet 5.5 is here, and it's faster and excels
+  at well-scoped tasks. Opus 5.5 is still your default. Switch with
+  `/model`.\\\"}\",\"tengu_proud_clover\":false,\"tengu_harbor_willow\":true,\"\
+  tengu_ccr_v2_session_crud_cli\":true}}],\"permissionModeClearedForAutoDefault\
+  \":true}"
 golang.go: '{"go.extensionVersion":"0.40.0","telemetryStartTime":"2026-10-14T14:13:22.294Z","latestGoVersions":{"timestamp":1792075542734,"goVersions":[{"description":"download
   golang.org/dl/go1.27.2","binpath":"golang.org/dl/go1.27.2","label":"Go
   1.27.2","available":false},{"description":"download
   golang.org/dl/go1.26.9","binpath":"golang.org/dl/go1.26.9","label":"Go
   1.26.9","available":false}]},"goplsSurveyConfig":"{\"prompt\":true,\"promptThisMonth\":false,\"dateComputedPromptThisMonth\":\"2026-10-14T16:03:43.877Z\"}","developerSurveyConfigState":"{\"config\":{\"StartDate\":\"2025-09-09T00:00:00.000Z\",\"EndDate\":\"2025-10-01T00:00:00.000Z\",\"URL\":\"https://google.qualtrics.com/jfe/form/SV_3wwSstC8vv4Ymkm?s=v\"},\"version\":\"v0.1.0\",\"lastDateUpdated\":\"2026-10-14T16:03:43.878Z\"}"}'
 ms-azuretools.vscode-containers: '{"containers.settings.migrated":true,"vscode-containers.container.newContainerUser":false}'
-workbench.activity.pinnedViewlets2: '[{"id":"workbench.view.explorer","pinned":true,"visible":false,"order":0},{"id":"workbench.view.search","pinned":true,"visible":false,"order":1},{"id":"workbench.view.scm","pinned":true,"visible":false,"order":2},{"id":"workbench.view.debug","pinned":true,"visible":false,"order":3},{"id":"workbench.view.remote","pinned":true,"visible":false,"order":4},{"id":"workbench.view.extensions","pinned":true,"visible":false,"order":4},{"id":"workbench.view.extension.test","pinned":true,"visible":false,"order":6},{"id":"workbench.view.extension.references-view","pinned":true,"visible":false,"order":7},{"id":"workbench.view.extension.containersView","pinned":true,"visible":false,"order":8},{"id":"workbench.view.extension.python","pinned":true,"visible":false,"order":9},{"id":"workbench.view.voiceTranscriptsContainer","pinned":true,"visible":false,"order":10},{"id":"workbench.view.extension.rustSyntaxTreeContainer","pinned":true,"visible":false,"order":10},{"id":"workbench.view.extension.godotTools","pinned":true,"visible":false,"order":11}]'
+workbench.activity.pinnedViewlets2: '[{"id":"workbench.view.explorer","pinned":true,"visible":false,"order":0},{"id":"workbench.view.search","pinned":true,"visible":false,"order":1},{"id":"workbench.view.scm","pinned":true,"visible":false,"order":2},{"id":"workbench.view.debug","pinned":true,"visible":false,"order":3},{"id":"workbench.view.remote","pinned":true,"visible":false,"order":4},{"id":"workbench.view.extensions","pinned":true,"visible":false,"order":4},{"id":"workbench.view.extension.test","pinned":true,"visible":false,"order":6},{"id":"workbench.view.extension.references-view","pinned":true,"visible":false,"order":7},{"id":"workbench.view.extension.containersView","pinned":true,"visible":false,"order":8},{"id":"workbench.view.extension.claude-sidebar","pinned":true,"visible":false,"order":9},{"id":"workbench.view.extension.python","pinned":true,"visible":false,"order":9},{"id":"workbench.view.extension.claude-sessions-sidebar","pinned":true,"visible":false,"order":10},{"id":"workbench.view.voiceTranscriptsContainer","pinned":true,"visible":false,"order":10},{"id":"workbench.view.extension.rustSyntaxTreeContainer","pinned":true,"visible":false,"order":10},{"id":"workbench.view.extension.godotTools","pinned":true,"visible":false,"order":11}]'
 workbench.activity.placeholderViewlets: "[{\"id\":\"workbench.view.explorer\",\
   \"themeIcon\":{\"id\":\"explorer-view-icon\"},\"name\":\"Explorer\",\"isBuilt\
   in\":true,\"views\":[{},{},{},{\"when\":\"timelineHasProvider\"},{\"when\":\"\
@@ -36,9 +61,67 @@ workbench.activity.placeholderViewlets: "[{\"id\":\"workbench.view.explorer\",\
   emote
   Explorer\",\"isBuiltin\":true,\"views\":[]},{\"id\":\"workbench.view.extensio\
   ns\",\"themeIcon\":{\"id\":\"extensions-view-icon\"},\"name\":\"Extensions\",\
-  \"isBuiltin\":true,\"views\":[]},{\"id\":\"workbench.view.extension.test\",\"\
-  themeIcon\":{\"id\":\"test-view-icon\"},\"name\":\"Testing\",\"isBuiltin\":tr\
-  ue,\"views\":[{\"when\":\"testing.providerCount >
+  \"isBuiltin\":true,\"views\":[{\"when\":\"defaultExtensionViews &&
+  extensionsGalleryStatus == 'accessDenied' || defaultExtensionViews &&
+  extensionsGalleryStatus == 'requiresSignIn' || searchMarketplaceExtensions &&
+  extensionsGalleryStatus == 'accessDenied' || searchMarketplaceExtensions &&
+  extensionsGalleryStatus ==
+  'requiresSignIn'\"},{\"when\":\"defaultExtensionViews\"},{\"when\":\"searchEx\
+  tensionUpdates ||
+  searchOutdatedExtensions\"},{\"when\":\"recommendedExtensions &&
+  workbenchState != 'empty'\"},{\"when\":\"defaultExtensionViews && hasGallery
+  && !hasInstalledExtensions\"},{\"when\":\"searchExtensionUpdates ||
+  searchRecentlyUpdatedExtensions\"},{\"when\":\"recommendedExtensions\"},{\"wh\
+  en\":\"defaultExtensionViews && hasGallery &&
+  !config.extensions.showRecommendationsOnlyOnDemand &&
+  !sortByUpdateDate\"},{\"when\":\"defaultExtensionViews &&
+  hasInstalledExtensions\"},{\"when\":\"defaultExtensionViews &&
+  hasInstalledMcpServers && !chatSetupDisabledInWorkspace && !chatSetupHidden &&
+  !config.chat.disableAIFeatures\"},{\"when\":\"config.chat.mcp.gallery.enabled
+  && defaultExtensionViews && !chatSetupDisabledInWorkspace && !chatSetupHidden
+  && !config.chat.disableAIFeatures && !hasInstalledMcpServers &&
+  mcpServersGalleryStatus == 'available' || config.chat.mcp.gallery.serviceUrl
+  && defaultExtensionViews && !chatSetupDisabledInWorkspace && !chatSetupHidden
+  && !config.chat.disableAIFeatures && !hasInstalledMcpServers &&
+  mcpServersGalleryStatus == 'available' || defaultExtensionViews &&
+  !chatSetupDisabledInWorkspace && !chatSetupHidden &&
+  !config.chat.disableAIFeatures && !hasInstalledMcpServers &&
+  mcpServersGalleryStatus == 'available' && productQualityType !=
+  'stable'\"},{\"when\":\"defaultExtensionViews && !chatSetupDisabledInWorkspace
+  && !chatSetupHidden && !config.chat.disableAIFeatures &&
+  !config.chat.mcp.gallery.enabled && !config.chat.mcp.gallery.serviceUrl &&
+  !hasInstalledMcpServers && mcpServersGalleryStatus == 'available' &&
+  productQualityType == 'stable'\"},{\"when\":\"defaultExtensionViews &&
+  hasInstalledExtensions\"},{\"when\":\"defaultExtensionViews &&
+  hasInstalledAgentPlugins &&
+  !chatSetupHidden\"},{\"when\":\"defaultExtensionViews && !chatSetupHidden &&
+  !hasInstalledAgentPlugins\"},{\"when\":\"hasGallery &&
+  searchMarketplaceExtensions\"},{\"when\":\"installedExtensions ||
+  searchInstalledExtensions\"},{\"when\":\"searchEnabledExtensions\"},{\"when\":\
+  \"searchDisabledExtensions\"},{\"when\":\"searchBuiltInExtensions\"},{\"when\
+  \":\"searchWorkspaceUnsupportedExtensions\"},{\"when\":\"builtInExtensions\"}\
+  ,{\"when\":\"builtInExtensions\"},{\"when\":\"builtInExtensions\"},{\"when\":\
+  \"searchUnsupportedWorkspaceExtensions\"},{\"when\":\"searchUnsupportedWorksp\
+  aceExtensions\"},{\"when\":\"searchUnsupportedWorkspaceExtensions &&
+  virtualWorkspace\"},{\"when\":\"searchUnsupportedWorkspaceExtensions &&
+  virtualWorkspace\"},{\"when\":\"searchDeprecatedExtensions\"},{\"when\":\"sea\
+  rchRestartRequiredExtensions\"},{\"when\":\"searchAgentPlugins &&
+  !chatSetupHidden\"},{\"when\":\"config.chat.mcp.gallery.enabled &&
+  searchMcpServers && !chatSetupDisabledInWorkspace && !chatSetupHidden &&
+  !config.chat.disableAIFeatures && mcpServersGalleryStatus == 'available' ||
+  config.chat.mcp.gallery.serviceUrl && searchMcpServers &&
+  !chatSetupDisabledInWorkspace && !chatSetupHidden &&
+  !config.chat.disableAIFeatures && mcpServersGalleryStatus == 'available' ||
+  searchMcpServers && !chatSetupDisabledInWorkspace && !chatSetupHidden &&
+  !config.chat.disableAIFeatures && mcpServersGalleryStatus == 'available' &&
+  productQualityType != 'stable'\"},{\"when\":\"searchMcpServers &&
+  !chatSetupDisabledInWorkspace && !chatSetupHidden &&
+  !config.chat.disableAIFeatures && !config.chat.mcp.gallery.enabled &&
+  !config.chat.mcp.gallery.serviceUrl && mcpServersGalleryStatus == 'available'
+  && productQualityType ==
+  'stable'\"}]},{\"id\":\"workbench.view.extension.test\",\"themeIcon\":{\"id\":\
+  \"test-view-icon\"},\"name\":\"Testing\",\"isBuiltin\":true,\"views\":[{\"when\
+  \":\"testing.providerCount >
   0\"},{\"when\":\"testing.isTestCoverageOpen\"},{\"when\":\"go.hasProfiles\"}]\
   },{\"id\":\"workbench.view.extension.references-view\",\"themeIcon\":{\"id\":\
   \"references\"},\"name\":\"References\",\"isBuiltin\":false,\"views\":[{\"when\
@@ -46,25 +129,34 @@ workbench.activity.placeholderViewlets: "[{\"id\":\"workbench.view.explorer\",\
   rsView\",\"iconUrl\":{\"$mid\":1,\"path\":\"%%EXTENSION_DATA_PATH%%/ms-azuret\
   ools.vscode-containers-2.4.5-universal/resources/ContainerTools.svg\",\"scheme\
   \":\"file\"},\"name\":\"Containers\",\"isBuiltin\":false,\"views\":[{},{},{},\
-  {},{},{},{}]},{\"id\":\"workbench.view.extension.python\",\"isBuiltin\":false\
-  },{\"id\":\"workbench.view.voiceTranscriptsContainer\",\"themeIcon\":{\"id\":\
-  \"voice-transcripts-view-icon\"},\"name\":\"Voice
+  {},{},{},{}]},{\"id\":\"workbench.view.extension.claude-sidebar\",\"iconUrl\"\
+  :{\"$mid\":1,\"path\":\"%%EXTENSION_DATA_PATH%%/anthropic.claude-code-2.1.300\
+  -linux-x64/resources/claude-logo.svg\",\"scheme\":\"file\"},\"name\":\"Claude
+  Code\",\"isBuiltin\":false,\"views\":[{\"when\":\"claude-code:doesNotSupportS\
+  econdarySidebar\"}]},{\"id\":\"workbench.view.extension.python\",\"isBuiltin\
+  \":false},{\"id\":\"workbench.view.extension.claude-sessions-sidebar\",\"icon\
+  Url\":{\"$mid\":1,\"path\":\"%%EXTENSION_DATA_PATH%%/anthropic.claude-code-2.\
+  1.300-linux-x64/resources/claude-logo.svg\",\"scheme\":\"file\"},\"name\":\"C\
+  laude
+  Code\",\"isBuiltin\":false,\"views\":[{\"when\":\"claude-vscode.sessionsListE\
+  nabled\"}]},{\"id\":\"workbench.view.voiceTranscriptsContainer\",\"themeIcon\
+  \":{\"id\":\"voice-transcripts-view-icon\"},\"name\":\"Voice
   Transcripts\",\"isBuiltin\":true,\"views\":[{\"when\":\"voiceTranscripts.show\
   View\"}]},{\"id\":\"workbench.view.extension.rustSyntaxTreeContainer\",\"isBu\
   iltin\":false},{\"id\":\"workbench.view.extension.godotTools\",\"isBuiltin\":\
   false}]"
 workbench.activityBar.location: default
-workbench.auxiliaryBar.empty: "true"
+workbench.auxiliaryBar.empty: "false"
 workbench.auxiliaryBar.lastNonMaximizedSize: "300"
 workbench.auxiliarybar.pinnedPanels: '[{"id":"workbench.panel.chat","pinned":true,"visible":false,"order":1},{"id":"workbench.view.extension.claude-sidebar-secondary","pinned":true,"visible":false,"order":101}]'
 workbench.auxiliarybar.placeholderPanels: '[{"id":"workbench.panel.chat","themeIcon":{"id":"chat-view-icon"},"name":"Chat","isBuiltin":true,"views":[{"when":"chatExtensionInvalid
   && !chatAccountPolicyGateActive || chatPanelParticipantRegistered &&
   !chatAccountPolicyGateActive || !chatAccountPolicyGateActive &&
   !chatSetupDisabledInWorkspace && !chatSetupHidden &&
-  !config.chat.disableAIFeatures"},{"when":"managedSettingsUpdateRequired"}]},{"id":"workbench.view.extension.claude-sidebar-secondary","name":"Claude
-  Code","isBuiltin":false}]'
+  !config.chat.disableAIFeatures"},{"when":"managedSettingsUpdateRequired"}]},{"id":"workbench.view.extension.claude-sidebar-secondary","iconUrl":{"$mid":1,"path":"%%EXTENSION_DATA_PATH%%/anthropic.claude-code-2.1.300-linux-x64/resources/claude-logo.svg","scheme":"file"},"name":"Claude
+  Code","isBuiltin":false,"views":[]}]'
 workbench.auxiliaryBar.size: "300"
-workbench.editor.languageDetectionOpenedLanguages.global: '[["yaml",true],["markdown",true],["jsonc",true],["plaintext",true],["go",true]]'
+workbench.editor.languageDetectionOpenedLanguages.global: '[["yaml",true],["jsonc",true],["plaintext",true],["go",true],["markdown",true],["ignore",true]]'
 workbench.explorer.views.state.hidden: '[{"id":"outline","isHidden":false},{"id":"timeline","isHidden":false},{"id":"workbench.explorer.openEditorsView","isHidden":true},{"id":"workbench.explorer.emptyView","isHidden":false},{"id":"npm","isHidden":true},{"id":"clangd.typeHierarchyView","isHidden":false},{"id":"clangd.memoryUsage","isHidden":false},{"id":"clangd.ast","isHidden":false},{"id":"rustDependencies","isHidden":false},{"id":"workbench.explorer.fileView","isHidden":false},{"id":"go.explorer","isHidden":false},{"id":"go.package.outline","isHidden":false},{"id":"claudeVSCodeSidebarSecondary","isHidden":false},{"id":"claudeVSCodeSidebar","isHidden":false},{"id":"claudeVSCodeSessionsList","isHidden":false}]'
 workbench.newDefaultThemeNotification: "true"
 workbench.panel.alignment: center
