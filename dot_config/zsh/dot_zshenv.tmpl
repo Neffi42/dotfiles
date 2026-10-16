@@ -51,6 +51,9 @@ export GITHUB_TOKEN="$(cat $HOME/Documents/github-read-only-token)"
 # PATH
 export PATH="$HOME/.local/bin:$PATH"
 
+# opencode
+export PATH=$HOME/.opencode/bin:$PATH
+
 # Kubernetes
 [[ -f "$HOME/.kube/config" ]] && export KUBECONFIG="$HOME/.kube/config"
 
