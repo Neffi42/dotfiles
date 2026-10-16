@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
+      http://www.kde.org/standards/kcfg/1.0/kcfg.xsd" >
+  <kcfgfile name=""/>
+  <group name="">
+    <entry name="handleFullscreen" type="bool">
+      <default>true</default>
+    </entry>
+    <entry name="handleMaximized" type="bool">
+      <default>true</default>
+    </entry>
+    <entry name="moveToLast" type="bool">
+      <default>false</default>
+    </entry>
+    <entry name="enableIfOnlyOne" type="bool">
+      <default>false</default>
+    </entry>
+    <entry name="enablePanelVisibility" type="bool">
+      <default>false</default>
+    </entry>
+    <entry name="exclusiveDesktops" type="bool">
+      <default>true</default>
+    </entry>
+    <entry name="useAbsoluteEnds" type="bool">
+      <default>false</default>
+    </entry>
+    <entry name="debugMode" type="bool">
+      <default>false</default>
+    </entry>
+    <entry name="smoothAnimationTime" type="int">
+      <default>700</default>
+    </entry>
+    <entry name="SkipWindows" type="string">
+      <default>lattedock, latte-dock, org.kde.spectacle, spectacle, org.kde.yakuake, xwaylandvideobridge</default>
+    </entry>
+  </group>
+
+</kcfg>
