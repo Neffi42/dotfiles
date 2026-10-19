@@ -51,6 +51,11 @@ export GITHUB_TOKEN="$(cat $HOME/Documents/github-read-only-token)"
 # PATH
 export PATH="$HOME/.local/bin:$PATH"
 
+# go
+export GOPATH="$XDG_DATA_HOME/go"
+export GOBIN="$GOPATH/bin"
+export PATH="$GOBIN:$PATH"
+
 # opencode
 export PATH=$HOME/.opencode/bin:$PATH
 

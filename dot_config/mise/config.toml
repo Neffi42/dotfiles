@@ -17,6 +17,7 @@ usage = "latest"
 
 [settings]
 env_shell_expand = true
+go_set_gobin = false
 
 [settings.github]
 credential_command = "gh auth token"
