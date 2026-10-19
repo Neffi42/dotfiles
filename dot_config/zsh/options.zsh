@@ -1,3 +1,5 @@
+setopt CLOBBER                # Allow > to overwrite files (zephyr directory plugin sets NO_clobber).
+
 setopt INC_APPEND_HISTORY
 setopt EXTENDED_HISTORY       # Write the history file in the ':start:elapsed;command' format.
 setopt HIST_EXPIRE_DUPS_FIRST # Expire a duplicate event first when trimming history.
