@@ -4,6 +4,8 @@ enabled:
     uuid: 3c13ae49-babe-45fe-8c48-5e45077a62bf
   - id: golang.go
     uuid: d6f6cfea-4b6f-41f4-b571-6ad2ab7918da
+  - id: jackiotyu.git-worktree-manager
+    uuid: 24f9869d-0a8a-4e0a-82ab-dc68d556cc8a
   - id: metaphore.kanagawa-vscode-color-theme
     uuid: 9bb8f61b-9d2b-4ba0-a655-6f73722b185d
   - id: ms-azuretools.vscode-containers

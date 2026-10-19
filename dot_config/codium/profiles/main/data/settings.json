@@ -4,7 +4,12 @@
     },
     "workbench.startupEditor": "none",
     "syncSettings.additionalFiles": [],
-    "syncSettings.resources": ["extensions", "keybindings", "settings", "snippets"],
+    "syncSettings.resources": [
+        "extensions",
+        "keybindings",
+        "settings",
+        "snippets"
+    ],
     "redhat.telemetry.enabled": false,
     "window.autoDetectColorScheme": true,
     "workbench.preferredDarkColorTheme": "Kanagawa Wave",
@@ -20,5 +25,16 @@
         "upload": "*/15 * * * *"
     },
     "go.toolsManagement.autoUpdate": true,
+    "go.buildTags": "gatewayAPIConformance,gatewayAPIConformanceMerged,knativeConformance",
+    "gopls": {
+        "build.buildFlags": [
+            "-tags=gatewayAPIConformance,gatewayAPIConformanceMerged,knativeConformance"
+        ]
+    },
     "claudeCode.useTerminal": true,
+    "vim.useSystemClipboard": true,
+    "window.restoreWindows": "all",
+    "window.title": "${activeRepositoryBranchName} · ${rootName}",
+    "git.detectWorktrees": true,
+    "git.autofetch": true
 }
