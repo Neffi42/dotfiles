@@ -18,6 +18,10 @@ enabled:
     uuid: 2061917f-f76a-458a-8da9-f162de22b97e
   - id: sst-dev.opencode
     uuid: 90e5fe3f-5625-4338-82e4-0ca57e7d0af9
+  - id: tamasfe.even-better-toml
+    uuid: b2215d5f-675e-4a2b-b6ac-1ca737518b78
+  - id: tombi-toml.tombi
+    uuid: bb77ad7f-cbc2-4e7a-8793-aa8f16a4ff2f
   - id: vscodevim.vim
     uuid: d96e79c6-8b25-4be3-8545-0e0ecefcae03
   - id: zokugun.cron-tasks

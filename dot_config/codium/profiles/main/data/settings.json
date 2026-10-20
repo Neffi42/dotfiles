@@ -1,7 +1,4 @@
 {
-    "extensions.experimental.affinity": {
-        "asvetliakov.vscode-neovim": 1
-    },
     "workbench.startupEditor": "none",
     "syncSettings.additionalFiles": [],
     "syncSettings.resources": [
@@ -25,16 +22,32 @@
         "upload": "*/15 * * * *"
     },
     "go.toolsManagement.autoUpdate": true,
+    "go.alternateTools": {
+        "gopls": "~/.local/share/mise/shims/gopls",
+        "dlv": "~/.local/share/mise/shims/dlv",
+        "golangci-lint-v2": "~/.local/share/go/bin/golangci-lint"
+    },
+    "tombi.path": "~/.local/share/mise/shims/tombi",
+    // ===== BEGIN traefik =====
     "go.buildTags": "gatewayAPIConformance,gatewayAPIConformanceMerged,knativeConformance",
+    "go.lintTool": "golangci-lint-v2",
+    "go.lintOnSave": "package",
     "gopls": {
         "build.buildFlags": [
             "-tags=gatewayAPIConformance,gatewayAPIConformanceMerged,knativeConformance"
-        ]
+        ],
+        "build.directoryFilters": ["-**/node_modules", "-webui"],
+        "formatting.gofumpt": true
     },
+    "files.watcherExclude": {
+        "**/webui/node_modules/**": true
+    },
+    // ===== END traefik =====
     "claudeCode.useTerminal": true,
     "vim.useSystemClipboard": true,
     "window.restoreWindows": "all",
     "window.title": "${activeRepositoryBranchName} · ${rootName}",
     "git.detectWorktrees": true,
-    "git.autofetch": true
+    "git.autofetch": true,
+    "claudeCode.hideOnboarding": true
 }
