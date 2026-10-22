@@ -23,6 +23,7 @@
         "upload": "*/15 * * * *"
     },
     "go.toolsManagement.autoUpdate": true,
+    "go.toolsEnvVars": { "GOMEMLIMIT": "3GiB" },
     "go.alternateTools": {
         "gopls": "~/.local/share/mise/shims/gopls",
         "dlv": "~/.local/share/mise/shims/dlv",

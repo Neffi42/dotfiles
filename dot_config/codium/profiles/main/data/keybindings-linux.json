@@ -62,5 +62,10 @@
     {
         "key": "ctrl+alt+m",
         "command": "workbench.action.toggleMaximizedPanel"
+    },
+    {
+        "key": "ctrl+p",
+        "command": "workbench.action.quickOpen",
+        "when": "editorTextFocus && vim.active && vim.mode == 'Normal'"
     }
 ]
