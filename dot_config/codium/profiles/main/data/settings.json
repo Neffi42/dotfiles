@@ -1,5 +1,6 @@
 {
     "workbench.startupEditor": "none",
+    "workbench.secondarySideBar.defaultVisibility": "hidden",
     "syncSettings.additionalFiles": [],
     "syncSettings.resources": [
         "extensions",
