@@ -4,5 +4,13 @@
     "lua-lsp@claude-plugins-official": true
   },
   "theme": "auto",
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "permissions": {
+    "deny": [
+      "Bash(*/home/neffi/Cloud*)",
+      "Bash(*~/Cloud*)",
+      "Edit(//home/neffi/Cloud/**)",
+      "Read(//home/neffi/Cloud/**)"
+    ]
+  }
 }
