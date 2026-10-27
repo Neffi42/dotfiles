@@ -23,7 +23,9 @@
         "upload": "*/15 * * * *"
     },
     "go.toolsManagement.autoUpdate": true,
-    "go.toolsEnvVars": { "GOMEMLIMIT": "3GiB" },
+    "go.toolsEnvVars": {
+        "GOMEMLIMIT": "3GiB"
+    },
     "go.alternateTools": {
         "gopls": "~/.local/share/mise/shims/gopls",
         "dlv": "~/.local/share/mise/shims/dlv",
@@ -38,7 +40,10 @@
         "build.buildFlags": [
             "-tags=gatewayAPIConformance,gatewayAPIConformanceMerged,knativeConformance"
         ],
-        "build.directoryFilters": ["-**/node_modules", "-webui"],
+        "build.directoryFilters": [
+            "-**/node_modules",
+            "-webui"
+        ],
         "formatting.gofumpt": true
     },
     "files.watcherExclude": {
@@ -53,5 +58,7 @@
     "gitlens.graph.details.location": "auto",
     "files.autoSave": "afterDelay",
     "claudeCode.focusView": false,
-    "claudeCode.preferredLocation": "sidebar"
+    "claudeCode.preferredLocation": "sidebar",
+    "workbench.experimental.modernUI": true,
+    "window.density.layout": "default"
 }
