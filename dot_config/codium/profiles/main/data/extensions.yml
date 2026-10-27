@@ -2,8 +2,6 @@ disabled: []
 enabled:
   - id: Anthropic.claude-code
     uuid: 3c13ae49-babe-45fe-8c48-5e45077a62bf
-  - id: eamodio.gitlens
-    uuid: 4de763bd-505d-4978-9575-2b7696ecf94e
   - id: golang.go
     uuid: d6f6cfea-4b6f-41f4-b571-6ad2ab7918da
   - id: jackiotyu.git-worktree-manager
@@ -24,5 +22,7 @@ enabled:
     uuid: bb77ad7f-cbc2-4e7a-8793-aa8f16a4ff2f
   - id: vscodevim.vim
     uuid: d96e79c6-8b25-4be3-8545-0e0ecefcae03
+  - id: weixu.wx-vsce-git-compare
+    uuid: 01a13dcf-5404-7375-98cc-a88828b9c892
   - id: zokugun.cron-tasks
     uuid: b7bbbbd5-7a39-4312-87aa-ef6a41de67fb
