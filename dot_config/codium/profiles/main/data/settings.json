@@ -44,12 +44,14 @@
     "files.watcherExclude": {
         "**/webui/node_modules/**": true
     },
-    // ===== END traefik =====
-    "claudeCode.useTerminal": true,
     "vim.useSystemClipboard": true,
     "window.restoreWindows": "all",
     "window.title": "${activeRepositoryBranchName} · ${rootName}",
     "git.detectWorktrees": true,
     "git.autofetch": true,
-    "claudeCode.hideOnboarding": true
+    "claudeCode.hideOnboarding": true,
+    "gitlens.graph.details.location": "auto",
+    "files.autoSave": "afterDelay",
+    "claudeCode.focusView": false,
+    "claudeCode.preferredLocation": "sidebar"
 }
