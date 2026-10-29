@@ -27,9 +27,11 @@ $k --file kwinrc --group Windows --key PerOutputVirtualDesktops true
 $k --file kwinrc --group Desktops --key Number 4
 $k --file kwinrc --group Desktops --key Rows 1
 $k --file kwinrc --group TabBox --key DesktopMode 0
+$k --file kwinrc --group ScreenEdges --key RemainActiveOnFullscreen true
 
 # Shortcuts
 $k --file kglobalshortcutsrc --group kwin --key 'Window Fullscreen' 'Meta+F,none,Make Window Fullscreen'
+$k --file kglobalshortcutsrc --group services --group org.kde.konsole.desktop --key _launch none
 
 # Default terminal
 $k --file kdeglobals --group General --key TerminalApplication '/usr/bin/ghostty --gtk-single-instance=true'
