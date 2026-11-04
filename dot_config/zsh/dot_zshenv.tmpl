@@ -69,5 +69,9 @@ fi
 
 # mise
 if command -v mise &>/dev/null; then
-	eval "$(mise activate zsh)"
+	if [[ -o interactive ]]; then
+		eval "$(mise activate zsh)"
+	else
+		eval "$(mise activate zsh --shims)"
+	fi
 fi
