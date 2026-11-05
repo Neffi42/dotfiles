@@ -11,7 +11,7 @@ vim.pack.add {
   'https://github.com/nvim-treesitter/nvim-treesitter',
   'https://github.com/rafamadriz/friendly-snippets',
   'https://github.com/budimanjojo/k8s-snippets',
-  'https://github.com/kdheepak/lazygit.nvim',
+  'https://github.com/folke/snacks.nvim',
   'https://github.com/lewis6991/gitsigns.nvim',
   'https://github.com/esmuellert/codediff.nvim',
   'https://github.com/coder/claudecode.nvim',
