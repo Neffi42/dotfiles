@@ -55,5 +55,6 @@ miniclue.setup {
     { mode = 'n', keys = '<leader>r', desc = 'Replace' },
     { mode = 'n', keys = '<leader>f', desc = 'Search ' },
     { mode = 'n', keys = '<leader>t', desc = 'Toggles' },
+    { mode = 'n', keys = '<leader>T', desc = 'Test' },
   },
 }

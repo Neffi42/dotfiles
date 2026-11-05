@@ -18,6 +18,9 @@ vim.pack.add {
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
   'https://github.com/carldaws/miser.nvim',
   'https://github.com/ibhagwan/fzf-lua',
+  'https://github.com/nvim-neotest/nvim-nio', -- Depedency to neotest
+  'https://github.com/nvim-neotest/neotest',
+  { src = 'https://github.com/fredrikaverpil/neotest-golang', version = vim.version.range '2.*' },
 }
 
 for _, file_path in ipairs(vim.api.nvim_get_runtime_file('lua/config/plugins/*.lua', true)) do
