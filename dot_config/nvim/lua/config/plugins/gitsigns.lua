@@ -6,6 +6,10 @@ require('gitsigns').setup {
     topdelete = { text = '‾' },
     changedelete = { text = '~' },
   },
+  -- VSCodium-like inline blame on the cursor line
+  current_line_blame = true,
+  current_line_blame_opts = { delay = 500, ignore_whitespace = true },
+  current_line_blame_formatter = '<summary>, <author> (<author_time:%R>)',
   on_attach = function(bufnr)
     local gitsigns = require 'gitsigns'
 
@@ -32,6 +36,7 @@ require('gitsigns').setup {
       gitsigns.blame_line { full = true }
     end, 'Blame line')
     map('n', '<leader>gt', gitsigns.toggle_current_line_blame, 'Toggle line blame')
+    map('n', '<leader>gB', gitsigns.blame, 'Blame file')
     map('n', '<leader>gd', gitsigns.diffthis, 'Diff this')
     map('n', '<leader>gD', function()
       gitsigns.diffthis '~'

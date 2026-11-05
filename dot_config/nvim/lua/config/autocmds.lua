@@ -19,6 +19,39 @@ vim.api.nvim_create_autocmd('BufReadPost', {
   end,
 })
 
+vim.api.nvim_create_autocmd({ 'FocusLost', 'BufLeave', 'WinLeave' }, {
+  desc = 'Auto-save on focus change, like VSCode files.autoSave = onFocusChange',
+  -- Without nested, BufWritePre/Post (format on save, gitsigns) don't fire
+  nested = true,
+  callback = function(args)
+    local bufs = args.event == 'FocusLost' and vim.api.nvim_list_bufs() or { args.buf }
+    for _, buf in ipairs(bufs) do
+      local bo = vim.bo[buf]
+      -- Real files only: claudecode's proposed-diff buffer is acwrite, writing it accepts the diff
+      if
+        bo.modified
+        and bo.buftype == ''
+        and bo.modifiable
+        and not bo.readonly
+        and vim.api.nvim_buf_get_name(buf) ~= ''
+      then
+        vim.api.nvim_buf_call(buf, function()
+          vim.cmd 'silent! update'
+        end)
+      end
+    end
+  end,
+})
+
+vim.api.nvim_create_autocmd({ 'FocusGained', 'BufEnter', 'TermLeave', 'CursorHold' }, {
+  desc = 'Reload files changed on disk (e.g. by Claude)',
+  callback = function()
+    if vim.fn.getcmdwintype() == '' then
+      vim.cmd 'checktime'
+    end
+  end,
+})
+
 vim.api.nvim_create_autocmd('VimResized', {
   desc = 'Resize splits on window resize',
   callback = function()
