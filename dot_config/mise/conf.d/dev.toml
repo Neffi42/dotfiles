@@ -10,6 +10,8 @@ helm-ls = "latest"
 kubectx = "latest"
 kubens = "latest"
 node = "latest"
+# chromium-bidi moved into Chromium (2026), now published by Google's pipeline without npm provenance
+"npm:@mermaid-js/mermaid-cli" = { version = "latest", trust_policy_excludes = ["chromium-bidi"] }
 "npm:@vtsls/language-server" = "latest"
 "npm:yaml-language-server" = "latest"
 opentofu = "latest"
