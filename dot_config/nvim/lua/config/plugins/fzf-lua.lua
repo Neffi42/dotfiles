@@ -21,6 +21,35 @@ local function up_dir(_, o)
 end
 local up_dir_action = { fn = up_dir, reuse = true, header = false }
 
+-- <C-a> in the worktrees picker: create <repo>.worktrees/<branch> next to the main worktree.
+local function worktree_add(selected, o)
+  local branch = (selected[1] or o.last_query or ''):match '[^%*%+%s]+'
+  if not branch then
+    vim.notify('Branch name cannot be empty, use prompt for input.', vim.log.levels.WARN)
+    return
+  end
+  local cwd = o.cwd or vim.uv.cwd()
+  local git = function(args)
+    return vim.system(vim.list_extend({ 'git' }, args), { cwd = cwd, text = true }):wait()
+  end
+  -- Common dir is <main worktree>/.git, also when called from a linked worktree.
+  local common = git { 'rev-parse', '--path-format=absolute', '--git-common-dir' }
+  if common.code ~= 0 then
+    vim.notify('Not a git repository: ' .. cwd, vim.log.levels.ERROR)
+    return
+  end
+  local root = vim.fs.dirname(vim.trim(common.stdout))
+  local path = vim.fs.joinpath(vim.fs.dirname(root), vim.fs.basename(root) .. '.worktrees', branch)
+  local exists = git({ 'show-ref', '--verify', '--quiet', 'refs/heads/' .. branch }).code == 0
+  local res =
+    git(exists and { 'worktree', 'add', path, branch } or { 'worktree', 'add', '-b', branch, path })
+  if res.code ~= 0 then
+    vim.notify('git worktree add failed: ' .. vim.trim(res.stderr), vim.log.levels.ERROR)
+  else
+    vim.notify(("Created worktree '%s' at '%s'"):format(branch, path))
+  end
+end
+
 -- Core Pickers
 vim.keymap.set('n', '<leader>ff', function()
   fzf.files { cwd = project_root(), actions = { ['ctrl-g'] = up_dir_action } }
@@ -55,6 +84,18 @@ end, { desc = 'Config Files' })
 -- New: Git
 vim.keymap.set('n', '<leader>fs', fzf.git_status, { desc = 'Git Status' })
 vim.keymap.set('n', '<leader>fL', fzf.git_commits, { desc = 'Git Log (repo)' })
+vim.keymap.set('n', '<leader>gw', function()
+  fzf.git_worktrees {
+    actions = {
+      ['ctrl-a'] = { fn = worktree_add, field_index = '{q}', reload = true },
+      -- Open in a new tab with a tab-local cwd.
+      ['ctrl-t'] = function(selected, o)
+        vim.cmd.tabnew()
+        fzf.actions.git_worktree_cd(selected, vim.tbl_extend('force', o, { scope = 'tab' }))
+      end,
+    },
+  }
+end, { desc = 'Git Worktrees' })
 
 -- New: resume the last picker with its query/selection intact
 vim.keymap.set('n', '<leader>fr', fzf.resume, { desc = 'Resume Last Picker' })
