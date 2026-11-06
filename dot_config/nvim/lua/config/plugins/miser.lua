@@ -10,7 +10,21 @@ require('miser').setup {
         filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
       },
     },
-    ['go'] = { formatter = { cmd = { 'gofmt', '-w' }, filetypes = { 'go' } } },
+    ['gofumpt'] = { formatter = { cmd = { 'gofumpt', '-w' }, filetypes = { 'go' } } },
+    ['go:golang.org/x/tools/gopls'] = {
+      lsp = 'gopls',
+      config = {
+        cmd_env = { GOMEMLIMIT = '3GiB' },
+        settings = {
+          gopls = {
+            buildFlags = {
+              '-tags=gatewayAPIConformance,gatewayAPIConformanceMerged,knativeConformance',
+            },
+            directoryFilters = { '-**/node_modules', '-webui' },
+          },
+        },
+      },
+    },
     ['helm-ls'] = { lsp = 'helm_ls' },
     ['oxfmt'] = {
       formatter = {
