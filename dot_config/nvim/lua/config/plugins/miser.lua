@@ -44,7 +44,11 @@ require('miser').setup {
   },
 }
 
-vim.keymap.set('n', '<leader>bf', '<Cmd>Miser format<CR>', { desc = 'Format buffer' })
+vim.keymap.set('n', '<leader>bf', function()
+  -- Miser formats the file on disk: write pending changes first
+  vim.cmd 'silent! update'
+  vim.cmd 'Miser format'
+end, { desc = 'Format buffer' })
 vim.keymap.set('n', '<leader>tf', function()
   local miser = require('miser')
   miser.opts.auto_format = not miser.opts.auto_format
