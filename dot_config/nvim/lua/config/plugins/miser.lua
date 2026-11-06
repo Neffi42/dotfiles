@@ -10,6 +10,7 @@ require('miser').setup {
         filetypes = { 'c', 'cpp', 'objc', 'objcpp', 'cuda' },
       },
     },
+    ['go'] = { formatter = { cmd = { 'gofmt', '-w' }, filetypes = { 'go' } } },
     ['helm-ls'] = { lsp = 'helm_ls' },
     ['oxfmt'] = {
       formatter = {
