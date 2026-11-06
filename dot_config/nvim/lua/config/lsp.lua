@@ -122,6 +122,37 @@ vim.keymap.set('n', 'grh', vim.lsp.buf.hover, { desc = 'LSP Hover' })
 vim.keymap.set('n', '<X1Mouse>', '<C-o>', { desc = 'Jump back' })
 vim.keymap.set('n', '<X2Mouse>', '<C-i>', { desc = 'Jump forward' })
 
+-- Workspace edits ------------------------------------------------------
+
+-- Save files touched by a multi-file workspace edit (rename, code actions, server
+-- workspace/applyEdit) instead of leaving them modified in background buffers.
+-- Single-file edits stay unsaved, like any other edit.
+local apply_workspace_edit = vim.lsp.util.apply_workspace_edit
+---@diagnostic disable-next-line: duplicate-set-field
+vim.lsp.util.apply_workspace_edit = function(workspace_edit, position_encoding)
+  apply_workspace_edit(workspace_edit, position_encoding)
+  local uris = {}
+  for _, change in ipairs(workspace_edit.documentChanges or {}) do
+    if change.textDocument then
+      uris[change.textDocument.uri] = true
+    end
+  end
+  for uri in pairs(workspace_edit.changes or {}) do
+    uris[uri] = true
+  end
+  if vim.tbl_count(uris) < 2 then
+    return
+  end
+  for uri in pairs(uris) do
+    local buf = vim.fn.bufnr(vim.uri_to_fname(uri))
+    if buf ~= -1 and vim.bo[buf].modified then
+      vim.api.nvim_buf_call(buf, function()
+        vim.cmd 'silent! update'
+      end)
+    end
+  end
+end
+
 -- Occurrence highlight -------------------------------------------------
 
 vim.api.nvim_create_autocmd('LspAttach', {
