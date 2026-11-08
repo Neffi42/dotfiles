@@ -4,6 +4,8 @@ After=network-online.target
 Wants=network-online.target
 
 [Service]
+ExecStartPre=/bin/sh -c 'until getent hosts cloud.neffi.fr >/dev/null; do sleep 2; done'
+TimeoutStartSec=60
 Type=oneshot
 ExecStart=/usr/bin/rclone bisync fb-quantum: /home/neffi/Cloud --resilient --size-only --filter-from /home/neffi/.config/rclone/filter-junk.txt
 StandardOutput=journal
