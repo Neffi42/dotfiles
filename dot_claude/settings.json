@@ -5,8 +5,7 @@
       "Bash(*~/Cloud*)",
       "Edit(//home/neffi/Cloud/**)",
       "Read(//home/neffi/Cloud/**)",
-      "Edit(//home/neffi/.kube/config)",
-      "Write(//home/neffi/.kube/config)"
+      "Edit(//home/neffi/.kube/config)"
     ]
   },
   "sandbox": {
