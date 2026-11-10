@@ -1,0 +1,9 @@
+[
+  {
+    "context": "VimControl && !menu",
+    "bindings": {
+      "ctrl-b": "workspace::ToggleLeftDock",
+      "ctrl-j": "workspace::ToggleBottomDock"
+    }
+  }
+]

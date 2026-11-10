@@ -1,0 +1,96 @@
+// Zed settings
+//
+// For information on how to configure Zed, see the Zed
+// documentation: https://zed.dev/docs/configuring-zed
+//
+// To see all of Zed's default settings without changing your
+// custom settings, run `zed: open default settings` from the
+// command palette (cmd-shift-p / ctrl-shift-p)
+{
+  "agent": {
+    "favorite_models": [],
+    "model_parameters": [],
+    "thinking_display": "always_collapsed"
+  },
+  "vim": {
+    "use_system_clipboard": "always"
+  },
+  "diff_view_style": "unified",
+  "vim_mode": true,
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false
+  },
+  "title_bar": {
+    "show_sign_in": false,
+    "show_onboarding_banner": false
+  },
+  "git": {
+    "inline_blame": {
+      "enabled": true,
+      "location": "status_bar"
+    }
+  },
+  "minimap": {
+    "show": "always"
+  },
+  "window_title_format": "${branch} · ${projectName}",
+  "autosave": "on_focus_change",
+  "ensure_final_newline_on_save": true,
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "model": "claude-mythos-5-2"
+      },
+      "type": "registry"
+    }
+  },
+  "ui_font_size": 16,
+  "buffer_font_size": 15,
+  "theme": {
+    "mode": "system",
+    "light": "Kanagawa Lotus",
+    "dark": "Kanagawa Wave",
+  },
+  "inlay_hints": {
+    "enabled": true
+  },
+  "code_lens": "menu",
+  "auto_install_extensions": {
+    "kanagawa-themes": true,
+    "golangci-lint": true
+  },
+  "lsp": {
+    "gopls": {
+      "binary": {
+        "env": {
+          "GOMEMLIMIT": "3GiB"
+        }
+      },
+      "initialization_options": {
+        "buildFlags": [
+          "-tags=gatewayAPIConformance,gatewayAPIConformanceMerged,knativeConformance"
+        ],
+        "directoryFilters": ["-**/node_modules", "-webui"],
+        "gofumpt": true
+      }
+    },
+    "golangci-lint": {
+      "initialization_options": {
+        "command": [
+          "golangci-lint",
+          "run",
+          "--output.json.path",
+          "stdout",
+          "--show-stats=false",
+          "--output.text.path="
+        ]
+      }
+    }
+  },
+  "languages": {
+    "Go": {
+      "language_servers": ["gopls", "golangci-lint"]
+    }
+  },
+}
