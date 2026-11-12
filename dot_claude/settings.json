@@ -8,38 +8,13 @@
       "Edit(//home/neffi/.kube/config)"
     ]
   },
+  "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true,
+    "lua-lsp@claude-plugins-official": true
+  },
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
-    "excludedCommands": [
-      "docker *",
-      "podman *",
-      "kind *",
-      "kubectl *",
-      "go test ./integration *",
-      "make test",
-      "make test-integration",
-      "make test-gateway-api-conformance",
-      "make test-gateway-api-conformance-merged",
-      "make build-image",
-      "make build-image-dirty",
-      "make generate-webui",
-      "make test-ui-unit",
-      "ping *",
-      "dig *"
-    ],
-    "filesystem": {
-      "allowWrite": [
-        "~/go",
-        "~/.cache/go-build",
-        "~/.cache/golangci-lint",
-        "~/.cache/helm",
-        "~/.local/share/mise",
-        "~/.kube/cache"
-      ],
-      "denyWrite": ["~/.kube/config"],
-      "denyRead": ["~/Cloud"]
-    },
     "network": {
       "allowedDomains": [
         "github.com",
@@ -56,11 +31,40 @@
         "*.neffi.fr",
         "oliver"
       ]
-    }
-  },
-  "enabledPlugins": {
-    "gopls-lsp@claude-plugins-official": true,
-    "lua-lsp@claude-plugins-official": true
+    },
+    "filesystem": {
+      "allowWrite": [
+        "~/go",
+        "~/.cache/go-build",
+        "~/.cache/golangci-lint",
+        "~/.cache/helm",
+        "~/.local/share/mise",
+        "~/.kube/cache"
+      ],
+      "denyWrite": [
+        "~/.kube/config"
+      ],
+      "denyRead": [
+        "~/Cloud"
+      ]
+    },
+    "excludedCommands": [
+      "docker *",
+      "podman *",
+      "kind *",
+      "kubectl *",
+      "go test ./integration *",
+      "make test",
+      "make test-integration",
+      "make test-gateway-api-conformance",
+      "make test-gateway-api-conformance-merged",
+      "make build-image",
+      "make build-image-dirty",
+      "make generate-webui",
+      "make test-ui-unit",
+      "ping *",
+      "dig *"
+    ]
   },
   "modelSettings": {
     "claude-opus-5-5": {
@@ -68,5 +72,6 @@
     }
   },
   "theme": "auto",
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "model": "opus"
 }
