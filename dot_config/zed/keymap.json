@@ -5,5 +5,11 @@
       "ctrl-b": "workspace::ToggleLeftDock",
       "ctrl-j": "workspace::ToggleBottomDock"
     }
+  },
+  {
+    "context": "Workspace",
+    "bindings": {
+      "alt-c": ["task::Spawn", { "task_name": "claude", "reveal_target": "center" }]
+    }
   }
 ]
