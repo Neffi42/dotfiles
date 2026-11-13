@@ -63,7 +63,8 @@
       "make generate-webui",
       "make test-ui-unit",
       "ping *",
-      "dig *"
+      "dig *",
+      "gh *"
     ]
   },
   "modelSettings": {
