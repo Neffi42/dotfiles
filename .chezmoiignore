@@ -1,5 +1,6 @@
 README.md
 AGENTS.md
+NIX_MIGRATION.md
 
 {{- if ne .chezmoi.os "linux" }}
 .config/systemd/**
