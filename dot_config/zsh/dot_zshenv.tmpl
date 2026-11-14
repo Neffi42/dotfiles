@@ -67,8 +67,15 @@ if [[ -f "$HOME/.cargo/env" ]]; then
   source "$HOME/.cargo/env"
 fi
 
-# mise
-if command -v mise &>/dev/null; then
+# nix
+if [[ -e /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh ]]; then
+	source /nix/var/nix/profiles/default/etc/profile.d/nix-daemon.sh
+fi
+
+# Home Manager, mise as fallback until the first switch
+if [[ -e $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh ]]; then
+	source $HOME/.nix-profile/etc/profile.d/hm-session-vars.sh
+elif command -v mise &>/dev/null; then
 	if [[ -o interactive ]]; then
 		eval "$(mise activate zsh)"
 	else
