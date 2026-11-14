@@ -16,7 +16,7 @@ vim.pack.add {
   'https://github.com/esmuellert/codediff.nvim',
   'https://github.com/coder/claudecode.nvim',
   'https://github.com/MeanderingProgrammer/render-markdown.nvim',
-  'https://github.com/carldaws/miser.nvim',
+  'https://github.com/stevearc/conform.nvim',
   'https://github.com/ibhagwan/fzf-lua',
   'https://github.com/nvim-neotest/nvim-nio', -- Depedency to neotest
   'https://github.com/nvim-neotest/neotest',
