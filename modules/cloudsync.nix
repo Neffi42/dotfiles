@@ -1,0 +1,125 @@
+# rclone bisync of fb-quantum: <-> ~/Cloud every 5 minutes, as a systemd user timer (Linux) or a
+# launchd agent (darwin), with the same `cloudsync` command to drive it on both.
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+let
+  name = "rclone-bisync";
+  label = "org.nix-community.home.${name}";
+  darwinLog = "${config.home.homeDirectory}/Library/Logs/${name}.log";
+
+  waitForDns =
+    if pkgs.stdenv.hostPlatform.isDarwin then
+      "for _ in $(seq 30); do dscacheutil -q host -a name cloud.neffi.fr | grep -q ip_address && break; sleep 2; done"
+    else
+      "until ${pkgs.getent}/bin/getent hosts cloud.neffi.fr >/dev/null; do sleep 2; done";
+
+  bisync = pkgs.writeShellScript name ''
+    ${waitForDns}
+    exec ${pkgs.rclone}/bin/rclone bisync fb-quantum: ${config.home.homeDirectory}/Cloud \
+      --resilient --size-only --filter-from ${config.xdg.configHome}/rclone/filter-junk.txt
+  '';
+
+  cloudsync = pkgs.writeShellApplication {
+    name = "cloudsync";
+    text = ''
+      usage() {
+        echo "usage: cloudsync status|logs [-f]|run|pause|resume" >&2
+        exit 2
+      }
+
+      ${
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          ''
+            target="gui/$(id -u)/${label}"
+            plist="$HOME/Library/LaunchAgents/${label}.plist"
+            case "''${1:-status}" in
+            status)
+              if launchctl print "$target" >/dev/null 2>&1; then
+                launchctl print "$target" | grep -E '^\s*(state|last exit code|run interval) ='
+              else
+                echo "paused (agent not loaded)"
+              fi
+              if [[ -f ${darwinLog} ]]; then
+                echo "last output: $(stat -f '%Sm' ${darwinLog})"
+              fi
+              ;;
+            logs)
+              if [[ ''${2:-} == -f ]]; then tail -f ${darwinLog}; else tail -n 50 ${darwinLog}; fi
+              ;;
+            run) launchctl kickstart "$target" ;;
+            pause) launchctl bootout "$target" ;;
+            resume) launchctl bootstrap "gui/$(id -u)" "$plist" ;;
+            *) usage ;;
+            esac
+          ''
+        else
+          ''
+            case "''${1:-status}" in
+            status)
+              systemctl --user list-timers ${name}.timer --all --no-pager
+              echo
+              systemctl --user status ${name}.service --no-pager --lines=0 || true
+              ;;
+            logs)
+              if [[ ''${2:-} == -f ]]; then
+                journalctl --user -u ${name}.service -f
+              else
+                journalctl --user -u ${name}.service -n 50 --no-pager
+              fi
+              ;;
+            run) systemctl --user start ${name}.service ;;
+            pause) systemctl --user stop ${name}.timer ;;
+            resume) systemctl --user start ${name}.timer ;;
+            *) usage ;;
+            esac
+          ''
+      }
+    '';
+  };
+in
+{
+  home.packages = [
+    cloudsync
+    pkgs.rclone
+  ];
+
+  xdg.configFile."rclone/filter-junk.txt".source = ../config/rclone/filter-junk.txt;
+
+  systemd.user = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    services.${name} = {
+      Unit = {
+        Description = "rclone bisync fb-quantum";
+        After = [ "network-online.target" ];
+        Wants = [ "network-online.target" ];
+      };
+      Service = {
+        Type = "oneshot";
+        TimeoutStartSec = 60;
+        ExecStart = "${bisync}";
+      };
+    };
+    timers.${name} = {
+      Unit.Description = "rclone bisync every 5 minutes";
+      Timer = {
+        OnBootSec = "30";
+        OnUnitActiveSec = "5min";
+      };
+      Install.WantedBy = [ "timers.target" ];
+    };
+  };
+
+  launchd.agents.${name} = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
+    enable = true;
+    config = {
+      ProgramArguments = [ "${bisync}" ];
+      StartInterval = 300;
+      RunAtLoad = true;
+      StandardOutPath = darwinLog;
+      StandardErrorPath = darwinLog;
+    };
+  };
+}

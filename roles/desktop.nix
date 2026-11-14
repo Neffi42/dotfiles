@@ -1,0 +1,113 @@
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
+let
+  link = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/${path}";
+in
+{
+  imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
+
+  home.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+  fonts.fontconfig.enable = pkgs.stdenv.hostPlatform.isLinux;
+
+  # GUI apps come from the distro (Linux) or Homebrew casks (darwin): config only
+  programs.ghostty = {
+    enable = true;
+    package = null;
+    installBatSyntax = false;
+    systemd.enable = false;
+    settings = {
+      clipboard-read = "allow";
+      shell-integration-features = "sudo,ssh-env";
+      mouse-hide-while-typing = true;
+      theme = "dark:Kanagawa Wave,light:Kanagawa Lotus";
+      bold-color = "bright";
+      window-width = 140;
+      window-height = 40;
+      keybind = [
+        # Tabs (tmux "windows")
+        "ctrl+a>c=new_tab"
+        "ctrl+a>n=next_tab"
+        "ctrl+a>p=previous_tab"
+        "ctrl+a>x=close_surface"
+        # Splits (tmux "panes")
+        "ctrl+a>v=new_split:right"
+        "ctrl+a>s=new_split:down"
+        # Focus pane, vim-style
+        "ctrl+a>h=goto_split:left"
+        "ctrl+a>j=goto_split:down"
+        "ctrl+a>k=goto_split:up"
+        "ctrl+a>l=goto_split:right"
+        # Focus pane, arrow keys
+        "ctrl+a>left=goto_split:left"
+        "ctrl+a>down=goto_split:down"
+        "ctrl+a>up=goto_split:up"
+        "ctrl+a>right=goto_split:right"
+        # Resize pane, Shift + vim direction (10-cell steps)
+        "ctrl+a>shift+h=resize_split:left,10"
+        "ctrl+a>shift+j=resize_split:down,10"
+        "ctrl+a>shift+k=resize_split:up,10"
+        "ctrl+a>shift+l=resize_split:right,10"
+        # Unbound defaults
+        "ctrl+enter=unbind"
+      ];
+    }
+    // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
+      macos-option-as-alt = "left";
+      window-colorspace = "display-p3";
+      font-thicken = true;
+    };
+  };
+
+  # Zed rewrites its files by atomic rename: link the whole directory, not single files
+  xdg.configFile."zed".source = link "config/zed";
+  # Written by the Codium sync-settings extension
+  xdg.configFile."codium/profiles/main".source = link "config/codium/profiles/main";
+
+  programs.plasma = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    enable = true;
+    workspace.lookAndFeel = "org.kde.breezedark.desktop";
+    input.keyboard = {
+      repeatDelay = 200;
+      repeatRate = 50;
+    };
+    shortcuts = {
+      kwin."Window Fullscreen" = "Meta+F";
+      "services/org.kde.konsole.desktop"."_launch" = "none";
+    };
+    configFile = {
+      kwinrc = {
+        NightColor = {
+          Active = true;
+          NightTemperature = 3700;
+        };
+        Windows.PerOutputVirtualDesktops = true;
+        Desktops = {
+          Number = 4;
+          Rows = 1;
+        };
+        TabBox.DesktopMode = 0;
+        ScreenEdges.RemainActiveOnFullscreen = true;
+      };
+      kdeglobals.General = {
+        TerminalApplication = "/usr/bin/ghostty --gtk-single-instance=true";
+        TerminalService = "com.mitchellh.ghostty.desktop";
+      };
+      plasma-localerc.Formats = {
+        LANG = "en_US.UTF-8";
+      }
+      // lib.genAttrs (map (c: "LC_${c}") [
+        "ADDRESS"
+        "MEASUREMENT"
+        "MONETARY"
+        "PAPER"
+        "TELEPHONE"
+        "TIME"
+      ]) (_: "fr_FR.UTF-8");
+    };
+  };
+}

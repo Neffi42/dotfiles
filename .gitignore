@@ -1,1 +1,4 @@
 *.bak
+result
+result-*
+config/nvim/nvim-pack-lock.json
