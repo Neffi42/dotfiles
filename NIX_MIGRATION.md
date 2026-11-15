@@ -72,14 +72,16 @@ config/    nvim/ zed/ claude/ codium/ (out-of-store) + static files
 
 ## Migration
 
-1. numeroter-arch
+1. numeroter-arch (done)
    - Phase A: Nix + Home Manager with packages only; chezmoi still owns dotfiles; mise activation removed from zsh when nix is present. Validate toolset, `GOTOOLCHAIN`, nvim LSPs and conform on real work.
    - Phase B: HM takes over dotfiles (`-b backup` to surface collisions), `chezmoi purge`, rewrite README + AGENTS.md, merge `nix` into `main`.
-2. fedora-traefik-labs
-3. nyx (`system.defaults` refined later on the machine)
-4. oliver, then raspberrypi
+2. oliver (done), then raspberrypi (done)
+3. fedora-traefik-labs (done)
+4. nyx (`system.defaults` refined later on the machine)
 
-Per-machine cleanup after switching: `mise implode`, remove `~/.local/share/chezmoi`, `~/.config/chezmoi`, antidote data, `~/.tmux/plugins`.
+Order changed during the migration: servers before fedora-traefik-labs and nyx.
+
+Per-machine cleanup after switching: `mise implode` (leaves `~/.config/mise`, remove it by hand), remove `~/.local/share/chezmoi`, `~/.config/chezmoi`, `~/.local/bin/chezmoi`, antidote data, `~/.tmux/plugins`, the HM `*.backup` files.
 
 ## To verify during implementation
 
