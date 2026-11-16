@@ -8,9 +8,20 @@
       "Edit(//home/neffi/.kube/config)"
     ]
   },
+  "model": "opus",
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
-    "lua-lsp@claude-plugins-official": true
+    "lua-lsp@claude-plugins-official": true,
+    "traefik-hub-expert@traefiklabs-marketplace": true,
+    "traefik-reference@traefiklabs-marketplace": true
+  },
+  "extraKnownMarketplaces": {
+    "traefiklabs-marketplace": {
+      "source": {
+        "source": "github",
+        "repo": "traefik/ai"
+      }
+    }
   },
   "sandbox": {
     "enabled": true,
@@ -72,6 +83,5 @@
     }
   },
   "theme": "auto",
-  "editorMode": "vim",
-  "model": "opus"
+  "editorMode": "vim"
 }
