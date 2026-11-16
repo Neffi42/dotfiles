@@ -33,7 +33,11 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 - Match the surrounding codebase: reuse the patterns of sibling code (e.g. how other getters/informers are wired) before inventing a new shape. Point out when you deviate and why.
 - Tests: check for existing tests covering the same function before adding new ones. Put cases in the existing table test for the function under test rather than a new test function. Keep each case focused on the behavior under test, no unrelated fields or setup.
 - Don't overtest: test the behavior thoroughly (normal paths, error paths, realistic edge cases), but don't extrapolate into far-fetched edge cases.
-- Code comments: terse, house style of the file.
+- Code comments: default to none. Write one only when the code can't say it itself: a non-obvious why, a workaround (with its link), an invariant, a surprising behavior.
+  - Never: restating what the code does, narrating the change ("now uses X", "added for Y"), section banners, commented-out code.
+  - Doc comments: only where the linter or the file's convention requires them (e.g. Go exported identifiers), one line.
+  - When a comment is warranted: one line, house style of the file.
+  - Don't remove or rewrite existing comments unless the code they describe changes.
 - Don't add dependencies that aren't strictly required. List optional extras as knobs.
 
 ## Engineering judgment
