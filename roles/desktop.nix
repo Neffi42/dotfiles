@@ -7,12 +7,52 @@
 }:
 let
   link = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/${path}";
+
+  # Zed doesn't record UI-installed extensions in settings: add them to auto_install_extensions
+  zed-ext-sync = pkgs.writeShellApplication {
+    name = "zed-ext-sync";
+    runtimeInputs = [
+      pkgs.gnused
+      pkgs.gnugrep
+    ];
+    text = ''
+      settings=''${DOTFILES:-$HOME/dotfiles}/config/zed/settings.json
+      installed=${
+        if pkgs.stdenv.hostPlatform.isDarwin then
+          ''"$HOME/Library/Application Support/Zed/extensions/installed"''
+        else
+          ''"''${XDG_DATA_HOME:-$HOME/.local/share}/zed/extensions/installed"''
+      }
+      [[ -d $installed ]] || exit 0
+
+      # Listed ids, true or false: a false entry means unwanted, never re-add it
+      listed=$(sed -n '/"auto_install_extensions": {/,/}/s/^ *"\([^"]*\)": *\(true\|false\).*/\1/p' "$settings")
+
+      for dir in "$installed"/*/; do
+        ext=$(basename "$dir")
+        grep -qxF "$ext" <<<"$listed" && continue
+        sed -i "/\"auto_install_extensions\": {/a\\    \"$ext\": true," "$settings"
+        echo "zed-ext-sync: added $ext"
+      done
+    '';
+  };
 in
 {
   imports = [ inputs.plasma-manager.homeModules.plasma-manager ];
 
-  home.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
+  home.packages = [
+    pkgs.nerd-fonts.jetbrains-mono
+    zed-ext-sync
+  ];
   fonts.fontconfig.enable = pkgs.stdenv.hostPlatform.isLinux;
+
+  # Once per boot, like the old `chezmoi re-add` hook
+  programs.zsh.initContent = ''
+    if [[ ! -f /tmp/zed-ext-sync-$USER ]]; then
+    	touch /tmp/zed-ext-sync-$USER
+    	zed-ext-sync &>/dev/null &!
+    fi
+  '';
 
   # GUI apps come from the distro (Linux) or Homebrew casks (darwin): config only
   programs.ghostty = {
