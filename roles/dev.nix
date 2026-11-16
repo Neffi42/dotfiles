@@ -1,6 +1,16 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
   link = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/${path}";
+  # One link per skill directory, so new skills only need a git add and a switch
+  skills = lib.mapAttrs' (
+    name: _:
+    lib.nameValuePair ".claude/skills/${name}" { source = link "config/claude/skills/${name}"; }
+  ) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../config/claude/skills));
 in
 {
   home.packages = with pkgs; [
@@ -52,6 +62,6 @@ in
   home.file = {
     ".claude/CLAUDE.md".source = link "config/claude/CLAUDE.md";
     ".claude/settings.json".source = link "config/claude/settings.json";
-    ".claude/skills/brainstorm".source = link "config/claude/skills/brainstorm";
-  };
+  }
+  // skills;
 }
