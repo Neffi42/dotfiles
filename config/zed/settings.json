@@ -70,6 +70,7 @@
   },
   "code_lens": "menu",
   "auto_install_extensions": {
+    "nix": true,
     "kanagawa-themes": true,
     "golangci-lint": true
   },
