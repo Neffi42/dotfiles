@@ -78,7 +78,7 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
   - Short message, only the necessary explanations. Don't describe the implementation: the diff already shows it.
   - Don't overshare, especially nothing private (internal context, conversations, other work).
   - No questions to maintainers.
-  - No "Generated with Claude Code" line. Disclose AI assistance only as `Assisted-by: Claude` in the template's additional notes section (at the end of the description if the template has none).
+  - No "Generated with Claude Code" line.
 
 ## Tooling defaults
 
