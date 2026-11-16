@@ -27,6 +27,7 @@ in
       k9s
       kubectl
       lazygit
+      vim
       neovim
       tmux
       # nvim-treesitter compiles parsers with the tree-sitter CLI and the distro's C compiler
