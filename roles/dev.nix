@@ -18,6 +18,7 @@ in
     delve
     go
     gofumpt
+    golangci-lint
     gopls
     gotestsum
 
