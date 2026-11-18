@@ -68,8 +68,9 @@ in
   programs.nh = {
     enable = true;
     flake = dotfiles;
+    # On darwin, nix-darwin cleans all profiles (darwin/default.nix)
     clean = {
-      enable = true;
+      enable = pkgs.stdenv.hostPlatform.isLinux;
       dates = "weekly";
       extraArgs = "--keep 5 --keep-since 7d";
     };

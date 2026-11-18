@@ -12,6 +12,10 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     # zsh plugin sources not packaged in nixpkgs
     ohmyzsh = {
@@ -67,6 +71,17 @@
           host = "raspberrypi";
           roles = [ "base" ];
         };
+      };
+
+      darwinConfigurations.nyx = lib.mkDarwin {
+        system = "aarch64-darwin";
+        host = "nyx";
+        roles = [
+          "base"
+          "dev"
+          "desktop"
+          "work"
+        ];
       };
 
       formatter = forAllSystems (pkgs: pkgs.nixfmt-tree);
