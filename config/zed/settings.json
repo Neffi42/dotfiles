@@ -7,6 +7,10 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "terminal": {
+    "dock": "right"
+  },
+  "cli_default_open_behavior": "existing_window",
   "disable_ai": true,
   "edit_predictions": {
     "allow_data_collection": "no"
@@ -21,6 +25,8 @@
     "dock": "left"
   },
   "git_panel": {
+    "tree_view": true,
+    "sort_by": "path",
     "dock": "left"
   },
   "which_key": {
@@ -70,6 +76,8 @@
   },
   "code_lens": "menu",
   "auto_install_extensions": {
+    "json5": true,
+    "html": true,
     "nix": true,
     "kanagawa-themes": true,
     "golangci-lint": true
@@ -104,6 +112,10 @@
   },
   "languages": {
     "Go": {
+      "inlay_hints": {
+        "show_parameter_hints": true,
+        "show_type_hints": false
+      },
       "language_servers": ["gopls", "golangci-lint"]
     }
   },
