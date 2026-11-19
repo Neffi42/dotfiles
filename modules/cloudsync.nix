@@ -19,8 +19,9 @@ let
 
   bisync = pkgs.writeShellScript name ''
     ${waitForDns}
-    exec ${pkgs.rclone}/bin/rclone bisync fb-quantum: ${config.home.homeDirectory}/Cloud \
-      --resilient --size-only --filter-from ${config.xdg.configHome}/rclone/filter-junk.txt
+    ${pkgs.rclone}/bin/rclone bisync fb-quantum: ${config.home.homeDirectory}/Cloud \
+      --resilient --size-only --filter-from ${config.xdg.configHome}/rclone/filter-junk.txt || exit
+    echo "$(date '+%Y/%m/%d %H:%M:%S') NOTICE: Bisync successful"
   '';
 
   cloudsync = pkgs.writeShellApplication {
