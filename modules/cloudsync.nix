@@ -81,10 +81,28 @@ let
       }
     '';
   };
+
+  completion = pkgs.writeTextDir "share/zsh/site-functions/_cloudsync" ''
+    #compdef cloudsync
+    local -a cmds=(
+      'status:show the schedule and last run'
+      'logs:show the sync log'
+      'run:sync now'
+      'pause:stop the schedule'
+      'resume:restart the schedule'
+    )
+    local -a opts=('-f:follow the log')
+    if (( CURRENT == 2 )); then
+      _describe command cmds
+    elif (( CURRENT == 3 )) && [[ $words[2] == logs ]]; then
+      _describe option opts
+    fi
+  '';
 in
 {
   home.packages = [
     cloudsync
+    completion
     pkgs.rclone
   ];
 

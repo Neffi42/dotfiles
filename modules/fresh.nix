@@ -62,7 +62,15 @@ let
       fi
     '';
   };
+
+  completion = pkgs.writeTextDir "share/zsh/site-functions/_fresh" ''
+    #compdef fresh
+    _arguments '--bump[update flake inputs, then commit and push flake.lock]'
+  '';
 in
 {
-  home.packages = [ fresh ];
+  home.packages = [
+    fresh
+    completion
+  ];
 }
