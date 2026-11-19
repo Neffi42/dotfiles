@@ -83,6 +83,11 @@
       "effortLevel": "high"
     }
   },
+  "voice": {
+    "enabled": true,
+    "mode": "hold"
+  },
   "theme": "auto",
-  "editorMode": "vim"
+  "editorMode": "vim",
+  "voiceEnabled": true
 }
