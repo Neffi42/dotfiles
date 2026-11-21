@@ -64,7 +64,7 @@ in
       clipboard-read = "allow";
       shell-integration-features = "sudo,ssh-env";
       mouse-hide-while-typing = true;
-      theme = "dark:Kanagawa Wave,light:Kanagawa Lotus";
+      theme = "dark:Nord,light:Nord Light";
       bold-color = "bright";
       window-width = 140;
       window-height = 40;

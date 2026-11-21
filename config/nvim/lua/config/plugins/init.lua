@@ -1,6 +1,6 @@
 vim.pack.add {
   'https://github.com/nvim-mini/mini.nvim',
-  'https://github.com/rebelot/kanagawa.nvim',
+  'https://github.com/rmehri01/onenord.nvim',
   'https://github.com/f-person/auto-dark-mode.nvim',
   'https://github.com/NMAC427/guess-indent.nvim',
   'https://github.com/nvim-lua/plenary.nvim', -- Depedency to grug-far.nvim

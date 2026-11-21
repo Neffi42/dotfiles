@@ -1,3 +1,3 @@
-require('kanagawa').setup()
+require('onenord').setup()
 
-vim.cmd.colorscheme('kanagawa')
+vim.cmd.colorscheme('onenord')

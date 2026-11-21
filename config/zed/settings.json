@@ -68,8 +68,8 @@
   "buffer_font_size": 15,
   "theme": {
     "mode": "system",
-    "light": "Kanagawa Lotus",
-    "dark": "Kanagawa Wave",
+    "light": "Nord Light",
+    "dark": "Nord Dark",
   },
   "inlay_hints": {
     "enabled": true
@@ -77,9 +77,8 @@
   "code_lens": "menu",
   "auto_install_extensions": {
     "json5": true,
-    "html": true,
     "nix": true,
-    "kanagawa-themes": true,
+    "nord": true,
     "golangci-lint": true
   },
   "lsp": {
