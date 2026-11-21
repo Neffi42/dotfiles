@@ -58,6 +58,7 @@ in
       "$GOBIN"
       # cargo install
       "$HOME/.cargo/bin"
+      "$HOME/.opencode/bin"
     ];
   };
 

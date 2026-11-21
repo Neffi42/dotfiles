@@ -65,4 +65,6 @@ in
     ".claude/settings.json".source = link "config/claude/settings.json";
   }
   // skills;
+
+  xdg.configFile."opencode/cli.json".source = link "config/opencode/cli.json";
 }
