@@ -1,4 +1,7 @@
 { ... }:
 {
-  imports = [ ../modules/cloudsync.nix ];
+  imports = [
+    ../modules/cloudsync.nix
+    ../modules/flatpak.nix
+  ];
 }

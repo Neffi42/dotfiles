@@ -4,18 +4,18 @@ Guidance for AI coding agents (Claude Code, Cursor, Copilot, etc.) working in th
 
 ## What this is
 
-Personal dotfiles as a Nix flake, cloned at `~/dotfiles`. Home Manager (standalone) on Linux hosts, nix-darwin + Home Manager on macOS. Nix owns the user environment only (CLI tools, dotfiles, user services); the distro package manager owns the system, docker and GUI apps on Linux.
+Personal dotfiles as a Nix flake, cloned at `~/dotfiles`. Home Manager (standalone) on Linux hosts, nix-darwin + Home Manager on macOS. Nix owns the user environment only (CLI tools, dotfiles, user services); the distro package manager owns the system, docker and GUI apps on Linux, except Flathub apps declared with nix-flatpak (`modules/flatpak.nix`).
 
 Applying changes (`nh home switch`, `nh darwin switch`, `fresh`) changes the live environment: don't run it automatically, build instead.
 
 ## Layout
 
-- `flake.nix`: inputs (`nixpkgs-unstable`, `home-manager`, `plasma-manager`, `nix-darwin`, `ohmyzsh` and `zephyr` as non-flake zsh plugin sources) and one `homeConfigurations."neffi@<host>"` per Linux host, built by `lib.mkHome` from a list of roles; `darwinConfigurations.nyx` built by `lib.mkDarwin` (nix-darwin with the same roles as a Home Manager module).
+- `flake.nix`: inputs (`nixpkgs-unstable`, `home-manager`, `plasma-manager`, `nix-darwin`, `nix-flatpak`, `ohmyzsh` and `zephyr` as non-flake zsh plugin sources) and one `homeConfigurations."neffi@<host>"` per Linux host, built by `lib.mkHome` from a list of roles; `darwinConfigurations.nyx` built by `lib.mkDarwin` (nix-darwin with the same roles as a Home Manager module).
 - `lib/`: `mkHome` and `mkDarwin` helpers, `identity.nix` (git identity, SSH public key of each host).
 - `roles/`: `base.nix` (every host: zsh, git, tmux, nvim, k9s, btop, nh, core CLIs), `dev.nix` (languages, LSPs, formatters, direnv, Claude Code config), `desktop.nix` (font, ghostty config, zed, Codium, Plasma via plasma-manager), `work.nix` (Traefik specifics).
 - `hosts/<host>.nix`: per-machine quirks and optional modules.
 - `darwin/`: nix-darwin system config of nyx (Nix, `/etc` zsh, Touch ID sudo, `system.defaults`, Homebrew casks).
-- `modules/`: `fresh.nix` (update command), `cloudsync.nix` (rclone bisync as a systemd timer or launchd agent, plus the `cloudsync` CLI).
+- `modules/`: `fresh.nix` (update command), `cloudsync.nix` (rclone bisync as a systemd timer or launchd agent, plus the `cloudsync` CLI), `flatpak.nix` (Flathub apps via nix-flatpak, Linux desktop hosts).
 - `config/`: raw config files, referenced from the modules.
 
 ## How config files are deployed

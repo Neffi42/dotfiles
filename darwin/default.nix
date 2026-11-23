@@ -72,6 +72,7 @@ in
     onActivation.cleanup = "none";
     casks = [
       "ghostty"
+      "obsidian"
       "rectangle"
       "vscodium"
       "zed"

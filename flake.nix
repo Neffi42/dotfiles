@@ -16,6 +16,7 @@
       url = "github:nix-darwin/nix-darwin";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
     # zsh plugin sources not packaged in nixpkgs
     ohmyzsh = {

@@ -27,3 +27,7 @@
 
 # Linux
 - .directory
+
+# Obsidian UI state, rewritten on every pane/file switch
+- .obsidian/workspace.json
+- .obsidian/workspace-mobile.json
