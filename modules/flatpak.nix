@@ -14,6 +14,7 @@
       "com.discordapp.Discord"
       "com.spotify.Client"
       "com.vysp3r.ProtonPlus"
+      "it.mijorus.gearlever"
       "md.obsidian.Obsidian"
       "org.ferdium.Ferdium"
       "org.jellyfin.JellyfinDesktop"
