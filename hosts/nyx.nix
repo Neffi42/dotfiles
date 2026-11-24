@@ -1,7 +1,5 @@
 { config, lib, ... }:
 {
-  imports = [ ../modules/cloudsync.nix ];
-
   home.sessionVariables = {
     BROWSER = "open";
     HOMEBREW_NO_ANALYTICS = "1";

@@ -15,7 +15,7 @@ Applying changes (`nh home switch`, `nh darwin switch`, `fresh`) changes the liv
 - `roles/`: `base.nix` (every host: zsh, git, tmux, nvim, k9s, btop, nh, core CLIs), `dev.nix` (languages, LSPs, formatters, direnv, Claude Code config, `config/claude/CLAUDE.md` as global instructions of Claude Code and opencode), `desktop.nix` (font, ghostty config, zed, Codium, Plasma via plasma-manager), `work.nix` (Traefik specifics, `config/claude/traefik.md` added on top of the global instructions: `~/.claude/rules/` for Claude Code, `instructions` in `opencode.json` for opencode).
 - `hosts/<host>.nix`: per-machine quirks and optional modules.
 - `darwin/`: nix-darwin system config of nyx (Nix, `/etc` zsh, Touch ID sudo, `system.defaults`, Homebrew casks).
-- `modules/`: `fresh.nix` (update command), `cloudsync.nix` (rclone bisync as a systemd timer or launchd agent, plus the `cloudsync` CLI), `flatpak.nix` (Flathub apps via nix-flatpak, Linux desktop hosts).
+- `modules/`: `fresh.nix` (update command), `flatpak.nix` (Flathub apps via nix-flatpak, Linux desktop hosts).
 - `config/`: raw config files, referenced from the modules.
 
 ## How config files are deployed

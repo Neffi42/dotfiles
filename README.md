@@ -30,5 +30,4 @@ A new Linux host needs an entry in `flake.nix`, a `hosts/<hostname>.nix`, and it
 fresh          # pull, switch, upgrade distro packages (Homebrew on macOS) and flatpaks
 fresh --bump   # same, after updating flake.lock; commits and pushes the lock if the switch worked
 nh home switch # apply local changes to the repo (nh darwin switch on macOS)
-cloudsync status|logs [-f]|run|pause|resume   # rclone bisync job, same on Linux and macOS
 ```
