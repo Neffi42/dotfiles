@@ -73,6 +73,7 @@ in
     casks = [
       "ghostty"
       "obsidian"
+      "opencloud"
       "rectangle"
       "vscodium"
       "zed"
