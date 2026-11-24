@@ -66,5 +66,8 @@ in
   }
   // skills;
 
-  xdg.configFile."opencode/cli.json".source = link "config/opencode/cli.json";
+  xdg.configFile = {
+    "opencode/cli.json".source = link "config/opencode/cli.json";
+    "opencode/AGENTS.md".source = link "config/claude/CLAUDE.md";
+  };
 }

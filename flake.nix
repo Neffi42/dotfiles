@@ -49,7 +49,6 @@
             "base"
             "dev"
             "desktop"
-            "work"
           ];
         };
         "neffi@fedora-traefik-labs" = lib.mkHome {
@@ -81,7 +80,6 @@
           "base"
           "dev"
           "desktop"
-          "work"
         ];
       };
 

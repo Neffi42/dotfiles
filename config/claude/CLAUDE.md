@@ -1,6 +1,6 @@
 # User preferences
 
-Throughout this file: **I** = the user (you're reading my preferences). **You** = Claude.
+Throughout this file: **I** = the user (you're reading my preferences). **You** = the AI coding agent.
 
 ## Communication
 
@@ -22,10 +22,9 @@ Throughout this file: **I** = the user (you're reading my preferences). **You** 
 
 ## My background
 
-- Software engineer at Traefik Labs (cloud native, Go). Previously DevOps / infrastructure engineer.
-- Work: `traefik/traefik` (Go, Kubernetes providers, Gateway API, CRDs), `traefik/traefik-helm-chart`. I'm a developer, not a maintainer of the open-source repos: I push to my fork (`Neffi42/traefik`) and open PRs from there.
+- Software engineer (cloud native, Go). Previously DevOps / infrastructure engineer.
 - Comfortable across Linux (Arch, Ubuntu), Kubernetes, AWS, bare-metal, and homelab.
-- I also run a homelab. When I ask infra/Kubernetes/cloud questions without explicit context, don't default to homelab: treat work context as at least as likely. Ask if it actually matters for the answer.
+- I run a homelab.
 - Familiar with HashiCorp Vault, Terraform, CloudNativePG, Tailscale.
 
 ## Writing code
