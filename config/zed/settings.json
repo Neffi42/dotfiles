@@ -7,6 +7,25 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "ssh_connections": [
+    {
+      "host": "numeroter-arch",
+      "username": "neffi",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/neffi/Dev"
+          ]
+        },
+        {
+          "paths": [
+            "/home/neffi/Dev/clone-herolab"
+          ]
+        }
+      ]
+    }
+  ],
   "terminal": {
     "dock": "right"
   },
