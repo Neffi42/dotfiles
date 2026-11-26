@@ -95,6 +95,9 @@
   },
   "code_lens": "menu",
   "auto_install_extensions": {
+    "toml": true,
+    "dockerfile": true,
+    "html": true,
     "json5": true,
     "nix": true,
     "nord": true,
