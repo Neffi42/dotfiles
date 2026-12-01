@@ -22,6 +22,11 @@
           "paths": [
             "/home/neffi/Dev/clone-herolab"
           ]
+        },
+        {
+          "paths": [
+            "/home/neffi/Dev/homelab"
+          ]
         }
       ]
     }
