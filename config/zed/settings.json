@@ -87,8 +87,8 @@
   "buffer_font_size": 15,
   "theme": {
     "mode": "system",
-    "light": "Nord Light",
-    "dark": "Nord Dark",
+    "light": "One Light",
+    "dark": "One Dark",
   },
   "inlay_hints": {
     "enabled": true
@@ -100,7 +100,6 @@
     "html": true,
     "json5": true,
     "nix": true,
-    "nord": true,
     "golangci-lint": true
   },
   "lsp": {
