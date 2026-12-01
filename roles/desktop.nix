@@ -68,6 +68,7 @@ in
       bold-color = "bright";
       window-width = 140;
       window-height = 40;
+      bell-features = "attention,title";
       keybind = [
         # Tabs (tmux "windows")
         "ctrl+a>c=new_tab"
