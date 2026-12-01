@@ -90,5 +90,18 @@
   },
   "theme": "auto",
   "editorMode": "vim",
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "preferredNotifChannel": "terminal_bell",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '\\a' > /dev/tty 2>/dev/null || notify-send -a 'Claude Code' 'Done' \"$(basename \"$PWD\")\""
+          }
+        ]
+      }
+    ]
+  }
 }
