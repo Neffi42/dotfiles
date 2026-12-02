@@ -15,7 +15,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "printf '\\a' > /dev/tty 2>/dev/null || notify-send -a 'Claude Code' 'Done' \"$(basename \"$PWD\")\""
+            "command": "[ -n \"$SSH_CONNECTION\" ] && exit 0; printf '\\a' > /dev/tty 2>/dev/null || notify-send -a 'Claude Code' 'Done' \"$(basename \"$PWD\")\""
           }
         ]
       }
