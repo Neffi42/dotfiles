@@ -9,6 +9,18 @@
     ]
   },
   "model": "opus",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "printf '\\a' > /dev/tty 2>/dev/null || notify-send -a 'Claude Code' 'Done' \"$(basename \"$PWD\")\""
+          }
+        ]
+      }
+    ]
+  },
   "enabledPlugins": {
     "gopls-lsp@claude-plugins-official": true,
     "lua-lsp@claude-plugins-official": true,
@@ -90,18 +102,6 @@
   },
   "theme": "auto",
   "editorMode": "vim",
-  "voiceEnabled": true,
   "preferredNotifChannel": "terminal_bell",
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "printf '\\a' > /dev/tty 2>/dev/null || notify-send -a 'Claude Code' 'Done' \"$(basename \"$PWD\")\""
-          }
-        ]
-      }
-    ]
-  }
+  "voiceEnabled": true
 }
