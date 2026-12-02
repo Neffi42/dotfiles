@@ -64,6 +64,8 @@
     "thinking_display": "always_collapsed"
   },
   "vim": {
+    "use_smartcase_find": true,
+    "toggle_relative_line_numbers": true,
     "use_system_clipboard": "always"
   },
   "diff_view_style": "split",
