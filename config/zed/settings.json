@@ -68,7 +68,7 @@
     "toggle_relative_line_numbers": true,
     "use_system_clipboard": "always"
   },
-  "diff_view_style": "split",
+  "diff_view_style": "unified",
   "vim_mode": true,
   "telemetry": {
     "diagnostics": false,
