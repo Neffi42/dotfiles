@@ -26,7 +26,6 @@
     "lua-lsp@claude-plugins-official": true,
     "traefik-hub-expert@traefiklabs-marketplace": true,
     "traefik-reference@traefiklabs-marketplace": true,
-    "mattpocock-skills@claude-plugins-official": true,
     "rust-analyzer-lsp@claude-plugins-official": true
   },
   "extraKnownMarketplaces": {
