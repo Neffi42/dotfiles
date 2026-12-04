@@ -9,6 +9,7 @@ in
   users.users.${identity.user}.home = home;
   # nh darwin switch picks the configuration by hostname
   networking.hostName = "nyx";
+  networking.wakeOnLan.enable = true;
 
   nix.settings.experimental-features = [
     "nix-command"
