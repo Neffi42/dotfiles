@@ -1,10 +1,25 @@
-{ config, ... }:
+{ config, lib, ... }:
+let
+  link = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/${path}";
+in
 {
   programs.git.settings.url."git@github.com:traefik/".insteadOf = "https://github.com/traefik/";
 
   # Claude Code loads every ~/.claude/rules/*.md; opencode only through `instructions`
-  home.file.".claude/rules/traefik.md".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/config/claude/traefik.md";
+  home.file = {
+    ".claude/rules/traefik.md".source = link "config/claude/traefik.md";
+
+    # Personal subscription: second Claude Code config dir, without the Traefik rules
+    ".claude-perso/CLAUDE.md".source = link "config/claude/CLAUDE.md";
+    ".claude-perso/settings.json".source = link "config/claude/settings.json";
+  }
+  // lib.mapAttrs' (
+    name: _:
+    lib.nameValuePair ".claude-perso/skills/${name}" { source = link "config/claude/skills/${name}"; }
+  ) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../config/claude/skills));
+
+  programs.zsh.shellAliases.claude-perso = "CLAUDE_CONFIG_DIR=$HOME/.claude-perso claude";
+
   xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
     "$schema" = "https://opencode.ai/config.json";
     instructions = [ "~/.claude/rules/traefik.md" ];
