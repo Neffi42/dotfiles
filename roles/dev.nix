@@ -47,6 +47,9 @@ in
     opentofu
     tofu-ls
 
+    # Claude Code worktree hooks
+    jq
+
     # Formatters and LSPs
     mermaid-cli
     oxfmt
@@ -63,6 +66,7 @@ in
   home.file = {
     ".claude/CLAUDE.md".source = link "config/claude/CLAUDE.md";
     ".claude/settings.json".source = link "config/claude/settings.json";
+    ".claude/hooks".source = link "config/claude/hooks";
   }
   // skills;
 
