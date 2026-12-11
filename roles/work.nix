@@ -20,6 +20,17 @@ in
 
   programs.zsh.shellAliases.claude-perso = "CLAUDE_CONFIG_DIR=$HOME/.claude-perso claude";
 
+  # --user-data-dir, not XDG_CONFIG_HOME: the env var would leak into every tool the app spawns
+  xdg.desktopEntries.claude-perso = {
+    name = "Claude (perso)";
+    exec = "env CLAUDE_CONFIG_DIR=${config.home.homeDirectory}/.claude-perso claude-desktop --user-data-dir=${config.xdg.dataHome}/claude-perso %U";
+    icon = "com.anthropic.Claude";
+    categories = [
+      "Office"
+      "Development"
+    ];
+  };
+
   xdg.configFile."opencode/opencode.json".text = builtins.toJSON {
     "$schema" = "https://opencode.ai/config.json";
     instructions = [ "~/.claude/rules/traefik.md" ];
