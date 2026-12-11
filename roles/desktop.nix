@@ -153,10 +153,11 @@ in
   };
 
   # A switch swaps the ~/.nix-profile symlink, which KDE's directory watch misses: new desktop entries stay out of the launcher
+  # Activation PATH holds only nix tools: kbuildsycoca6 drops every entry whose TryExec is not on PATH (ghostty, nvim)
   home.activation.kbuildsycoca = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
     lib.hm.dag.entryAfter [ "installPackages" ] ''
       if [[ -x /usr/bin/kbuildsycoca6 ]]; then
-        run /usr/bin/kbuildsycoca6
+        PATH="${config.home.profileDirectory}/bin:/usr/local/bin:/usr/bin:$PATH" run /usr/bin/kbuildsycoca6
       fi
     ''
   );
