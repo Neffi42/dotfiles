@@ -151,4 +151,13 @@ in
       ]) (_: "fr_FR.UTF-8");
     };
   };
+
+  # A switch swaps the ~/.nix-profile symlink, which KDE's directory watch misses: new desktop entries stay out of the launcher
+  home.activation.kbuildsycoca = lib.mkIf pkgs.stdenv.hostPlatform.isLinux (
+    lib.hm.dag.entryAfter [ "installPackages" ] ''
+      if [[ -x /usr/bin/kbuildsycoca6 ]]; then
+        run /usr/bin/kbuildsycoca6
+      fi
+    ''
+  );
 }
