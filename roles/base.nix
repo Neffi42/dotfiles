@@ -77,6 +77,11 @@ in
     };
   };
 
+  # Missed runs fire at boot, before the session adds nix to the manager's PATH
+  systemd.user.services.nh-clean = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    Service.Environment = "PATH=/nix/var/nix/profiles/default/bin";
+  };
+
   # zsh -------------------------------------------------------------------
 
   programs.zsh = {
