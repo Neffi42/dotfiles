@@ -64,6 +64,7 @@ in
 
   programs.home-manager.enable = true;
   targets.genericLinux.enable = pkgs.stdenv.hostPlatform.isLinux;
+  targets.genericLinux.gpu.enable = false;
   xdg.enable = true;
 
   programs.nh = {
