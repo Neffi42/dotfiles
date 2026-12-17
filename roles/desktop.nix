@@ -93,6 +93,8 @@ in
         "ctrl+a>shift+j=resize_split:down,10"
         "ctrl+a>shift+k=resize_split:up,10"
         "ctrl+a>shift+l=resize_split:right,10"
+        # Send ^W to delete a word, like the Zed and Codium terminals
+        "ctrl+backspace=text:\\x17"
         # Unbound defaults
         "ctrl+enter=unbind"
       ];
