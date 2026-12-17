@@ -16,7 +16,7 @@ in
   home.packages = with pkgs; [
     # Go
     delve
-    go
+    go_latest
     gofumpt
     golangci-lint
     gopls
