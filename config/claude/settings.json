@@ -35,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "[ -n \"$SSH_CONNECTION\" ] && exit 0; printf '\\a' > /dev/tty 2>/dev/null || notify-send -a 'Claude Code' 'Done' \"$(basename \"$PWD\")\""
+            "command": "[ -n \"$SSH_CONNECTION\" ] && exit 0; case \"$CLAUDE_CODE_ENTRYPOINT\" in claude-desktop*) exit 0;; esac; printf '\\a' > /dev/tty 2>/dev/null || notify-send -a 'Claude Code' 'Done' \"$(basename \"$PWD\")\""
           }
         ]
       }
