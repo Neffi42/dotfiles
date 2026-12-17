@@ -62,6 +62,44 @@ in
     nix-direnv.enable = true;
   };
 
+  programs.tuicr = {
+    enable = true;
+    settings = {
+      theme_dark = "onedark";
+      # Only bundled light theme with OneHalfLight syntax colors; a local theme can't embed it
+      theme_light = "ayu-light";
+      comment_vim = true;
+      relative_line_numbers = true;
+      scroll_offset = 10;
+      no_update_check = true;
+      comment_types = [
+        {
+          id = "issue";
+          definition = "bug to fix: correctness, concurrency, security or compatibility";
+        }
+        {
+          id = "suggestion";
+          label = "design";
+          definition = "design change to consider";
+        }
+        {
+          id = "note";
+          label = "question";
+          definition = "ask for clarification";
+        }
+        {
+          id = "nit";
+          definition = "minor optional tweak";
+          color = "#d19a66";
+        }
+      ];
+      export = {
+        session_header = false;
+        code_context = true;
+      };
+    };
+  };
+
   # Claude Code writes its settings: live links into the repo
   home.file = {
     ".claude/CLAUDE.md".source = link "config/claude/CLAUDE.md";
