@@ -80,6 +80,7 @@ in
       comment_vim = true;
       relative_line_numbers = true;
       scroll_offset = 10;
+      wrap = true;
       no_update_check = true;
       comment_types = [
         {
