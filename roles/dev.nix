@@ -64,10 +64,6 @@ in
   programs.hex = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = true;
     autostart = true;
-    shortcut = "control+option+space";
-    settings = {
-      paste_last_hotkey = "control+option+v";
-    };
   };
 
   programs.direnv = {
@@ -124,5 +120,10 @@ in
   xdg.configFile = {
     "opencode/cli.json".source = link "config/opencode/cli.json";
     "opencode/AGENTS.md".source = link "config/claude/CLAUDE.md";
+  };
+
+  # Hex writes through the symlink, so edits from the app land in the repo
+  xdg.dataFile = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    "hex/settings.json".source = link "config/hex/settings.json";
   };
 }
