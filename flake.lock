@@ -1,5 +1,28 @@
 {
   "nodes": {
+    "hex": {
+      "inputs": {
+        "home-manager": [
+          "home-manager"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798535174,
+        "narHash": "sha256-IXhheAeC+Zpth9lzI74wap2qO3oxsXiHQVJ2w6xygB0=",
+        "owner": "anomalyco",
+        "repo": "hex",
+        "rev": "609addc08974e5477c9779bd948c7c7c24a38600",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "hex",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -113,6 +136,7 @@
     },
     "root": {
       "inputs": {
+        "hex": "hex",
         "home-manager": "home-manager",
         "nix-darwin": "nix-darwin",
         "nix-flatpak": "nix-flatpak",

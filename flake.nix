@@ -18,6 +18,12 @@
     };
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
 
+    hex = {
+      url = "github:anomalyco/hex";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
+
     # zsh plugin sources not packaged in nixpkgs
     ohmyzsh = {
       url = "github:ohmyzsh/ohmyzsh";

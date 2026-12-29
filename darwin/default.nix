@@ -72,6 +72,7 @@ in
     enable = true;
     onActivation.cleanup = "none";
     casks = [
+      "anomalyco/tap/hex"
       "ghostty"
       "obsidian"
       "opencloud"

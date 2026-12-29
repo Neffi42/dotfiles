@@ -1,5 +1,6 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   ...
@@ -13,6 +14,8 @@ let
   ) (lib.filterAttrs (_: type: type == "directory") (builtins.readDir ../config/claude/skills));
 in
 {
+  imports = [ inputs.hex.homeManagerModules.hex ];
+
   home.packages = with pkgs; [
     # Go
     delve
@@ -56,6 +59,16 @@ in
     tombi
     yaml-language-server
   ];
+
+  # The flake has no Darwin package; nyx installs the Homebrew cask
+  programs.hex = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+    enable = true;
+    autostart = true;
+    shortcut = "control+option+space";
+    settings = {
+      paste_last_hotkey = "control+option+v";
+    };
+  };
 
   programs.direnv = {
     enable = true;
