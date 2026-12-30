@@ -174,6 +174,10 @@ in
     home.packages = [
       pkgs.nerd-fonts.jetbrains-mono
       zed-ext-sync
+    ]
+    ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+      # plasma-manager panel script calls qdbus; Fedora ships qdbus-qt6 only
+      pkgs.kdePackages.qttools
     ];
     fonts.fontconfig.enable = pkgs.stdenv.hostPlatform.isLinux;
 
