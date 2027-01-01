@@ -4,9 +4,13 @@
     "name": "system"
   },
   "attention": {
-    "notifications": true
+    "notifications": true,
+    "sound": false
   },
   "session": {
     "permissions": "prompt"
+  },
+  "keybinds": {
+    "prompt.paste": "ctrl+v,ctrl+shift+v"
   }
 }
