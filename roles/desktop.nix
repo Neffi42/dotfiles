@@ -197,6 +197,7 @@ in
       systemd.enable = false;
       settings = {
         clipboard-read = "allow";
+        clipboard-write = "deny";
         shell-integration-features = "sudo,ssh-env";
         mouse-hide-while-typing = true;
         theme = "dark:Atom One Dark,light:Atom One Light";
